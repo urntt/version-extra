@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.7",
+  "package": "com.urntt.versionextra.gametest.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "refmap": "mixins.version-extra-gametest.refmap.json",
+  "client": [
+    "MinecraftMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "version-extra",
+    "name": "version-extra",
+    "description": "Adds newer Minecraft versions' blocks and items to 1.8.9.",
+    "version": "${version}",
+    "mcversion": "${minecraft_version}",
+    "url": "https://github.com/urntt/version-extra",
+    "updateUrl": "",
+    "authorList": ["urntt"],
+    "credits": "",
+    "logoFile": "assets/version-extra/icon.png",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

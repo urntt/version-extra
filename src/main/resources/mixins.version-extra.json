@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.7",
+  "package": "com.urntt.versionextra.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "refmap": "mixins.version-extra.refmap.json",
+  "mixins": [
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
