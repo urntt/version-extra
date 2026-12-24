@@ -190,7 +190,8 @@ final class VersionExtraElytraLooksGameTest implements ClientGameTest {
 			LayerCape cape = new LayerCape(renderer);
 			client.getTextureManager().bindTexture(CAPE);
 			check(ends(client, WINGS, player, layer), "the wings should have their own texture");
-			NetworkPlayerInfo info = client.getNetHandler().getPlayerInfo(player.getUniqueID());
+			// The server names the player twice at the start, and the player keeps what came first if someone has asked in between.
+			Object info = Internals.call(Internals.method(AbstractClientPlayer.class, "getPlayerInfo"), player);
 			Object before = Internals.get(info, NetworkPlayerInfo.class, "locationCape");
 			Internals.set(info, NetworkPlayerInfo.class, "locationCape", CAPE);
 			check(ends(client, CAPE, player, layer), "the wings should show the player's cape");
