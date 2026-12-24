@@ -19,8 +19,17 @@ Everything works as in Minecraft 26.4.1 unless noted. World generation stays 1.8
 | Shield | Six planks around an iron ingot. With a banner, it takes on the banner's color and patterns | Hold right-click to block everything that comes from the front: hits, arrows, explosions. Hits of 3 and more wear it off, and an axe disables it for 5 seconds |
 | Elytra | Creative mode and commands only | Wear it on the chest and press jump in the air to glide. It lasts for 432 seconds; two of them repair each other. A firework rocket used on the way pulls you along for a while |
 | Totem of undying | Creative mode and commands only | Saves you from dying once while it is in your hand, except in the void |
+| Grindstone | Two sticks and two planks around a stone slab | Takes the enchantments off an item and gives back part of their experience, or makes one item out of two worn ones, with 5 % of durability on top. Curses stay |
+| Smithing table | Two iron ingots on four planks | Upgrades and trims equipment. Hints show what goes where, and an armor stand shows the result |
+| Netherite scrap, ingot, and block | Scrap from smelting ancient debris, an ingot from four scraps and four gold ingots, a block from nine ingots | The material for the best equipment. Things made of it float on lava and do not burn |
+| Netherite tools and armor | Diamond equipment with a netherite upgrade and a netherite ingot, in a smithing table | Better than diamond in everything. The enchantments and the wear stay. Each piece of armor resists a tenth of the knockback |
+| Netherite horse armor | Diamond horse armor, upgraded in the same way | Protects a horse better than diamond |
+| Armor trims | Armor with a template and a material, in a smithing table | 18 patterns in 11 colors, on the armor that you wear and on its icon |
+| Smithing templates | Creative mode and commands only. Seven diamonds and a block copy most of them | Needed for each upgrade and each trim |
+| Ancient debris, amethyst shard, copper ingot, resin brick | Creative mode and commands only | Debris becomes scrap, the others are colors for trims |
+| Dragon's breath | Creative mode and commands only | With version for 1.8.9, it turns splash potions into lingering ones |
 
-1.8.9 has no offhand, so you block with a shield in the main hand. If you also install [version for 1.8.9](https://github.com/urntt/version-forge), its offhand holds shields and totems, and you glide with its poses and camera.
+1.8.9 has no offhand, so you block with a shield in the main hand. If you also install [version for 1.8.9](https://github.com/urntt/version-forge), its offhand holds shields and totems, and you glide with its poses and camera. Netherite then also has the damage, the toughness, and the sound of the newer game, as far as that mod is set to it.
 
 ## Newer Sounds and Textures
 
@@ -96,8 +105,17 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 盾牌 | 六块木板围着一个铁锭。和旗帜合成后，会带上旗帜的颜色和图案 | 按住右键，挡住来自前方的一切：攻击、箭、爆炸。3 点及以上的伤害会消耗耐久，斧会让它停用 5 秒 |
 | 鞘翅 | 只能在创造模式里或用命令得到 | 穿在胸部，在空中按跳跃键滑翔。能用 432 秒，两个鞘翅可以互相修复。途中使用烟花火箭会拉着你飞一段 |
 | 不死图腾 | 只能在创造模式里或用命令得到 | 拿在手里时，救你免于一次死亡，虚空除外 |
+| 砂轮 | 两根木棍、两块木板和一个石台阶 | 去掉物品的附魔并返还一部分经验，或者把两件磨损的物品合成一件，再多给 5% 的耐久。诅咒去不掉 |
+| 锻造台 | 四块木板上面放两个铁锭 | 升级装备，给盔甲加纹饰。提示会告诉你每格放什么，盔甲架会展示结果 |
+| 下界合金碎片、锭、块 | 烧炼远古残骸得到碎片，四个碎片加四个金锭合成锭，九个锭合成块 | 最好的装备所用的材料。用它做的东西会浮在岩浆上，不会烧掉 |
+| 下界合金工具和盔甲 | 在锻造台里用下界合金升级模板和下界合金锭升级钻石装备 | 各方面都比钻石好，附魔和损耗都会保留。每件盔甲抵抗十分之一的击退 |
+| 下界合金马铠 | 用同样的方法升级钻石马铠 | 比钻石马铠更能保护马 |
+| 盔甲纹饰 | 在锻造台里放上盔甲、模板和材料 | 18 种花纹，11 种颜色，穿在身上和物品图标上都看得到 |
+| 锻造模板 | 只能在创造模式里或用命令得到。大多数可以用七颗钻石和一个方块复制 | 每次升级和每次加纹饰都要用 |
+| 远古残骸、紫水晶碎片、铜锭、树脂砖 | 只能在创造模式里或用命令得到 | 残骸用来烧炼碎片，其余的是纹饰的颜色 |
+| 龙息 | 只能在创造模式里或用命令得到 | 配合 1.8.9 版 version，把喷溅药水变成滞留药水 |
 
-1.8.9 没有副手，所以用主手里的盾牌格挡。如果同时安装 [1.8.9 版 version](https://github.com/urntt/version-forge)，它的副手可以拿盾牌和图腾，滑翔时也会用上它的姿态和视角。
+1.8.9 没有副手，所以用主手里的盾牌格挡。如果同时安装 [1.8.9 版 version](https://github.com/urntt/version-forge)，它的副手可以拿盾牌和图腾，滑翔时也会用上它的姿态和视角。下界合金也会有新版本的伤害、韧性和音效，看那个模组怎样设置。
 
 ## 新版音效和材质
 

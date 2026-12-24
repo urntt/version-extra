@@ -5,10 +5,12 @@
   "compatibilityLevel": "JAVA_${java_version}",
   "refmap": "mixins.version-extra-gametest.refmap.json",
   "client": [
+    "FontRendererMixin",
     "MinecraftMixin",
     "RenderItemMixin",
     "SoundHandlerMixin",
-    "TessellatorMixin"
+    "TessellatorMixin",
+    "TextureManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

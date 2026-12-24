@@ -1,4 +1,9 @@
 {
+	"dragon_breath": {
+		"textures": [
+			"item/dragon_breath"
+		]
+	},
 	"elytra": {
 		"textures": [
 			"entity/equipment/wings/elytra",
@@ -8,6 +13,46 @@
 		"sounds": [
 			"item.armor.equip_elytra",
 			"item.elytra.flying"
+		]
+	},
+	"grindstone": {
+		"textures": [
+			"block/grindstone_pivot",
+			"block/grindstone_round",
+			"block/grindstone_side",
+			"gui/container/grindstone",
+			"gui/sprites/container/grindstone/error"
+		],
+		"sounds": [
+			"block.grindstone.use"
+		]
+	},
+	"netherite": {
+		"textures": [
+			"block/ancient_debris_side",
+			"block/ancient_debris_top",
+			"block/netherite_block",
+			"entity/equipment/humanoid/netherite",
+			"entity/equipment/humanoid_leggings/netherite",
+			"item/netherite_axe",
+			"item/netherite_boots",
+			"item/netherite_chestplate",
+			"item/netherite_helmet",
+			"item/netherite_hoe",
+			"item/netherite_horse_armor",
+			"item/netherite_ingot",
+			"item/netherite_leggings",
+			"item/netherite_pickaxe",
+			"item/netherite_scrap",
+			"item/netherite_shovel",
+			"item/netherite_sword"
+		],
+		"sounds": [
+			"block.ancient_debris.break",
+			"block.ancient_debris.step",
+			"block.netherite_block.break",
+			"block.netherite_block.step",
+			"item.armor.equip_netherite"
 		]
 	},
 	"shield": {
@@ -59,12 +104,126 @@
 			"item.shield.break"
 		]
 	},
+	"smithing_table": {
+		"textures": [
+			"block/smithing_table_bottom",
+			"block/smithing_table_front",
+			"block/smithing_table_side",
+			"block/smithing_table_top",
+			"gui/container/smithing",
+			"gui/sprites/container/smithing/error",
+			"gui/sprites/container/slot/amethyst_shard",
+			"gui/sprites/container/slot/axe",
+			"gui/sprites/container/slot/boots",
+			"gui/sprites/container/slot/chestplate",
+			"gui/sprites/container/slot/diamond",
+			"gui/sprites/container/slot/emerald",
+			"gui/sprites/container/slot/helmet",
+			"gui/sprites/container/slot/hoe",
+			"gui/sprites/container/slot/ingot",
+			"gui/sprites/container/slot/lapis_lazuli",
+			"gui/sprites/container/slot/leggings",
+			"gui/sprites/container/slot/pickaxe",
+			"gui/sprites/container/slot/quartz",
+			"gui/sprites/container/slot/redstone_dust",
+			"gui/sprites/container/slot/shovel",
+			"gui/sprites/container/slot/smithing_template_armor_trim",
+			"gui/sprites/container/slot/smithing_template_netherite_upgrade",
+			"gui/sprites/container/slot/sword"
+		],
+		"sounds": [
+			"block.smithing_table.use"
+		]
+	},
 	"totem_of_undying": {
 		"textures": [
 			"item/totem_of_undying"
 		],
 		"sounds": [
 			"item.totem.use"
+		]
+	},
+	"trim": {
+		"textures": [
+			"item/amethyst_shard",
+			"item/copper_ingot",
+			"item/netherite_upgrade_smithing_template",
+			"item/resin_brick",
+			"item/bolt_armor_trim_smithing_template",
+			"item/coast_armor_trim_smithing_template",
+			"item/dune_armor_trim_smithing_template",
+			"item/eye_armor_trim_smithing_template",
+			"item/flow_armor_trim_smithing_template",
+			"item/host_armor_trim_smithing_template",
+			"item/raiser_armor_trim_smithing_template",
+			"item/rib_armor_trim_smithing_template",
+			"item/sentry_armor_trim_smithing_template",
+			"item/shaper_armor_trim_smithing_template",
+			"item/silence_armor_trim_smithing_template",
+			"item/snout_armor_trim_smithing_template",
+			"item/spire_armor_trim_smithing_template",
+			"item/tide_armor_trim_smithing_template",
+			"item/vex_armor_trim_smithing_template",
+			"item/ward_armor_trim_smithing_template",
+			"item/wayfinder_armor_trim_smithing_template",
+			"item/wild_armor_trim_smithing_template",
+			"palettes/trim/amethyst",
+			"palettes/trim/copper",
+			"palettes/trim/copper_darker",
+			"palettes/trim/diamond",
+			"palettes/trim/diamond_darker",
+			"palettes/trim/emerald",
+			"palettes/trim/gold",
+			"palettes/trim/gold_darker",
+			"palettes/trim/iron",
+			"palettes/trim/iron_darker",
+			"palettes/trim/lapis",
+			"palettes/trim/netherite",
+			"palettes/trim/netherite_darker",
+			"palettes/trim/quartz",
+			"palettes/trim/redstone",
+			"palettes/trim/resin",
+			"palettes/trim_base",
+			"trims/entity/humanoid/bolt",
+			"trims/entity/humanoid/coast",
+			"trims/entity/humanoid/dune",
+			"trims/entity/humanoid/eye",
+			"trims/entity/humanoid/flow",
+			"trims/entity/humanoid/host",
+			"trims/entity/humanoid/raiser",
+			"trims/entity/humanoid/rib",
+			"trims/entity/humanoid/sentry",
+			"trims/entity/humanoid/shaper",
+			"trims/entity/humanoid/silence",
+			"trims/entity/humanoid/snout",
+			"trims/entity/humanoid/spire",
+			"trims/entity/humanoid/tide",
+			"trims/entity/humanoid/vex",
+			"trims/entity/humanoid/ward",
+			"trims/entity/humanoid/wayfinder",
+			"trims/entity/humanoid/wild",
+			"trims/entity/humanoid_leggings/bolt",
+			"trims/entity/humanoid_leggings/coast",
+			"trims/entity/humanoid_leggings/dune",
+			"trims/entity/humanoid_leggings/eye",
+			"trims/entity/humanoid_leggings/flow",
+			"trims/entity/humanoid_leggings/host",
+			"trims/entity/humanoid_leggings/raiser",
+			"trims/entity/humanoid_leggings/rib",
+			"trims/entity/humanoid_leggings/sentry",
+			"trims/entity/humanoid_leggings/shaper",
+			"trims/entity/humanoid_leggings/silence",
+			"trims/entity/humanoid_leggings/snout",
+			"trims/entity/humanoid_leggings/spire",
+			"trims/entity/humanoid_leggings/tide",
+			"trims/entity/humanoid_leggings/vex",
+			"trims/entity/humanoid_leggings/ward",
+			"trims/entity/humanoid_leggings/wayfinder",
+			"trims/entity/humanoid_leggings/wild",
+			"trims/items/boots_trim",
+			"trims/items/chestplate_trim",
+			"trims/items/helmet_trim",
+			"trims/items/leggings_trim"
 		]
 	}
 }

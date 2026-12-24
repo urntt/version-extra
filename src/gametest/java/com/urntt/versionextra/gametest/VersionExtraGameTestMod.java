@@ -23,7 +23,8 @@ public final class VersionExtraGameTestMod {
 	private static final String SELECTION_PROPERTY = "version-extra.gametests";
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionExtraClientGameTest(),
 			new VersionExtraShieldGameTest(), new VersionExtraShieldLooksGameTest(), new VersionExtraElytraGameTest(),
-			new VersionExtraElytraLooksGameTest(), new VersionExtraTotemGameTest(), new VersionExtraBothModsGameTest(),
+			new VersionExtraElytraLooksGameTest(), new VersionExtraTotemGameTest(), new VersionExtraTablesGameTest(),
+			new VersionExtraNetheriteGameTest(), new VersionExtraTrimsGameTest(), new VersionExtraBothModsGameTest(), new VersionExtraBothModsEquipmentGameTest(),
 			new VersionExtraServerGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 15;

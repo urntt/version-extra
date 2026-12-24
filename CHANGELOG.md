@@ -11,4 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Shields, with the colors and patterns of banners.
 - Elytra, and firework rockets that pull gliding players along.
 - Totems of undying.
+- Grindstones, which take enchantments off and repair.
+- Smithing tables, which upgrade diamond equipment to netherite and put trims on armor: 18 patterns in 11 colors.
+- Netherite with everything made of it: scrap, ingots, blocks, five tools, four pieces of armor, and horse armor.
+- Ancient debris, smithing templates, amethyst shards, copper ingots, and resin bricks, in creative mode and with commands.
+- Dragon's breath, which turns splash potions into the lingering ones of [version for 1.8.9](https://github.com/urntt/version-forge).
 - The newer game's sounds and textures for all of these, taken from an installed copy of Minecraft 26.4.1 or, once you allow it, from Mojang's servers.

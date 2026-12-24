@@ -1,6 +1,7 @@
 package com.urntt.versionextra.client.item;
 
 import com.urntt.versionextra.VersionExtraMod;
+import com.urntt.versionextra.block.ExtraBlocks;
 import com.urntt.versionextra.item.ExtraItems;
 import com.urntt.versionextra.item.ItemElytra;
 import net.minecraft.client.renderer.ItemMeshDefinition;
@@ -22,6 +23,7 @@ public final class ItemModels {
 				register(item, stack -> of(name), of(name));
 			}
 		});
+		ExtraBlocks.all().forEach((name, block) -> register(Item.getItemFromBlock(block), stack -> of(name), of(name)));
 		ModelResourceLocation whole = of("elytra");
 		ModelResourceLocation broken = of("elytra_broken");
 		register(ExtraItems.ELYTRA, stack -> ItemElytra.isUsable(stack) ? whole : broken, whole, broken);

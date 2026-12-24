@@ -1,4 +1,144 @@
 {
+	"block.ancient_debris.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/stone1",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone2",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone3",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone4",
+				"volume": 1.0,
+				"pitch": 0.7
+			}
+		]
+	},
+	"block.ancient_debris.step": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 1.0,
+				"pitch": 0.8
+			}
+		]
+	},
+	"block.grindstone.use": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:random/anvil_use",
+				"volume": 0.3,
+				"pitch": 1.6
+			}
+		]
+	},
+	"block.netherite_block.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/stone1",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:dig/stone2",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:dig/stone3",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:dig/stone4",
+				"volume": 1.0,
+				"pitch": 0.6
+			}
+		]
+	},
+	"block.netherite_block.step": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 1.0,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 1.0,
+				"pitch": 0.6
+			}
+		]
+	},
+	"block.smithing_table.use": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:random/anvil_use",
+				"volume": 0.5,
+				"pitch": 0.9
+			}
+		]
+	},
 	"item.armor.equip_elytra": {
 		"category": "player",
 		"sounds": [
@@ -21,6 +161,41 @@
 				"name": "minecraft:step/cloth4",
 				"volume": 0.6,
 				"pitch": 1.1
+			}
+		]
+	},
+	"item.armor.equip_netherite": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 0.6,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 0.6,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 0.6,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 0.6,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 0.6,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 0.6,
+				"pitch": 0.7
 			}
 		]
 	},

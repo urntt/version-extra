@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_${java_version}",
   "refmap": "mixins.version-extra.refmap.json",
   "mixins": [
+    "brewing.BrewingStandMixin",
     "combat.BurningArrowMixin",
     "combat.ExplosionOriginMixin",
     "combat.ShieldHolderMixin",
@@ -21,6 +22,10 @@
     "item.ArmorStandMixin",
     "item.ChestSlotMixin",
     "item.PlayerInventoryMixin",
+    "netherite.BurntPlayerMixin",
+    "netherite.FireproofItemMixin",
+    "netherite.HorseArmorMixin",
+    "netherite.WornStackMixin",
     "totem.TotemMixin"
   ],
   "client": [
@@ -32,7 +37,10 @@
     "client.glide.GlidingRenderMixin",
     "client.item.ItemRenderMixin",
     "client.shield.ShieldArmMixin",
-    "client.totem.TotemOverlayMixin"
+    "client.totem.TotemOverlayMixin",
+    "client.trim.ArmorStandAccessor",
+    "client.trim.TooltipColorMixin",
+    "client.trim.TrimLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

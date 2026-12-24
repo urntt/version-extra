@@ -107,7 +107,8 @@ final class VersionExtraShieldGameTest implements ClientGameTest {
 				"the shield should list its patterns, but says " + tooltip);
 	}
 
-	private static ItemStack craft(final MinecraftServer server, final ItemStack... stacks) {
+	/** What the items make in a crafting table that they fill from the top left, or {@code null}. */
+	static ItemStack craft(final MinecraftServer server, final ItemStack... stacks) {
 		InventoryCrafting grid = new InventoryCrafting(new Container() {
 			@Override
 			public boolean canInteractWith(final EntityPlayer player) {

@@ -22,8 +22,8 @@ import net.minecraftforge.fml.common.Loader;
 /** Checks what the content gains from urntt/version-forge, if that mod is there too: its offhand, and its poses. */
 final class VersionExtraBothModsGameTest implements ClientGameTest {
 	private static final String PACKAGE = "com.urntt.version.";
-	private static final String NEWER = "V26_4_1";
-	private static final String OLDER = "V1_8_9";
+	static final String NEWER = "V26_4_1";
+	static final String OLDER = "V1_8_9";
 	private static final int RAISED_TICKS = 5;
 	private static final int DURABILITY = 336;
 	private static final float HIT = 10.0F;
@@ -56,7 +56,7 @@ final class VersionExtraBothModsGameTest implements ClientGameTest {
 	}
 
 	/** Chooses the version of a feature of the other mod, which this one is built without. */
-	private static void choose(final ClientGameTestContext context, final String feature, final String version) {
+	static void choose(final ClientGameTestContext context, final String feature, final String version) {
 		context.runOnClient(client -> {
 			try {
 				Class<?> features = Class.forName(PACKAGE + "feature.Features");

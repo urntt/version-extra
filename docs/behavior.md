@@ -49,3 +49,49 @@ Forge keeps no statistics of mods' items in 1.8.9, so how often the content was 
 - **Here.** `totem/Totem`, at the point where 1.8.9 looks up the sound of dying. The server tells everyone who sees the holder with `TotemMessage`.
 - **Different.** The sparks use the frames of 1.8.9's fireworks.
 - **Measured.** The effects and their durations; mobs, the void, and a totem on the head; the number, colors, and movement of the sparks; and where the totem is drawn at four points of its way, within 0.001 blocks.
+
+## Grindstone
+
+- **26.4.1** (`GrindstoneBlock`, `GrindstoneMenu`):
+  - It hangs from the ceiling, stands on the floor, or is mounted on a wall, facing the player. It needs nothing to hold on to.
+  - One enchanted item loses its enchantments, and an enchanted book becomes a book. Curses stay.
+  - Two items of the same kind become one, which lasts for what is left of both and 5 % of a new one. The higher level of each enchantment counts, though only curses are left. Two equal things that do not wear off but stack, such as books, become a stack of two.
+  - What an anvil would ask for more each time starts anew: at 1, 3, 7, … for as many curses as are left, otherwise at nothing.
+  - The least enchanting levels that the lost enchantments need are added up. Between half of that, rounded up, and nearly all of it comes out as experience.
+- **Here.** `grindstone/Grinding` has the rules and `ContainerGrindstone` the window. The curses are version-forge's, found by the names that both games give them.
+- **Different.** The outline is one box around all parts, as 1.8.9 draws it around stairs; what one bumps into and aims at has the parts. Nothing counts how often it was used.
+- **Measured.** The shape in all twelve positions, as checksums that 26.4.1's own classes gave; where it ends up when placed; every rule above; the experience for a sword with known enchantments (17 to 33); each kind of click in the window; and what is given back when the window closes.
+
+## Smithing Table
+
+- **26.4.1** (`SmithingMenu`, `SmithingScreen`, `SmithingTransformRecipe`, `SmithingTrimRecipe`):
+  - A template, a piece of equipment, and a material give the result. One of each is used up. All that belongs to the equipment stays: wear, enchantments, name, and trim.
+  - Empty slots show in turn what could go there, for 30 ticks each, and tell it to the mouse. The arrow is crossed out when three things do not fit together.
+  - An armor stand wears the result.
+- **Here.** `smithing/SmithingRecipes` and `ContainerSmithing`, with `client/gui/SmithingScreen` and `ResultStand`.
+- **Different.** The hints leave out spears and nautilus armor. What is no armor is in the stand's right hand, since 1.8.9's have no left one. Six templates cannot be copied, because 1.8.9 lacks the block for it: bolt, flow, silence, snout, spire, and ward.
+- **Measured.** All upgrades, trims, what does not fit, the things that stay, the hints and their pictures over time, the armor stand, a click that takes everything and those that fill the table, and which templates can be copied.
+
+## Netherite
+
+- **26.4.1** (`ToolMaterial.NETHERITE`, `ArmorMaterials.NETHERITE`, `Items`):
+  - Tools last for 2031 uses, dig with a speed of 9, and hurt by one more than those of diamond. Armor has the points of diamond's, a toughness of 3 for each piece, lasts longer (407 for a helmet), and takes 10 % off a push for each piece, also for horses.
+  - Dropped netherite, scrap, and debris do not burn and float on lava. Worn armor is not worn off by fire.
+  - A block of it and ancient debris need a diamond pickaxe or a better one, and withstand explosions (1200).
+- **Here.** `netherite/Netherite`. Horse armor is the next kind after 1.8.9's three. `Wearers` gives the resistance as an attribute, which 1.8.9 only lets items have that are held.
+- **Different.** 1.8.9 makes the resistance a chance to not be pushed at all; with version-forge's newer Knockback, it makes pushes weaker. Armor toughness, the damage of the newer game, and the sound of putting it on only exist in version-forge, which `compat/VersionForge` tells about netherite. Hoes cannot be enchanted in 1.8.9. The horse armor's texture is recolored from 1.8.9's diamond one, since 26.4.1's fits another horse.
+- **Measured.** The numbers of each tool and piece of armor, how fast a tool digs and what it can dig, the damage and the wear, floating in lava three blocks deep (2.7 blocks above the ground after some seconds, next to an iron ingot that burns), lava and a cactus against a helmet and boots, the points of armor on a horse, and the resistance of a player and a horse.
+
+## Armor Trims
+
+- **26.4.1** (`ArmorTrim`, `EquipmentLayerRenderer`, `PalettedPermutations`): a trim is a pattern and a material. The pattern's gray picture gets the colors of the material, and is drawn over the armor and on its icon, where all patterns look the same. Armor with a trim of its own material gets darker colors. The tooltip names both in the color of the material.
+- **Here.** `trim/ArmorTrim` keeps it in the item as `Trim:{material:"minecraft:iron",pattern:"minecraft:coast"}`, as the first versions with trims did. `client/trim/TrimPictures` recolors the pictures, `WornTrims` keeps those on worn armor, and `TrimmedModel` adds a layer to the icons. `ExactColor` lets a tooltip have colors that 1.8.9's color codes lack.
+- **Different.** Only vanilla's armor and netherite can have trims, since the patterns do not fit to other mods' shapes. Until 26.4.1's pictures are there, each pattern is a simple drawing.
+- **Measured.** The pictures of two trims pixel by pixel, their order on a player with four pieces of armor, enchanted and not, the icons with every material, and the lines of the tooltip with their colors.
+
+## Dragon's Breath
+
+- **26.4.1** (`PotionBrewing`): in a brewing stand, it turns splash potions into lingering ones, and leaves a glass bottle.
+- **Here.** `brewing/LingeringRecipe` asks version-forge for the lingering potion. Without that mod, or while its Lingering Potions are 1.8.9's, dragon's breath does nothing. 1.8.9 puts the empty bottle in the place of all that is left, so `BrewingStandMixin` drops the bottle while there is more.
+- **Different.** 26.4.1 fills it from the clouds of the dragon's breath, which 1.8.9 does not have.
+- **Measured.** Three splash potions at once with one and with two bottles of dragon's breath, a lingering potion that stays what it is, and the same without version-forge's Lingering Potions.

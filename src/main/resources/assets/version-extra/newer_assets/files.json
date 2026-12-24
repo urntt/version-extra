@@ -3,6 +3,86 @@
 	"client": "https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar",
 	"objects": "https://resources.download.minecraft.net",
 	"sounds": {
+		"block.ancient_debris.break": [
+			"block/ancient_debris/break1",
+			"block/ancient_debris/break2",
+			"block/ancient_debris/break3",
+			"block/ancient_debris/break4",
+			"block/ancient_debris/break5"
+		],
+		"block.ancient_debris.step": [
+			"block/basalt/step1",
+			"block/basalt/step2",
+			"block/basalt/step3",
+			"block/basalt/step4",
+			"block/basalt/step5",
+			"block/basalt/step6"
+		],
+		"block.grindstone.use": [
+			{
+				"name": "block/grindstone/grindstone1",
+				"volume": 0.5
+			},
+			{
+				"name": "block/grindstone/grindstone2",
+				"volume": 0.5
+			},
+			{
+				"name": "block/grindstone/grindstone3",
+				"volume": 0.5
+			}
+		],
+		"block.netherite_block.break": [
+			{
+				"name": "block/netherite/break1",
+				"volume": 0.95
+			},
+			{
+				"name": "block/netherite/break1",
+				"pitch": 0.9,
+				"volume": 0.95
+			},
+			{
+				"name": "block/netherite/break2",
+				"volume": 0.95
+			},
+			{
+				"name": "block/netherite/break2",
+				"pitch": 0.9,
+				"volume": 0.95
+			},
+			{
+				"name": "block/netherite/break3",
+				"volume": 0.95
+			},
+			{
+				"name": "block/netherite/break3",
+				"pitch": 0.9,
+				"volume": 0.95
+			},
+			{
+				"name": "block/netherite/break4",
+				"volume": 0.95
+			},
+			{
+				"name": "block/netherite/break4",
+				"pitch": 0.9,
+				"volume": 0.95
+			}
+		],
+		"block.netherite_block.step": [
+			"block/netherite/step1",
+			"block/netherite/step2",
+			"block/netherite/step3",
+			"block/netherite/step4",
+			"block/netherite/step5",
+			"block/netherite/step6"
+		],
+		"block.smithing_table.use": [
+			"block/smithing_table/smithing_table1",
+			"block/smithing_table/smithing_table2",
+			"block/smithing_table/smithing_table3"
+		],
 		"item.armor.equip_elytra": [
 			"item/armor/equip_leather1",
 			"item/armor/equip_leather2",
@@ -10,6 +90,44 @@
 			"item/armor/equip_leather4",
 			"item/armor/equip_leather5",
 			"item/armor/equip_leather6"
+		],
+		"item.armor.equip_netherite": [
+			{
+				"name": "item/armor/equip_netherite1",
+				"volume": 0.8
+			},
+			{
+				"name": "item/armor/equip_netherite1",
+				"pitch": 0.9,
+				"volume": 0.8
+			},
+			{
+				"name": "item/armor/equip_netherite2",
+				"volume": 0.8
+			},
+			{
+				"name": "item/armor/equip_netherite2",
+				"pitch": 0.9,
+				"volume": 0.8
+			},
+			{
+				"name": "item/armor/equip_netherite3",
+				"volume": 0.8
+			},
+			{
+				"name": "item/armor/equip_netherite3",
+				"pitch": 0.9,
+				"volume": 0.8
+			},
+			{
+				"name": "item/armor/equip_netherite4",
+				"volume": 0.8
+			},
+			{
+				"name": "item/armor/equip_netherite4",
+				"pitch": 0.9,
+				"volume": 0.8
+			}
 		],
 		"item.elytra.flying": [
 			{
@@ -32,6 +150,114 @@
 		]
 	},
 	"files": {
+		"sounds/block/ancient_debris/break1.ogg": {
+			"sha1": "80192b06c08980d15a933ee0aa1c7eba5bd9c110",
+			"size": 8447
+		},
+		"sounds/block/ancient_debris/break2.ogg": {
+			"sha1": "7157aafc9c8a1735b9dbaeaf588e6bf39a16e61c",
+			"size": 8251
+		},
+		"sounds/block/ancient_debris/break3.ogg": {
+			"sha1": "ed5ae9af8d9930fb04487434f2ee1d77856cee2b",
+			"size": 8094
+		},
+		"sounds/block/ancient_debris/break4.ogg": {
+			"sha1": "f7c536aa2bfa413058ff92547210ddea1e8ca194",
+			"size": 8230
+		},
+		"sounds/block/ancient_debris/break5.ogg": {
+			"sha1": "610ec4abc16e8cab1b2133bfbb3d9926d3c629e1",
+			"size": 8195
+		},
+		"sounds/block/basalt/step1.ogg": {
+			"sha1": "0e93efa70b9b8b2d4edd719b498b9c9c834a3832",
+			"size": 8944
+		},
+		"sounds/block/basalt/step2.ogg": {
+			"sha1": "8a5ca64c3334328e4eecc4ed405340a217c0c28e",
+			"size": 8005
+		},
+		"sounds/block/basalt/step3.ogg": {
+			"sha1": "372a080abb302cda9618aa8fdb0451badab9b2b9",
+			"size": 7636
+		},
+		"sounds/block/basalt/step4.ogg": {
+			"sha1": "b1595a8d9aa1455d635ba9e73c1e4f6825ebe073",
+			"size": 8449
+		},
+		"sounds/block/basalt/step5.ogg": {
+			"sha1": "bb5cc7a1ce12e97c787161d158c8f3a4232a9020",
+			"size": 8315
+		},
+		"sounds/block/basalt/step6.ogg": {
+			"sha1": "3ef94652f082954479fb1b26ea42c92d1801bd0e",
+			"size": 8243
+		},
+		"sounds/block/grindstone/grindstone1.ogg": {
+			"sha1": "ce7827134b654a394f9819ce77a1f3c9e0809070",
+			"size": 10281
+		},
+		"sounds/block/grindstone/grindstone2.ogg": {
+			"sha1": "7bbbce598d019c64dd29959b6808bcd0b0e4d62b",
+			"size": 12336
+		},
+		"sounds/block/grindstone/grindstone3.ogg": {
+			"sha1": "6b518182d367db6dd70fb81a204febd48821d4ef",
+			"size": 14431
+		},
+		"sounds/block/netherite/break1.ogg": {
+			"sha1": "3773c5cbc781cea28dc05da324310db9e872830d",
+			"size": 8104
+		},
+		"sounds/block/netherite/break2.ogg": {
+			"sha1": "06491fc8f45f858876f05cd1ac71742f3a86f1e4",
+			"size": 7717
+		},
+		"sounds/block/netherite/break3.ogg": {
+			"sha1": "c5899fcf465776f0037779a16fdf1854fc8463ab",
+			"size": 7830
+		},
+		"sounds/block/netherite/break4.ogg": {
+			"sha1": "a7d1972892b6af701d00185354b4a2b94a370bcd",
+			"size": 8898
+		},
+		"sounds/block/netherite/step1.ogg": {
+			"sha1": "f16edd2531f260ab12ce55d6d68433f1dece9390",
+			"size": 8844
+		},
+		"sounds/block/netherite/step2.ogg": {
+			"sha1": "3967b91cfd2cdd497654fb1a30cdea3542bcacc7",
+			"size": 7869
+		},
+		"sounds/block/netherite/step3.ogg": {
+			"sha1": "2531bbaea203726d65d8aed31da576e2cec4fc74",
+			"size": 7892
+		},
+		"sounds/block/netherite/step4.ogg": {
+			"sha1": "9955e190530db9fbbf2f527b0d60ac738b6a77ca",
+			"size": 9329
+		},
+		"sounds/block/netherite/step5.ogg": {
+			"sha1": "48c42f377d9120924b658330e152bb872b9a8dad",
+			"size": 8059
+		},
+		"sounds/block/netherite/step6.ogg": {
+			"sha1": "cd547d26573ab127a2cd668893dc85abb06fe84f",
+			"size": 6636
+		},
+		"sounds/block/smithing_table/smithing_table1.ogg": {
+			"sha1": "84680f16139f2d2ea3d6ac5276db83dae01efa87",
+			"size": 9652
+		},
+		"sounds/block/smithing_table/smithing_table2.ogg": {
+			"sha1": "6571f0d5bc3f62a19308fd040ba0da11a0fa59c1",
+			"size": 9382
+		},
+		"sounds/block/smithing_table/smithing_table3.ogg": {
+			"sha1": "9f409623a7365a1d32d6b9601bb2014d8880c975",
+			"size": 11163
+		},
 		"sounds/item/armor/equip_leather1.ogg": {
 			"sha1": "190fc3c07ce94bbb446911d1de5e71826e427162",
 			"size": 6631
@@ -55,6 +281,22 @@
 		"sounds/item/armor/equip_leather6.ogg": {
 			"sha1": "f4f12db42aa3ae8138adbcaf7a2e2d236ab094b0",
 			"size": 7226
+		},
+		"sounds/item/armor/equip_netherite1.ogg": {
+			"sha1": "a3ed04daf5a6a405fa3964b37ceda19b43a8c777",
+			"size": 7773
+		},
+		"sounds/item/armor/equip_netherite2.ogg": {
+			"sha1": "0f26ee9bab891d6b9a12de80aca8ab86be8a4eba",
+			"size": 8443
+		},
+		"sounds/item/armor/equip_netherite3.ogg": {
+			"sha1": "324ef0c8d043e6c4246efad337ed07d84b59c84e",
+			"size": 8681
+		},
+		"sounds/item/armor/equip_netherite4.ogg": {
+			"sha1": "3ef1282ef1b9783f295770629b0deb9a018858a4",
+			"size": 10087
 		},
 		"sounds/item/elytra/elytra_loop.ogg": {
 			"sha1": "75c3df1293a7a559a780b47d2f9e630e7b0a46ff",
@@ -87,6 +329,78 @@
 		"sounds/random/break.ogg": {
 			"sha1": "8abcbed843fff26146330dde170862e64b8491ab",
 			"size": 7010
+		},
+		"textures/block/ancient_debris_side.png": {
+			"sha1": "9575ebf4dba4c4584f84ba310af44a2633c4a068",
+			"size": 200,
+			"offset": 12257806,
+			"compressed": 199
+		},
+		"textures/block/ancient_debris_top.png": {
+			"sha1": "5f1dfa0ef25a75c0d5976c0d0eb51795b8fe2632",
+			"size": 207,
+			"offset": 12258105,
+			"compressed": 206
+		},
+		"textures/block/grindstone_pivot.png": {
+			"sha1": "30ad6df50039c4b0d49ad9066d9b7be8256e446e",
+			"size": 141,
+			"offset": 12448885,
+			"compressed": 139
+		},
+		"textures/block/grindstone_round.png": {
+			"sha1": "fc033a3e75e1bf02eba3077addbcbc6ec681fed0",
+			"size": 150,
+			"offset": 12449122,
+			"compressed": 146
+		},
+		"textures/block/grindstone_side.png": {
+			"sha1": "a3f9c3f54b6b64440ee1fb3f37882fbb58572ce4",
+			"size": 167,
+			"offset": 12449365,
+			"compressed": 165
+		},
+		"textures/block/netherite_block.png": {
+			"sha1": "22515e36cf6c1b7068284c8feef0c3027eb87f1a",
+			"size": 217,
+			"offset": 12527325,
+			"compressed": 216
+		},
+		"textures/block/smithing_table_bottom.png": {
+			"sha1": "401a40821fdf2364844685cc3ab38b37f070c9f4",
+			"size": 168,
+			"offset": 12638046,
+			"compressed": 166
+		},
+		"textures/block/smithing_table_front.png": {
+			"sha1": "3f0b88907107fedda310cce41531db3f84b101da",
+			"size": 246,
+			"offset": 12638314,
+			"compressed": 247
+		},
+		"textures/block/smithing_table_side.png": {
+			"sha1": "5142817b2a31f0794a2098efc8cc5b65f5aabef6",
+			"size": 237,
+			"offset": 12638662,
+			"compressed": 238
+		},
+		"textures/block/smithing_table_top.png": {
+			"sha1": "275cb34b0b07a30def7d728a0b786e8e07eb5538",
+			"size": 188,
+			"offset": 12639000,
+			"compressed": 184
+		},
+		"textures/entity/equipment/humanoid/netherite.png": {
+			"sha1": "2847f110319ef038bf67f0fbec20d11994e3936b",
+			"size": 467,
+			"offset": 13012675,
+			"compressed": 472
+		},
+		"textures/entity/equipment/humanoid_leggings/netherite.png": {
+			"sha1": "3f7433437f72aa76811966e40931fe6c034bb413",
+			"size": 258,
+			"offset": 13020523,
+			"compressed": 257
 		},
 		"textures/entity/equipment/wings/elytra.png": {
 			"sha1": "10521260a4f7179153f539f3ba0197984d7fccf6",
@@ -340,6 +654,174 @@
 			"offset": 13186129,
 			"compressed": 123
 		},
+		"textures/gui/container/grindstone.png": {
+			"sha1": "d641150c8fac8964fed9fb97d43b743683710872",
+			"size": 481,
+			"offset": 13388513,
+			"compressed": 429
+		},
+		"textures/gui/container/smithing.png": {
+			"sha1": "ca8de5035a1d0071d3867495b1635314723507c0",
+			"size": 611,
+			"offset": 13391669,
+			"compressed": 503
+		},
+		"textures/gui/sprites/container/grindstone/error.png": {
+			"sha1": "d7a8450f43049f6c58c37aad4881d5a0c3f1fcdc",
+			"size": 157,
+			"offset": 14118742,
+			"compressed": 156
+		},
+		"textures/gui/sprites/container/slot/amethyst_shard.png": {
+			"sha1": "7eb81ff88f48d92184dc2a93790187c053a4251b",
+			"size": 107,
+			"offset": 14121839,
+			"compressed": 103
+		},
+		"textures/gui/sprites/container/slot/axe.png": {
+			"sha1": "93074666ed506bbadfd0982d9dc2c302b4351512",
+			"size": 105,
+			"offset": 14122048,
+			"compressed": 102
+		},
+		"textures/gui/sprites/container/slot/boots.png": {
+			"sha1": "37133fceb0a5e39771691281e12c8fd5e8a47128",
+			"size": 103,
+			"offset": 14122673,
+			"compressed": 99
+		},
+		"textures/gui/sprites/container/slot/chestplate.png": {
+			"sha1": "c8bd892ef41f55e444c43273ee0f0ce42e6114ba",
+			"size": 104,
+			"offset": 14123122,
+			"compressed": 100
+		},
+		"textures/gui/sprites/container/slot/diamond.png": {
+			"sha1": "360298e273dcc5ce1d5401d0c9cb5c13c7406bbe",
+			"size": 120,
+			"offset": 14123332,
+			"compressed": 116
+		},
+		"textures/gui/sprites/container/slot/emerald.png": {
+			"sha1": "d83e2f08bfa963995cd5f69b3f2ebab3585c2664",
+			"size": 115,
+			"offset": 14123779,
+			"compressed": 109
+		},
+		"textures/gui/sprites/container/slot/helmet.png": {
+			"sha1": "432b36c58a7c130ed13b9c74ca1c3adaf023054e",
+			"size": 108,
+			"offset": 14123997,
+			"compressed": 101
+		},
+		"textures/gui/sprites/container/slot/hoe.png": {
+			"sha1": "8a0c94208754c8600f17fcfe5c93a14da1873349",
+			"size": 96,
+			"offset": 14124204,
+			"compressed": 93
+		},
+		"textures/gui/sprites/container/slot/ingot.png": {
+			"sha1": "6bdaa3e38edb8d1f6a1c2d4f7b4d0ada04e32452",
+			"size": 125,
+			"offset": 14124618,
+			"compressed": 120
+		},
+		"textures/gui/sprites/container/slot/lapis_lazuli.png": {
+			"sha1": "66ed7d9e563b2e3771354811e443eeebbe959351",
+			"size": 116,
+			"offset": 14124853,
+			"compressed": 110
+		},
+		"textures/gui/sprites/container/slot/leggings.png": {
+			"sha1": "f46f7710c6756a6befae9d73d89b55cfb5643a4d",
+			"size": 93,
+			"offset": 14125074,
+			"compressed": 89
+		},
+		"textures/gui/sprites/container/slot/pickaxe.png": {
+			"sha1": "b6da0853260ac0ff9f9c57fc2ab4dba6c3b52c54",
+			"size": 115,
+			"offset": 14125971,
+			"compressed": 112
+		},
+		"textures/gui/sprites/container/slot/quartz.png": {
+			"sha1": "7fb05beee401579ee3f0fba018aa4912fbe62ec2",
+			"size": 130,
+			"offset": 14126405,
+			"compressed": 125
+		},
+		"textures/gui/sprites/container/slot/redstone_dust.png": {
+			"sha1": "5d0a6499c81ef9fadb5b44c59220c290e3f15221",
+			"size": 116,
+			"offset": 14126646,
+			"compressed": 114
+		},
+		"textures/gui/sprites/container/slot/shovel.png": {
+			"sha1": "fbc7e9170de0549ffb4ca2f35cea744e2024264c",
+			"size": 102,
+			"offset": 14127310,
+			"compressed": 99
+		},
+		"textures/gui/sprites/container/slot/smithing_template_armor_trim.png": {
+			"sha1": "379a5837818ec88253afb0b5022423ec6ce7893c",
+			"size": 124,
+			"offset": 14127540,
+			"compressed": 119
+		},
+		"textures/gui/sprites/container/slot/smithing_template_netherite_upgrade.png": {
+			"sha1": "0848239aba0df43f22aef4c30d14ccce935b1986",
+			"size": 90,
+			"offset": 14127797,
+			"compressed": 86
+		},
+		"textures/gui/sprites/container/slot/sword.png": {
+			"sha1": "0dae942d678382f60a44c927d4aa1545374b2f27",
+			"size": 116,
+			"offset": 14128206,
+			"compressed": 112
+		},
+		"textures/gui/sprites/container/smithing/error.png": {
+			"sha1": "d7a8450f43049f6c58c37aad4881d5a0c3f1fcdc",
+			"size": 157,
+			"offset": 14128535,
+			"compressed": 156
+		},
+		"textures/item/amethyst_shard.png": {
+			"sha1": "b0ec0f97d7372db539418f07628a8f419f350df1",
+			"size": 183,
+			"offset": 14360344,
+			"compressed": 179
+		},
+		"textures/item/bolt_armor_trim_smithing_template.png": {
+			"sha1": "368e38fb142c2fe8b15eecb0a043abb504db1523",
+			"size": 225,
+			"offset": 14375289,
+			"compressed": 222
+		},
+		"textures/item/coast_armor_trim_smithing_template.png": {
+			"sha1": "b3151dc142e8b95086c3569385451682e42b1c25",
+			"size": 267,
+			"offset": 14413637,
+			"compressed": 267
+		},
+		"textures/item/copper_ingot.png": {
+			"sha1": "d7379aca7f8c9d607942c74ecd6e1481127c8170",
+			"size": 196,
+			"offset": 14429907,
+			"compressed": 192
+		},
+		"textures/item/dragon_breath.png": {
+			"sha1": "b040d3ec03e29d14934885274a1c37c6290a6152",
+			"size": 198,
+			"offset": 14446138,
+			"compressed": 195
+		},
+		"textures/item/dune_armor_trim_smithing_template.png": {
+			"sha1": "70b14595f168252d6a2e5f758803ef713c58cb74",
+			"size": 224,
+			"offset": 14447067,
+			"compressed": 223
+		},
 		"textures/item/elytra.png": {
 			"sha1": "5e8cd8988f0585f1814dabd8537532446094ecad",
 			"size": 199,
@@ -352,11 +834,527 @@
 			"offset": 14448543,
 			"compressed": 188
 		},
+		"textures/item/eye_armor_trim_smithing_template.png": {
+			"sha1": "ab8e1afb3aacce17d3c45507be746e7c65dd52cc",
+			"size": 211,
+			"offset": 14453130,
+			"compressed": 211
+		},
+		"textures/item/flow_armor_trim_smithing_template.png": {
+			"sha1": "d9ed0dd26dea2831cd185e5893a3e19f4e3fddce",
+			"size": 210,
+			"offset": 14456993,
+			"compressed": 208
+		},
+		"textures/item/host_armor_trim_smithing_template.png": {
+			"sha1": "c76344721f556937f7648dc10b5d90cd1215f1ba",
+			"size": 203,
+			"offset": 14476593,
+			"compressed": 200
+		},
+		"textures/item/netherite_axe.png": {
+			"sha1": "cc56ee8429f70b2c189308d0854a6c20a8700409",
+			"size": 184,
+			"offset": 14518083,
+			"compressed": 183
+		},
+		"textures/item/netherite_boots.png": {
+			"sha1": "78d045368d028cc4f283f0d39e662d9f481b7aaa",
+			"size": 171,
+			"offset": 14518362,
+			"compressed": 170
+		},
+		"textures/item/netherite_chestplate.png": {
+			"sha1": "7dfa4f45c3d77b072642adec700386db7593d2d2",
+			"size": 216,
+			"offset": 14518633,
+			"compressed": 212
+		},
+		"textures/item/netherite_helmet.png": {
+			"sha1": "ce0e30822c0b465f18d5550160a954ef1607f6cb",
+			"size": 161,
+			"offset": 14518942,
+			"compressed": 160
+		},
+		"textures/item/netherite_hoe.png": {
+			"sha1": "bc6bfd936756f756143993c80c02175bf8a5b5e8",
+			"size": 165,
+			"offset": 14519196,
+			"compressed": 166
+		},
+		"textures/item/netherite_horse_armor.png": {
+			"sha1": "5a3a0eb97760e80e7435795d9e2bde79209bed77",
+			"size": 184,
+			"offset": 14519464,
+			"compressed": 178
+		},
+		"textures/item/netherite_ingot.png": {
+			"sha1": "dfc4a2d2a2c8a612144012a81f63b7ee48074c5f",
+			"size": 208,
+			"offset": 14519738,
+			"compressed": 204
+		},
+		"textures/item/netherite_leggings.png": {
+			"sha1": "9b7fb80c785e86ac2f0ef9c91042c372cdedfee6",
+			"size": 176,
+			"offset": 14520041,
+			"compressed": 176
+		},
+		"textures/item/netherite_pickaxe.png": {
+			"sha1": "34e051d990696699379ee3d288d0483047001491",
+			"size": 187,
+			"offset": 14520609,
+			"compressed": 181
+		},
+		"textures/item/netherite_scrap.png": {
+			"sha1": "cb52554153687b3d16704c46740d11ffd2472c9b",
+			"size": 189,
+			"offset": 14520886,
+			"compressed": 185
+		},
+		"textures/item/netherite_shovel.png": {
+			"sha1": "82e0373781662344a890867e190e2a25c162b0e4",
+			"size": 160,
+			"offset": 14521168,
+			"compressed": 160
+		},
+		"textures/item/netherite_sword.png": {
+			"sha1": "0dae0f47ec0d7fc58ff71206b803d375ec7af326",
+			"size": 203,
+			"offset": 14522019,
+			"compressed": 199
+		},
+		"textures/item/netherite_upgrade_smithing_template.png": {
+			"sha1": "8f8229e84bd46160c72db86e54ee3940843437c3",
+			"size": 197,
+			"offset": 14522334,
+			"compressed": 193
+		},
+		"textures/item/raiser_armor_trim_smithing_template.png": {
+			"sha1": "4f6bdd84705d0908ff09f12488c8db2cac57d13c",
+			"size": 215,
+			"offset": 14547271,
+			"compressed": 213
+		},
+		"textures/item/resin_brick.png": {
+			"sha1": "2f3dcd13d1c4cfc5fa60c6d176204b24a9199d1e",
+			"size": 198,
+			"offset": 14562181,
+			"compressed": 196
+		},
+		"textures/item/rib_armor_trim_smithing_template.png": {
+			"sha1": "c1face1473b0a6a9a314def64dbe94af6212fb77",
+			"size": 227,
+			"offset": 14562775,
+			"compressed": 225
+		},
+		"textures/item/sentry_armor_trim_smithing_template.png": {
+			"sha1": "fdfe1a94765e3c82c9d1ff84b7224950c7ddf122",
+			"size": 207,
+			"offset": 14565870,
+			"compressed": 204
+		},
+		"textures/item/shaper_armor_trim_smithing_template.png": {
+			"sha1": "d027cb843a7ff4d7e32b0c7d51d3c4123ddbd705",
+			"size": 208,
+			"offset": 14566190,
+			"compressed": 205
+		},
+		"textures/item/silence_armor_trim_smithing_template.png": {
+			"sha1": "6acdbf9ad76d655cc6d7ee99775aaba0652ad8e8",
+			"size": 254,
+			"offset": 14568283,
+			"compressed": 253
+		},
+		"textures/item/snout_armor_trim_smithing_template.png": {
+			"sha1": "868a19a0fd8c069e3c35cc5fb6b205a78616d7c1",
+			"size": 208,
+			"offset": 14571759,
+			"compressed": 205
+		},
+		"textures/item/spire_armor_trim_smithing_template.png": {
+			"sha1": "a307fe95b8a36d9f1926e8d7461c511a7efb8f39",
+			"size": 209,
+			"offset": 14574435,
+			"compressed": 207
+		},
+		"textures/item/tide_armor_trim_smithing_template.png": {
+			"sha1": "9228554e29ee4ad1ecf4d8b625f8500eb85672aa",
+			"size": 221,
+			"offset": 14583979,
+			"compressed": 219
+		},
 		"textures/item/totem_of_undying.png": {
 			"sha1": "89d8ddeb032970e7655f7084261a0b0ad850fbec",
 			"size": 205,
 			"offset": 14585358,
 			"compressed": 203
+		},
+		"textures/item/vex_armor_trim_smithing_template.png": {
+			"sha1": "dd43b87e2776048ef4d74417b28290f4336cb82c",
+			"size": 213,
+			"offset": 14588673,
+			"compressed": 212
+		},
+		"textures/item/ward_armor_trim_smithing_template.png": {
+			"sha1": "1495f3228cf67f3fe72f7c3bd494dfa0045a35dc",
+			"size": 218,
+			"offset": 14590368,
+			"compressed": 215
+		},
+		"textures/item/wayfinder_armor_trim_smithing_template.png": {
+			"sha1": "4031ce66615f2cb190d3069f17a56c349e4dfb23",
+			"size": 216,
+			"offset": 14592961,
+			"compressed": 214
+		},
+		"textures/item/wild_armor_trim_smithing_template.png": {
+			"sha1": "b5233ada41bdcbb2304070c97176868261939309",
+			"size": 252,
+			"offset": 14596540,
+			"compressed": 251
+		},
+		"textures/palettes/trim/amethyst.png": {
+			"sha1": "10796396fafa3feac23f807c5183d23a705f4f2e",
+			"size": 90,
+			"offset": 14868119,
+			"compressed": 87
+		},
+		"textures/palettes/trim/copper.png": {
+			"sha1": "c05c58868e075b95c15a7010eaa73e144d00deee",
+			"size": 90,
+			"offset": 14868302,
+			"compressed": 87
+		},
+		"textures/palettes/trim/copper_darker.png": {
+			"sha1": "d433814f057b8799b768d7cd6f654c2a9e635a38",
+			"size": 90,
+			"offset": 14868492,
+			"compressed": 87
+		},
+		"textures/palettes/trim/diamond.png": {
+			"sha1": "7f9c921c79935ae41250c3666dd5323a3fdc0d29",
+			"size": 90,
+			"offset": 14868676,
+			"compressed": 87
+		},
+		"textures/palettes/trim/diamond_darker.png": {
+			"sha1": "326cb935034950b3f4d950921a5b52c816d7ef44",
+			"size": 90,
+			"offset": 14868867,
+			"compressed": 87
+		},
+		"textures/palettes/trim/emerald.png": {
+			"sha1": "5344f28d234265a85758fff896fc51c1e59dbbe2",
+			"size": 90,
+			"offset": 14869051,
+			"compressed": 85
+		},
+		"textures/palettes/trim/gold.png": {
+			"sha1": "5c3d6965a4dfbe8718a3ec5a87b21a5889ddac3d",
+			"size": 91,
+			"offset": 14869230,
+			"compressed": 88
+		},
+		"textures/palettes/trim/gold_darker.png": {
+			"sha1": "e46c7f1ab95f36fe9b487d3955d1b111c79b7e27",
+			"size": 90,
+			"offset": 14869419,
+			"compressed": 86
+		},
+		"textures/palettes/trim/iron.png": {
+			"sha1": "b3f107aa252c4c9560694ac4659abf86ac426065",
+			"size": 90,
+			"offset": 14869599,
+			"compressed": 87
+		},
+		"textures/palettes/trim/iron_darker.png": {
+			"sha1": "730ed4447584fab2a99db00a03c7bc64955a54f3",
+			"size": 89,
+			"offset": 14869787,
+			"compressed": 86
+		},
+		"textures/palettes/trim/lapis.png": {
+			"sha1": "cc0fe489a66067676d21474c936d9de6e58e96b1",
+			"size": 90,
+			"offset": 14869968,
+			"compressed": 87
+		},
+		"textures/palettes/trim/netherite.png": {
+			"sha1": "4ce03243499fb5b6252eadee440487dea9fa4288",
+			"size": 90,
+			"offset": 14870154,
+			"compressed": 87
+		},
+		"textures/palettes/trim/netherite_darker.png": {
+			"sha1": "344ab90f606f1e253facb9693ee23df1857f5278",
+			"size": 90,
+			"offset": 14870347,
+			"compressed": 87
+		},
+		"textures/palettes/trim/quartz.png": {
+			"sha1": "764ac0a3c865e9f93e77e8110f668f16b00e00b5",
+			"size": 90,
+			"offset": 14870530,
+			"compressed": 87
+		},
+		"textures/palettes/trim/redstone.png": {
+			"sha1": "c290730ba8ad2184066ad8b93d75e1944ddd3547",
+			"size": 90,
+			"offset": 14870715,
+			"compressed": 86
+		},
+		"textures/palettes/trim/resin.png": {
+			"sha1": "c5c54a8b4aac6ceb8a4d0e98f112d0920345ceea",
+			"size": 90,
+			"offset": 14870896,
+			"compressed": 87
+		},
+		"textures/palettes/trim_base.png": {
+			"sha1": "f722805092f59657740581babb045ecfd9b79e0a",
+			"size": 68,
+			"offset": 14867871,
+			"compressed": 62
+		},
+		"textures/trims/entity/humanoid/bolt.png": {
+			"sha1": "4169ac0f15f8b592c610cad238147c4ecba87d1d",
+			"size": 265,
+			"offset": 14933404,
+			"compressed": 267
+		},
+		"textures/trims/entity/humanoid/coast.png": {
+			"sha1": "a52f18058a73572424dcd4c34aace1b3fc1b7104",
+			"size": 166,
+			"offset": 14933927,
+			"compressed": 164
+		},
+		"textures/trims/entity/humanoid/dune.png": {
+			"sha1": "dafa92b9372279bb5aaac68700e618fe1f73ff22",
+			"size": 218,
+			"offset": 14934347,
+			"compressed": 213
+		},
+		"textures/trims/entity/humanoid/eye.png": {
+			"sha1": "d99242757f2388c3a501ba8ccde84b70e3974569",
+			"size": 181,
+			"offset": 14934814,
+			"compressed": 181
+		},
+		"textures/trims/entity/humanoid/flow.png": {
+			"sha1": "06507f6b1b621d75516878c0ef76a184c9fd850a",
+			"size": 247,
+			"offset": 14935249,
+			"compressed": 246
+		},
+		"textures/trims/entity/humanoid/host.png": {
+			"sha1": "4f97858664f6ac7610824dfc7291f32347749d63",
+			"size": 177,
+			"offset": 14935750,
+			"compressed": 176
+		},
+		"textures/trims/entity/humanoid/raiser.png": {
+			"sha1": "67523d8954bd09dd62cff3fca2a250bd333ddf1c",
+			"size": 192,
+			"offset": 14936183,
+			"compressed": 191
+		},
+		"textures/trims/entity/humanoid/rib.png": {
+			"sha1": "7454e5e91402c23a3e2c9bc91eae8692da07e4cb",
+			"size": 163,
+			"offset": 14936630,
+			"compressed": 159
+		},
+		"textures/trims/entity/humanoid/sentry.png": {
+			"sha1": "893f758d4550955109ffcda44e4078fcdec9b578",
+			"size": 170,
+			"offset": 14937045,
+			"compressed": 168
+		},
+		"textures/trims/entity/humanoid/shaper.png": {
+			"sha1": "f7d57e1e3ce65b21e0dc55dbc445a62b643ac9ea",
+			"size": 169,
+			"offset": 14937472,
+			"compressed": 169
+		},
+		"textures/trims/entity/humanoid/silence.png": {
+			"sha1": "7fbe11e7e92237c0b42b76b7bd4ba4ec062911f2",
+			"size": 401,
+			"offset": 14937901,
+			"compressed": 406
+		},
+		"textures/trims/entity/humanoid/snout.png": {
+			"sha1": "2ce73506665e8a06071da11153db569c953e66fe",
+			"size": 195,
+			"offset": 14938566,
+			"compressed": 195
+		},
+		"textures/trims/entity/humanoid/spire.png": {
+			"sha1": "b79071e0296670c5b7abf80f05c7315852bf4a94",
+			"size": 208,
+			"offset": 14939018,
+			"compressed": 207
+		},
+		"textures/trims/entity/humanoid/tide.png": {
+			"sha1": "10f0f3e7830ef269bcd024ac354154f891aa9b32",
+			"size": 196,
+			"offset": 14939481,
+			"compressed": 195
+		},
+		"textures/trims/entity/humanoid/vex.png": {
+			"sha1": "920e1074b07cc3406ed2a84318419291e2645750",
+			"size": 187,
+			"offset": 14939930,
+			"compressed": 186
+		},
+		"textures/trims/entity/humanoid/ward.png": {
+			"sha1": "3b5341118c8a5a7642a4cc9d93f8dc51fc202666",
+			"size": 204,
+			"offset": 14940370,
+			"compressed": 203
+		},
+		"textures/trims/entity/humanoid/wayfinder.png": {
+			"sha1": "b719b7a5ffc9377a67604da3592d0f3e0029f5fb",
+			"size": 201,
+			"offset": 14940833,
+			"compressed": 200
+		},
+		"textures/trims/entity/humanoid/wild.png": {
+			"sha1": "ea0007e3373e29b5fc525225b7f8088a250ede58",
+			"size": 207,
+			"offset": 14941293,
+			"compressed": 206
+		},
+		"textures/trims/entity/humanoid_leggings/bolt.png": {
+			"sha1": "c99e0eddd7782f15f31c5945b24e79ec08760bdd",
+			"size": 166,
+			"offset": 14941868,
+			"compressed": 164
+		},
+		"textures/trims/entity/humanoid_leggings/coast.png": {
+			"sha1": "9b9e91426b1eb98e9b5d61b623ad1c6960284afa",
+			"size": 134,
+			"offset": 14942306,
+			"compressed": 131
+		},
+		"textures/trims/entity/humanoid_leggings/dune.png": {
+			"sha1": "57cb5391305af1b96aa5fab0e2747482c231c6a7",
+			"size": 142,
+			"offset": 14942711,
+			"compressed": 135
+		},
+		"textures/trims/entity/humanoid_leggings/eye.png": {
+			"sha1": "1a02e216936cfe7e0f14c099262d3001b7a74979",
+			"size": 141,
+			"offset": 14943118,
+			"compressed": 137
+		},
+		"textures/trims/entity/humanoid_leggings/flow.png": {
+			"sha1": "7d7bba6c54000a5a9499feacdadea9f93dd8d02b",
+			"size": 144,
+			"offset": 14943527,
+			"compressed": 137
+		},
+		"textures/trims/entity/humanoid_leggings/host.png": {
+			"sha1": "1f51d5c2e9c491b90d6f0d589229ad258da28c8a",
+			"size": 140,
+			"offset": 14943937,
+			"compressed": 136
+		},
+		"textures/trims/entity/humanoid_leggings/raiser.png": {
+			"sha1": "d0bfb31828d3db7fef972024acf16b10fe0c50d0",
+			"size": 138,
+			"offset": 14944348,
+			"compressed": 135
+		},
+		"textures/trims/entity/humanoid_leggings/rib.png": {
+			"sha1": "dad087774786a684a519ce7a2d2143d6ccbd3b79",
+			"size": 119,
+			"offset": 14944757,
+			"compressed": 118
+		},
+		"textures/trims/entity/humanoid_leggings/sentry.png": {
+			"sha1": "50ae202aa79b40752304014152b7df48d339f18d",
+			"size": 126,
+			"offset": 14945149,
+			"compressed": 122
+		},
+		"textures/trims/entity/humanoid_leggings/shaper.png": {
+			"sha1": "57061e161e5f877d5017b749570e2748d08b5064",
+			"size": 130,
+			"offset": 14945548,
+			"compressed": 126
+		},
+		"textures/trims/entity/humanoid_leggings/silence.png": {
+			"sha1": "bf0a2463b99a8074197f921f12d189bf09f4d9a2",
+			"size": 243,
+			"offset": 14945952,
+			"compressed": 242
+		},
+		"textures/trims/entity/humanoid_leggings/snout.png": {
+			"sha1": "4a90804f5ff4585706009ee8b38aa075379431f1",
+			"size": 133,
+			"offset": 14946471,
+			"compressed": 128
+		},
+		"textures/trims/entity/humanoid_leggings/spire.png": {
+			"sha1": "49026ad72efcd6d85bd65606abacdc1a76f7093d",
+			"size": 139,
+			"offset": 14946874,
+			"compressed": 136
+		},
+		"textures/trims/entity/humanoid_leggings/tide.png": {
+			"sha1": "21913db811cfbb85ab9f2ea04634809936717948",
+			"size": 149,
+			"offset": 14947284,
+			"compressed": 145
+		},
+		"textures/trims/entity/humanoid_leggings/vex.png": {
+			"sha1": "bd2a9fb5622c0d90489bbee6d6ef3cf20ef15cef",
+			"size": 120,
+			"offset": 14947701,
+			"compressed": 114
+		},
+		"textures/trims/entity/humanoid_leggings/ward.png": {
+			"sha1": "f8f787df355d1429c16eac9901f96a7633fda778",
+			"size": 150,
+			"offset": 14948087,
+			"compressed": 148
+		},
+		"textures/trims/entity/humanoid_leggings/wayfinder.png": {
+			"sha1": "f694ffb25126b7e09392ea8d50ee59f921e521cd",
+			"size": 148,
+			"offset": 14948513,
+			"compressed": 145
+		},
+		"textures/trims/entity/humanoid_leggings/wild.png": {
+			"sha1": "7c2cd264b55c8e57bc30167853b5283d733b9e44",
+			"size": 137,
+			"offset": 14948936,
+			"compressed": 134
+		},
+		"textures/trims/items/boots_trim.png": {
+			"sha1": "9562c4309d674bfeaccc7de053dd3817a085e5f4",
+			"size": 98,
+			"offset": 14949416,
+			"compressed": 94
+		},
+		"textures/trims/items/chestplate_trim.png": {
+			"sha1": "9761dcb2271136d6cfbb11fbeac6a0749cd5d582",
+			"size": 115,
+			"offset": 14949613,
+			"compressed": 110
+		},
+		"textures/trims/items/helmet_trim.png": {
+			"sha1": "b56bd3c86b86c436b182c0c34fe9cd2f5605e3bc",
+			"size": 98,
+			"offset": 14949822,
+			"compressed": 91
+		},
+		"textures/trims/items/leggings_trim.png": {
+			"sha1": "6093e5659e7424228ee1d7116f39d4937c33af0e",
+			"size": 90,
+			"offset": 14950014,
+			"compressed": 86
 		}
 	}
 }

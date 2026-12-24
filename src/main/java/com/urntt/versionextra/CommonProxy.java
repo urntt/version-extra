@@ -1,5 +1,6 @@
 package com.urntt.versionextra;
 
+import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -9,6 +10,11 @@ public class CommonProxy {
 	}
 
 	public void init() {
+	}
+
+	/** The screen that shows {@code window}. Only clients open some. */
+	public Object createScreen(final Container window) {
+		return null;
 	}
 
 	/** Called on a network thread when the server lets the player not use {@code item} for {@code ticks}. */

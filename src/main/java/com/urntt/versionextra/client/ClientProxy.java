@@ -3,14 +3,25 @@ package com.urntt.versionextra.client;
 import com.urntt.versionextra.CommonProxy;
 import com.urntt.versionextra.client.assets.NewerAssetEvents;
 import com.urntt.versionextra.client.glide.WingsLayer;
+import com.urntt.versionextra.client.gui.GrindstoneScreen;
+import com.urntt.versionextra.client.gui.SmithingScreen;
 import com.urntt.versionextra.client.item.BrokenItems;
 import com.urntt.versionextra.client.item.CooldownOverlay;
 import com.urntt.versionextra.client.item.ItemModels;
+import com.urntt.versionextra.client.netherite.HorseArmorPack;
 import com.urntt.versionextra.client.shield.ShieldModels;
 import com.urntt.versionextra.client.totem.TotemAnimation;
+import com.urntt.versionextra.client.trim.TrimmedIcons;
+import com.urntt.versionextra.client.trim.WornTrims;
 import com.urntt.versionextra.cooldown.Cooldowns;
+import com.urntt.versionextra.grindstone.ContainerGrindstone;
+import com.urntt.versionextra.smithing.ContainerSmithing;
+import com.urntt.versionextra.mixin.client.assets.MinecraftAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
@@ -27,16 +38,26 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new ShieldModels());
 		MinecraftForge.EVENT_BUS.register(new CooldownOverlay());
 		MinecraftForge.EVENT_BUS.register(new TotemAnimation());
+		MinecraftForge.EVENT_BUS.register(new TrimmedIcons());
+		((MinecraftAccessor) client).versionextra$defaultResourcePacks().add(new HorseArmorPack(client));
 		ItemModels.register();
 	}
 
 	@Override
 	public void init() {
+		((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(WornTrims.get());
 		WingsLayer.add(Minecraft.getMinecraft().getRenderManager());
 	}
 
 	public static NewerAssetEvents newerAssets() {
 		return newerAssets;
+	}
+
+	@Override
+	public Object createScreen(final Container window) {
+		InventoryPlayer inventory = Minecraft.getMinecraft().thePlayer.inventory;
+		return window instanceof ContainerGrindstone ? new GrindstoneScreen((ContainerGrindstone) window, inventory)
+				: new SmithingScreen((ContainerSmithing) window, inventory);
 	}
 
 	@Override

@@ -8,6 +8,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.urntt.versionextra.VersionExtraMod;
+import com.urntt.versionextra.block.ExtraBlockSounds;
 import com.urntt.versionextra.sound.ExtraSounds;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -60,7 +61,8 @@ class NewerFilesTest {
 		Set<String> events = new TreeSet<>();
 		for (Map.Entry<String, JsonElement> event : own.entrySet()) {
 			events.add(event.getKey());
-			assertEquals("player", event.getValue().getAsJsonObject().get("category").getAsString());
+			assertEquals(event.getKey().startsWith("block.") ? "block" : "player",
+					event.getValue().getAsJsonObject().get("category").getAsString(), event.getKey());
 			for (JsonElement sound : event.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
 				assertTrue(sound.getAsJsonObject().get("name").getAsString().startsWith("minecraft:"), event.getKey());
 			}
@@ -68,7 +70,13 @@ class NewerFilesTest {
 		assertEquals(new TreeSet<>(this.files.soundEvents().keySet()), events);
 		Set<String> played = new TreeSet<>();
 		for (Field field : ExtraSounds.class.getFields()) {
-			played.add((String) field.get(null));
+			Object sound = field.get(null);
+			if (sound instanceof ExtraBlockSounds) {
+				played.add(((ExtraBlockSounds) sound).getBreakSound());
+				played.add(((ExtraBlockSounds) sound).getStepSound());
+			} else {
+				played.add((String) sound);
+			}
 		}
 		assertEquals(events.stream().map(event -> VersionExtraMod.MOD_ID + ":" + event).collect(Collectors.toSet()), played);
 	}

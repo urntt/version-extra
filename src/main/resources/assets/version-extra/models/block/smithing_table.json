@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "version-extra:block/smithing_table_front",
+		"down": "version-extra:block/smithing_table_bottom",
+		"up": "version-extra:block/smithing_table_top",
+		"north": "version-extra:block/smithing_table_front",
+		"south": "version-extra:block/smithing_table_front",
+		"east": "version-extra:block/smithing_table_side",
+		"west": "version-extra:block/smithing_table_side"
+	}
+}

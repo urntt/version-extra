@@ -1,0 +1,57 @@
+{
+	"variants": {
+		"face=floor,facing=north": {
+			"model": "version-extra:grindstone"
+		},
+		"face=floor,facing=east": {
+			"model": "version-extra:grindstone",
+			"y": 90
+		},
+		"face=floor,facing=south": {
+			"model": "version-extra:grindstone",
+			"y": 180
+		},
+		"face=floor,facing=west": {
+			"model": "version-extra:grindstone",
+			"y": 270
+		},
+		"face=wall,facing=north": {
+			"model": "version-extra:grindstone",
+			"x": 90
+		},
+		"face=wall,facing=east": {
+			"model": "version-extra:grindstone",
+			"x": 90,
+			"y": 90
+		},
+		"face=wall,facing=south": {
+			"model": "version-extra:grindstone",
+			"x": 90,
+			"y": 180
+		},
+		"face=wall,facing=west": {
+			"model": "version-extra:grindstone",
+			"x": 90,
+			"y": 270
+		},
+		"face=ceiling,facing=north": {
+			"model": "version-extra:grindstone",
+			"x": 180,
+			"y": 180
+		},
+		"face=ceiling,facing=east": {
+			"model": "version-extra:grindstone",
+			"x": 180,
+			"y": 270
+		},
+		"face=ceiling,facing=south": {
+			"model": "version-extra:grindstone",
+			"x": 180
+		},
+		"face=ceiling,facing=west": {
+			"model": "version-extra:grindstone",
+			"x": 180,
+			"y": 90
+		}
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/diamond_shovel",
+	"textures": {
+		"layer0": "version-extra:item/netherite_shovel"
+	}
+}

@@ -9,6 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.urntt.versionextra.trim.TrimMaterial;
+import com.urntt.versionextra.trim.TrimPattern;
 import java.io.BufferedReader;
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -28,6 +30,8 @@ import java.util.Map;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.item.EnumDyeColor;
 import org.junit.jupiter.api.Test;
 
@@ -41,6 +45,11 @@ class TranslationsTest {
 	/** Items cannot be created without the game, so their names are read from where the mod registers them. */
 	private static final Path ITEMS = Paths.get("src/main/java/com/urntt/versionextra/item/ExtraItems.java");
 	private static final Pattern ITEM = Pattern.compile(" add\\(\"([a-z_]+)\", new ");
+	private static final Path BLOCKS = Paths.get("src/main/java/com/urntt/versionextra/block/ExtraBlocks.java");
+	private static final Pattern BLOCK = Pattern.compile(" add\\(\"([a-z_]+)\", new ");
+	/** Keys that the code spells out, such as those of screens. */
+	private static final Path CODE = Paths.get("src/main/java");
+	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:container|item)\\.version-extra\\.[a-z_.]+[a-z])\"");
 	/** The causes of death that 1.8.9 does not have, each alone and with someone who fought the player. */
 	private static final List<String> DEATHS = Arrays.asList("fireworks", "flyIntoWall");
 	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("title", "question", "otherwise", "download", "retry",
@@ -98,6 +107,24 @@ class TranslationsTest {
 		Matcher items = ITEM.matcher(new String(Files.readAllBytes(ITEMS), StandardCharsets.UTF_8));
 		while (items.find()) {
 			keys.add("item." + VersionExtraMod.MOD_ID + "." + items.group(1) + ".name");
+		}
+		Matcher blocks = BLOCK.matcher(new String(Files.readAllBytes(BLOCKS), StandardCharsets.UTF_8));
+		while (blocks.find()) {
+			keys.add("tile." + VersionExtraMod.MOD_ID + "." + blocks.group(1) + ".name");
+		}
+		for (TrimPattern pattern : TrimPattern.values()) {
+			keys.add(pattern.nameKey());
+		}
+		for (TrimMaterial material : TrimMaterial.values()) {
+			keys.add(material.nameKey());
+		}
+		try (Stream<Path> files = Files.walk(CODE)) {
+			for (Path file : files.filter(path -> path.toString().endsWith(".java")).collect(Collectors.toList())) {
+				Matcher written = WRITTEN_KEY.matcher(new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
+				while (written.find()) {
+					keys.add(written.group(1));
+				}
+			}
 		}
 		assertFalse(keys.isEmpty(), "the mod should have items");
 		for (EnumDyeColor color : EnumDyeColor.values()) {
