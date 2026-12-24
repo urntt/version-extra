@@ -1,0 +1,40 @@
+death.attack.fireworks=%1$s随着一声巨响消失了
+death.attack.fireworks.player=%1$s在与%2$s战斗时随着一声巨响消失了
+death.attack.flyIntoWall=%1$s感受到了动能
+death.attack.flyIntoWall.player=%1$s在试图逃离%2$s时感受到了动能
+
+item.version-extra.elytra.name=鞘翅
+item.version-extra.shield.name=盾牌
+item.version-extra.shield.black.name=黑色盾牌
+item.version-extra.shield.blue.name=蓝色盾牌
+item.version-extra.shield.brown.name=棕色盾牌
+item.version-extra.shield.cyan.name=青色盾牌
+item.version-extra.shield.gray.name=灰色盾牌
+item.version-extra.shield.green.name=绿色盾牌
+item.version-extra.shield.lightBlue.name=淡蓝色盾牌
+item.version-extra.shield.lime.name=黄绿色盾牌
+item.version-extra.shield.magenta.name=品红色盾牌
+item.version-extra.shield.orange.name=橙色盾牌
+item.version-extra.shield.pink.name=粉红色盾牌
+item.version-extra.shield.purple.name=紫色盾牌
+item.version-extra.shield.red.name=红色盾牌
+item.version-extra.shield.silver.name=淡灰色盾牌
+item.version-extra.shield.white.name=白色盾牌
+item.version-extra.shield.yellow.name=黄色盾牌
+item.version-extra.totem_of_undying.name=不死图腾
+
+screen.version-extra.newer_assets.title=新版音效和材质
+screen.version-extra.newer_assets.question=version-extra 的物品会用到 Minecraft %s 的音效和材质，其中 %s 个还没有。这个模组不能自带它们，但可以从 Mojang 下载(%s KB)，下载后保存在你的电脑上。
+screen.version-extra.newer_assets.otherwise=没有它们时，会播放 1.8.9 里相近的音效，显示模组自己画的简单材质。
+screen.version-extra.newer_assets.download=下载
+screen.version-extra.newer_assets.retry=重试
+screen.version-extra.newer_assets.decline=不下载
+screen.version-extra.newer_assets.progress=正在下载：%s / %s
+screen.version-extra.newer_assets.failed=下载失败：%s
+screen.version-extra.newer_assets.complete=%s 个 Minecraft %s 的音效和材质都已经有了。
+
+subtitles.version-extra.item.armor.equip_elytra=鞘翅窸窣作响
+subtitles.version-extra.item.elytra.flying=风声呼啸
+subtitles.version-extra.item.shield.block=盾牌挡住攻击
+subtitles.version-extra.item.shield.break=盾牌碎裂
+subtitles.version-extra.item.totem.use=不死图腾生效

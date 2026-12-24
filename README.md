@@ -4,11 +4,33 @@
 
 English | [中文](#中文)
 
-A Forge mod for Minecraft: Java Edition 1.8.9 that adds content of newer Minecraft versions, such as the shield, the elytra, and netherite.
+A Forge mod for Minecraft: Java Edition 1.8.9 that adds content of newer Minecraft versions, such as the shield, the elytra, and the totem of undying.
 
 It is the companion of [version for 1.8.9](https://github.com/urntt/version-forge), which brings newer behavior to 1.8.9 and lets players with and without it play together. Content cannot do that: everyone on a server needs to know its blocks and items. So it has a mod of its own, and each of the two works without the other.
 
-**This mod is in early development.** It has no content yet, and there is no release to download.
+**This mod is in development.** More content is planned, and there is no release to download yet.
+
+## Content
+
+Everything works as in Minecraft 26.4.1 unless noted. World generation stays 1.8.9's: nothing new is found in the world or in chests.
+
+| Item | How to get it | What it does |
+| --- | --- | --- |
+| Shield | Six planks around an iron ingot. With a banner, it takes on the banner's color and patterns | Hold right-click to block everything that comes from the front: hits, arrows, explosions. Hits of 3 and more wear it off, and an axe disables it for 5 seconds |
+| Elytra | Creative mode and commands only | Wear it on the chest and press jump in the air to glide. It lasts for 432 seconds; two of them repair each other. A firework rocket used on the way pulls you along for a while |
+| Totem of undying | Creative mode and commands only | Saves you from dying once while it is in your hand, except in the void |
+
+1.8.9 has no offhand, so you block with a shield in the main hand. If you also install [version for 1.8.9](https://github.com/urntt/version-forge), its offhand holds shields and totems, and you glide with its poses and camera.
+
+## Newer Sounds and Textures
+
+The content uses sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+
+1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
+2. Otherwise, the mod asks when the game starts whether it may download them from Mojang's servers. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the mod's entry in the mod list at any time.
+3. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod. Everything else works the same.
+
+The files are kept in `newer-assets` in the game's folder, which this mod shares with version for 1.8.9. Delete that folder to remove them and to be asked again. Servers do not need any of this.
 
 ## Risks
 
@@ -47,6 +69,8 @@ The game tests need a display. On a headless Linux machine, run them under Xvfb 
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
 
+With `-PversionForge=<path>`, the tests also run with [version for 1.8.9](https://github.com/urntt/version-forge) installed. The path is that of its development jar, which `./gradlew shadowJar` writes to `build/intermediates/` there.
+
 Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshots/`.
 
 ## License
@@ -57,11 +81,33 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 [English](#english) | 中文
 
-一个适用于 Minecraft Java 版 1.8.9 的 Forge 模组：加入更新版本的内容，例如盾牌、鞘翅和下界合金。
+一个适用于 Minecraft Java 版 1.8.9 的 Forge 模组：加入更新版本的内容，例如盾牌、鞘翅和不死图腾。
 
 它是 [1.8.9 版 version](https://github.com/urntt/version-forge) 的搭档。version 把新版本的行为带到 1.8.9，装了和没装它的玩家可以一起玩。新内容做不到这一点：服务器上的每个人都必须认识这些方块和物品。所以它们单独放在这个模组里，两个模组可以各自单独使用。
 
-**这个模组还在开发初期。** 目前没有任何内容，也没有可以下载的版本。
+**这个模组还在开发中。** 还会加入更多内容，目前没有可以下载的版本。
+
+## 内容
+
+除非另有说明，一切都和 Minecraft 26.4.1 里一样。世界生成保持 1.8.9 的样子：世界里和箱子里都找不到新东西。
+
+| 物品 | 怎样得到 | 作用 |
+| --- | --- | --- |
+| 盾牌 | 六块木板围着一个铁锭。和旗帜合成后，会带上旗帜的颜色和图案 | 按住右键，挡住来自前方的一切：攻击、箭、爆炸。3 点及以上的伤害会消耗耐久，斧会让它停用 5 秒 |
+| 鞘翅 | 只能在创造模式里或用命令得到 | 穿在胸部，在空中按跳跃键滑翔。能用 432 秒，两个鞘翅可以互相修复。途中使用烟花火箭会拉着你飞一段 |
+| 不死图腾 | 只能在创造模式里或用命令得到 | 拿在手里时，救你免于一次死亡，虚空除外 |
+
+1.8.9 没有副手，所以用主手里的盾牌格挡。如果同时安装 [1.8.9 版 version](https://github.com/urntt/version-forge)，它的副手可以拿盾牌和图腾，滑翔时也会用上它的姿态和视角。
+
+## 新版音效和材质
+
+这些内容用到了 1.8.9 没有的 26.4.1 音效和材质。它们属于 Mojang，所以本模组不包含它们，而是这样取得：
+
+1. 如果某个启动器已经在你的电脑上安装了 Minecraft 26.4.1，本模组会在游戏启动时从那里复制这些文件。官方启动器可以，其他把文件以同样方式放在游戏文件旁边的启动器也可以。
+2. 否则，本模组会在游戏启动时询问能不能从 Mojang 的服务器下载。总共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从模组列表里本模组的条目打开同一个界面。
+3. 没有这些文件时，你听到的是 1.8.9 里相近的音效，看到的是为本模组画的简单材质。其他一切都一样。
+
+文件保存在游戏文件夹里的 `newer-assets`，和 1.8.9 版 version 共用。删除这个文件夹就能移除它们，并会重新询问。服务器不需要这些文件。
 
 ## 风险
 
@@ -99,6 +145,8 @@ Gradle 使用 `gradle.properties` 里 `gradle_jdk_version` 指定的 JDK 版本�
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
+
+加上 `-PversionForge=<路径>` 时，测试会同时装上 [1.8.9 版 version](https://github.com/urntt/version-forge)。路径指向它的开发版 jar，在那个仓库里运行 `./gradlew shadowJar` 后位于 `build/intermediates/`。
 
 测试的截图保存在 `build/run/clientGameTest/screenshots/`。
 

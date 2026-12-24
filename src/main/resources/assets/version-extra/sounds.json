@@ -1,0 +1,82 @@
+{
+	"item.armor.equip_elytra": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:step/cloth1",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/cloth2",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/cloth3",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/cloth4",
+				"volume": 0.6,
+				"pitch": 1.1
+			}
+		]
+	},
+	"item.elytra.flying": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:minecart/inside",
+				"volume": 0.5,
+				"pitch": 0.8
+			}
+		]
+	},
+	"item.shield.block": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:mob/zombie/wood1",
+				"volume": 0.5,
+				"pitch": 1.0
+			},
+			{
+				"name": "minecraft:mob/zombie/wood2",
+				"volume": 0.5,
+				"pitch": 1.0
+			},
+			{
+				"name": "minecraft:mob/zombie/wood3",
+				"volume": 0.5,
+				"pitch": 1.0
+			},
+			{
+				"name": "minecraft:mob/zombie/wood4",
+				"volume": 0.5,
+				"pitch": 1.0
+			}
+		]
+	},
+	"item.shield.break": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/break",
+				"volume": 1.0,
+				"pitch": 1.0
+			}
+		]
+	},
+	"item.totem.use": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/levelup",
+				"volume": 1.0,
+				"pitch": 0.7
+			}
+		]
+	}
+}

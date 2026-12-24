@@ -5,8 +5,34 @@
   "compatibilityLevel": "JAVA_${java_version}",
   "refmap": "mixins.version-extra.refmap.json",
   "mixins": [
+    "combat.BurningArrowMixin",
+    "combat.ExplosionOriginMixin",
+    "combat.ShieldHolderMixin",
+    "combat.ShieldMixin",
+    "combat.WitherSkullMixin",
+    "entity.EntityAccessor",
+    "entity.PlayerAccessor",
+    "glide.FireworkMixin",
+    "glide.GlideConnectionMixin",
+    "glide.GlideMovementMixin",
+    "glide.GlidingPlayerMixin",
+    "glide.ItemUseMixin",
+    "glide.RocketAccessor",
+    "item.ArmorStandMixin",
+    "item.ChestSlotMixin",
+    "item.PlayerInventoryMixin",
+    "totem.TotemMixin"
   ],
   "client": [
+    "client.assets.MinecraftAccessor",
+    "client.glide.ArmorLayerAccessor",
+    "client.glide.CapeMixin",
+    "client.glide.GlideStartMixin",
+    "client.glide.GlidingModelMixin",
+    "client.glide.GlidingRenderMixin",
+    "client.item.ItemRenderMixin",
+    "client.shield.ShieldArmMixin",
+    "client.totem.TotemOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

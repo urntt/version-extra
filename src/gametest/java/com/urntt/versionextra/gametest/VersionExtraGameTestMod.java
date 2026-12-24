@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -23,6 +22,8 @@ public final class VersionExtraGameTestMod {
 	/** Names the classes of the tests to run, separated by commas; without it, all of them run. */
 	private static final String SELECTION_PROPERTY = "version-extra.gametests";
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionExtraClientGameTest(),
+			new VersionExtraShieldGameTest(), new VersionExtraShieldLooksGameTest(), new VersionExtraElytraGameTest(),
+			new VersionExtraElytraLooksGameTest(), new VersionExtraTotemGameTest(), new VersionExtraBothModsGameTest(),
 			new VersionExtraServerGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 15;
@@ -38,7 +39,7 @@ public final class VersionExtraGameTestMod {
 
 	@SubscribeEvent
 	public void onGuiOpen(final GuiOpenEvent event) {
-		if (event.gui instanceof GuiMainMenu && this.started.compareAndSet(false, true)) {
+		if (event.gui != null && this.started.compareAndSet(false, true)) {
 			ClientGameTestContext context = new ClientGameTestContext();
 			MinecraftForge.EVENT_BUS.register(context);
 			startDaemon("version-extra game test watchdog", () -> {
@@ -55,6 +56,7 @@ public final class VersionExtraGameTestMod {
 		try {
 			// Xvfb windows may never get focus; keep the game from pausing itself.
 			context.runOnClient(client -> client.gameSettings.pauseOnLostFocus = false);
+			StartQuestion.check(context);
 			for (ClientGameTest test : selectedTests()) {
 				String name = test.getClass().getSimpleName();
 				ClientGameTestContext.LOGGER.info("Running {}", name);

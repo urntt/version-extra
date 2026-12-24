@@ -10,6 +10,8 @@ plugins {
     id("com.gradleup.shadow")
 }
 
+apply(from = "gradle/newer-assets.gradle.kts")
+
 val mod_version: String by project
 val minecraft_version: String by project
 val forge_version: String by project
@@ -24,6 +26,9 @@ val mixinTweaker = "org.spongepowered.asm.launch.MixinTweaker"
 val modId = rootProject.name
 val mixinConfig = "mixins.$modId.json"
 val gameTestMixinConfig = "mixins.$modId-gametest.json"
+// Runs the client game tests together with urntt/version-forge, whose development jar (its shadowJar task) this names.
+val versionForge = providers.gradleProperty("versionForge").orNull
+
 val gameTestRunDir = "build/run/clientGameTest"
 
 version = "$mod_version+$minecraft_version"
@@ -129,6 +134,16 @@ tasks.withType<RunGameTask>().matching { it.name == "runClientGameTest" }.config
     dependsOn(cleanClientGameTestRun)
     // -PgameTests=<class>,<class> runs only those tests.
     providers.gradleProperty("gameTests").orNull?.let { systemProperty("$modId.gametests", it) }
+}
+if (versionForge != null) {
+    val installVersionForge by tasks.registering(Copy::class) {
+        mustRunAfter(cleanClientGameTestRun)
+        from(versionForge)
+        into("$gameTestRunDir/mods")
+    }
+    tasks.withType<RunGameTask>().matching { it.name == "runClientGameTest" }.configureEach {
+        dependsOn(installVersionForge)
+    }
 }
 
 tasks.processResources {

@@ -1,0 +1,40 @@
+death.attack.fireworks=%1$s went off with a bang
+death.attack.fireworks.player=%1$s went off with a bang while fighting %2$s
+death.attack.flyIntoWall=%1$s experienced kinetic energy
+death.attack.flyIntoWall.player=%1$s experienced kinetic energy while trying to escape %2$s
+
+item.version-extra.elytra.name=Elytra
+item.version-extra.shield.name=Shield
+item.version-extra.shield.black.name=Black Shield
+item.version-extra.shield.blue.name=Blue Shield
+item.version-extra.shield.brown.name=Brown Shield
+item.version-extra.shield.cyan.name=Cyan Shield
+item.version-extra.shield.gray.name=Gray Shield
+item.version-extra.shield.green.name=Green Shield
+item.version-extra.shield.lightBlue.name=Light Blue Shield
+item.version-extra.shield.lime.name=Lime Shield
+item.version-extra.shield.magenta.name=Magenta Shield
+item.version-extra.shield.orange.name=Orange Shield
+item.version-extra.shield.pink.name=Pink Shield
+item.version-extra.shield.purple.name=Purple Shield
+item.version-extra.shield.red.name=Red Shield
+item.version-extra.shield.silver.name=Light Gray Shield
+item.version-extra.shield.white.name=White Shield
+item.version-extra.shield.yellow.name=Yellow Shield
+item.version-extra.totem_of_undying.name=Totem of Undying
+
+screen.version-extra.newer_assets.title=Newer Sounds and Textures
+screen.version-extra.newer_assets.question=The items of version-extra use sounds and textures of Minecraft %s, and %s of them are missing. This mod may not include them, but it can download them from Mojang (%s KB). Your computer keeps them.
+screen.version-extra.newer_assets.otherwise=Without them, you hear similar sounds of 1.8.9 and see simple textures of this mod.
+screen.version-extra.newer_assets.download=Download
+screen.version-extra.newer_assets.retry=Try Again
+screen.version-extra.newer_assets.decline=Don't Download
+screen.version-extra.newer_assets.progress=Downloading: %s of %s
+screen.version-extra.newer_assets.failed=The download failed: %s
+screen.version-extra.newer_assets.complete=All %s sounds and textures of Minecraft %s are there.
+
+subtitles.version-extra.item.armor.equip_elytra=Elytra rustles
+subtitles.version-extra.item.elytra.flying=Wind rushes
+subtitles.version-extra.item.shield.block=Shield takes a hit
+subtitles.version-extra.item.shield.break=Shield breaks
+subtitles.version-extra.item.totem.use=Totem saves someone

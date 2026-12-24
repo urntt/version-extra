@@ -6,7 +6,15 @@ on: [pull_request, push]
 
 jobs:
   build:
+    name: build ${{ matrix.variant }}
     runs-on: ubuntu-24.04
+    strategy:
+      # A failure with version-forge says nothing about the mod alone, so let both variants finish.
+      fail-fast: false
+      matrix:
+        variant:
+          - without extra mods
+          - with version-forge
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -40,23 +48,37 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      # The jar is the same in both variants.
       - name: capture build artifacts
+        if: matrix.variant == 'without extra mods'
         uses: actions/upload-artifact@v7
         with:
           name: Artifacts
           path: build/libs/
+      - name: checkout version-forge
+        if: matrix.variant == 'with version-forge'
+        uses: actions/checkout@v6
+        with:
+          repository: urntt/version-forge
+          path: version-forge
+      - name: build version-forge
+        if: matrix.variant == 'with version-forge'
+        working-directory: version-forge
+        run: |
+          ./gradlew shadowJar
+          echo "GAME_TEST_ARGUMENTS=-PversionForge=$(ls "$PWD"/build/intermediates/*-dev-bundled.jar)" >> "$GITHUB_ENV"
       # Minecraft 1.8.9 uses LWJGL 2, which needs an OpenGL-capable X display
       # (Xvfb with Mesa's software renderer) and the xrandr tool.
       - name: install headless rendering
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri x11-xserver-utils
       - name: run client game tests
-        timeout-minutes: 15
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
+        timeout-minutes: 20
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest $GAME_TEST_ARGUMENTS
       - name: capture client game test screenshots and server logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Client game test results
+          name: Client game test results ${{ matrix.variant }}
           path: |
             build/run/clientGameTest/screenshots/
             build/run/clientGameTest/server-*/server.log

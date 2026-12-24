@@ -1,0 +1,70 @@
+{
+	"elytra": {
+		"textures": [
+			"entity/equipment/wings/elytra",
+			"item/elytra",
+			"item/elytra_broken"
+		],
+		"sounds": [
+			"item.armor.equip_elytra",
+			"item.elytra.flying"
+		]
+	},
+	"shield": {
+		"textures": [
+			"entity/shield/shield_base",
+			"entity/shield/shield_base_nopattern",
+			"entity/shield/base",
+			"entity/shield/border",
+			"entity/shield/bricks",
+			"entity/shield/circle",
+			"entity/shield/creeper",
+			"entity/shield/cross",
+			"entity/shield/curly_border",
+			"entity/shield/diagonal_left",
+			"entity/shield/diagonal_right",
+			"entity/shield/diagonal_up_left",
+			"entity/shield/diagonal_up_right",
+			"entity/shield/flower",
+			"entity/shield/gradient",
+			"entity/shield/gradient_up",
+			"entity/shield/half_horizontal",
+			"entity/shield/half_horizontal_bottom",
+			"entity/shield/half_vertical",
+			"entity/shield/half_vertical_right",
+			"entity/shield/mojang",
+			"entity/shield/rhombus",
+			"entity/shield/skull",
+			"entity/shield/small_stripes",
+			"entity/shield/square_bottom_left",
+			"entity/shield/square_bottom_right",
+			"entity/shield/square_top_left",
+			"entity/shield/square_top_right",
+			"entity/shield/straight_cross",
+			"entity/shield/stripe_bottom",
+			"entity/shield/stripe_center",
+			"entity/shield/stripe_downleft",
+			"entity/shield/stripe_downright",
+			"entity/shield/stripe_left",
+			"entity/shield/stripe_middle",
+			"entity/shield/stripe_right",
+			"entity/shield/stripe_top",
+			"entity/shield/triangle_bottom",
+			"entity/shield/triangle_top",
+			"entity/shield/triangles_bottom",
+			"entity/shield/triangles_top"
+		],
+		"sounds": [
+			"item.shield.block",
+			"item.shield.break"
+		]
+	},
+	"totem_of_undying": {
+		"textures": [
+			"item/totem_of_undying"
+		],
+		"sounds": [
+			"item.totem.use"
+		]
+	}
+}

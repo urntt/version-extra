@@ -1,0 +1,362 @@
+{
+	"minecraft": "26.4.1",
+	"client": "https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar",
+	"objects": "https://resources.download.minecraft.net",
+	"sounds": {
+		"item.armor.equip_elytra": [
+			"item/armor/equip_leather1",
+			"item/armor/equip_leather2",
+			"item/armor/equip_leather3",
+			"item/armor/equip_leather4",
+			"item/armor/equip_leather5",
+			"item/armor/equip_leather6"
+		],
+		"item.elytra.flying": [
+			{
+				"name": "item/elytra/elytra_loop",
+				"volume": 0.6
+			}
+		],
+		"item.shield.block": [
+			"item/shield/block1",
+			"item/shield/block2",
+			"item/shield/block3",
+			"item/shield/block4",
+			"item/shield/block5"
+		],
+		"item.shield.break": [
+			"random/break"
+		],
+		"item.totem.use": [
+			"item/totem/use_totem"
+		]
+	},
+	"files": {
+		"sounds/item/armor/equip_leather1.ogg": {
+			"sha1": "190fc3c07ce94bbb446911d1de5e71826e427162",
+			"size": 6631
+		},
+		"sounds/item/armor/equip_leather2.ogg": {
+			"sha1": "5ed8873c9403762b7e267c0fe90e414379216519",
+			"size": 7556
+		},
+		"sounds/item/armor/equip_leather3.ogg": {
+			"sha1": "2d63137e2ea2e90b1f24b98d72382f8ea26236dc",
+			"size": 7253
+		},
+		"sounds/item/armor/equip_leather4.ogg": {
+			"sha1": "637f51dad0819a54a95b0bf80931b54ec6acdcbb",
+			"size": 7441
+		},
+		"sounds/item/armor/equip_leather5.ogg": {
+			"sha1": "9501ca012db1c1484af6920b3e84fac716d5b197",
+			"size": 6261
+		},
+		"sounds/item/armor/equip_leather6.ogg": {
+			"sha1": "f4f12db42aa3ae8138adbcaf7a2e2d236ab094b0",
+			"size": 7226
+		},
+		"sounds/item/elytra/elytra_loop.ogg": {
+			"sha1": "75c3df1293a7a559a780b47d2f9e630e7b0a46ff",
+			"size": 137023
+		},
+		"sounds/item/shield/block1.ogg": {
+			"sha1": "f3b8dcde479d572a5c6973d5b73314eecd785dd6",
+			"size": 6388
+		},
+		"sounds/item/shield/block2.ogg": {
+			"sha1": "5d7950a8e81d01ecf611ec91f8d9c55dea8b542b",
+			"size": 5958
+		},
+		"sounds/item/shield/block3.ogg": {
+			"sha1": "b3622c3b48ea9f018d4eaa37d7ac59958b1b9626",
+			"size": 6312
+		},
+		"sounds/item/shield/block4.ogg": {
+			"sha1": "a8a9c58188055618b0478696edfdeeff0c3da51b",
+			"size": 6018
+		},
+		"sounds/item/shield/block5.ogg": {
+			"sha1": "1427db69fd890239451ba01a09774f3083e6980b",
+			"size": 6279
+		},
+		"sounds/item/totem/use_totem.ogg": {
+			"sha1": "f3fa2f7ac95f0bd8419b9638b2e6b289265e4b18",
+			"size": 37839
+		},
+		"sounds/random/break.ogg": {
+			"sha1": "8abcbed843fff26146330dde170862e64b8491ab",
+			"size": 7010
+		},
+		"textures/entity/equipment/wings/elytra.png": {
+			"sha1": "10521260a4f7179153f539f3ba0197984d7fccf6",
+			"size": 269,
+			"offset": 13039000,
+			"compressed": 271
+		},
+		"textures/entity/shield/base.png": {
+			"sha1": "01e9b8045cb1c58d0200702dff7d1c56942fae37",
+			"size": 158,
+			"offset": 13174952,
+			"compressed": 152
+		},
+		"textures/entity/shield/border.png": {
+			"sha1": "78d7a968f44306ecbc0a6e291a75b2c1c5bbf9cf",
+			"size": 141,
+			"offset": 13175200,
+			"compressed": 137
+		},
+		"textures/entity/shield/bricks.png": {
+			"sha1": "7afd4985e8677a815d0e8ab7fe549263202ce45f",
+			"size": 168,
+			"offset": 13175433,
+			"compressed": 164
+		},
+		"textures/entity/shield/circle.png": {
+			"sha1": "3cb8ccee3d904d10ccf5e601933b3c6e58b17a9d",
+			"size": 116,
+			"offset": 13175693,
+			"compressed": 110
+		},
+		"textures/entity/shield/creeper.png": {
+			"sha1": "550105334099b6387b96b52c2167570e14c21f83",
+			"size": 117,
+			"offset": 13175900,
+			"compressed": 112
+		},
+		"textures/entity/shield/cross.png": {
+			"sha1": "61e50d1bf10de29dcab6407cd1f2466f6f4f7f4e",
+			"size": 150,
+			"offset": 13176107,
+			"compressed": 146
+		},
+		"textures/entity/shield/curly_border.png": {
+			"sha1": "29d2b76c77c532a6e2ec2d4172379033206ce0e8",
+			"size": 179,
+			"offset": 13176355,
+			"compressed": 174
+		},
+		"textures/entity/shield/diagonal_left.png": {
+			"sha1": "ecfd55ac8323847794139cbf54ab268bd5e5adb7",
+			"size": 162,
+			"offset": 13176632,
+			"compressed": 156
+		},
+		"textures/entity/shield/diagonal_right.png": {
+			"sha1": "c780f1978122b35ae5fc73919ed04b7e0e257d1a",
+			"size": 161,
+			"offset": 13176892,
+			"compressed": 155
+		},
+		"textures/entity/shield/diagonal_up_left.png": {
+			"sha1": "992d27decacbd8e59bef5571cf3d31a7d0270acd",
+			"size": 164,
+			"offset": 13177153,
+			"compressed": 159
+		},
+		"textures/entity/shield/diagonal_up_right.png": {
+			"sha1": "7fbb680989842c47b05e519157c8faa455f2dfa5",
+			"size": 175,
+			"offset": 13177419,
+			"compressed": 171
+		},
+		"textures/entity/shield/flower.png": {
+			"sha1": "e4050ac39253d037bcc6ef81e890466d12ae7fb0",
+			"size": 122,
+			"offset": 13177926,
+			"compressed": 114
+		},
+		"textures/entity/shield/gradient.png": {
+			"sha1": "e4c3ff864ed4b20f20d80e1105173d87d1e87cb0",
+			"size": 280,
+			"offset": 13178366,
+			"compressed": 281
+		},
+		"textures/entity/shield/gradient_up.png": {
+			"sha1": "22050b297c4eaee6806142d5d36f507effb4532e",
+			"size": 278,
+			"offset": 13178748,
+			"compressed": 276
+		},
+		"textures/entity/shield/half_horizontal.png": {
+			"sha1": "7e5750aa3738437edfc6a0e97d8d8ecd67b13ea8",
+			"size": 129,
+			"offset": 13179354,
+			"compressed": 122
+		},
+		"textures/entity/shield/half_horizontal_bottom.png": {
+			"sha1": "cda202104153536650f280b991d2dc368b7a97dc",
+			"size": 143,
+			"offset": 13179588,
+			"compressed": 139
+		},
+		"textures/entity/shield/half_vertical.png": {
+			"sha1": "c046cc3e6f1d6549943fda8855a180235a2117d2",
+			"size": 136,
+			"offset": 13179830,
+			"compressed": 131
+		},
+		"textures/entity/shield/half_vertical_right.png": {
+			"sha1": "2a5a0eaa8598bd35ea2d07790f667c868664ef5b",
+			"size": 134,
+			"offset": 13180070,
+			"compressed": 129
+		},
+		"textures/entity/shield/mojang.png": {
+			"sha1": "a0486dfc653f2f501a3d95476ceb864f6acd0217",
+			"size": 134,
+			"offset": 13180295,
+			"compressed": 127
+		},
+		"textures/entity/shield/rhombus.png": {
+			"sha1": "8b766fec1261a7ddf376f02bbbdf3ac3248a89ca",
+			"size": 126,
+			"offset": 13180709,
+			"compressed": 121
+		},
+		"textures/entity/shield/shield_base.png": {
+			"sha1": "091c75be60da636d9690604530ca07e08f506e4b",
+			"size": 393,
+			"offset": 13180931,
+			"compressed": 398
+		},
+		"textures/entity/shield/shield_base_nopattern.png": {
+			"sha1": "1b6e9e0e22f7bcae3e3fd6e285d09f135dc7f828",
+			"size": 411,
+			"offset": 13181440,
+			"compressed": 416
+		},
+		"textures/entity/shield/skull.png": {
+			"sha1": "a5e34ce409d9e519441f66a2481d4f9555f44e4c",
+			"size": 153,
+			"offset": 13181951,
+			"compressed": 147
+		},
+		"textures/entity/shield/small_stripes.png": {
+			"sha1": "29279d104912ce540577a44c4a036f645fd0c56e",
+			"size": 145,
+			"offset": 13182201,
+			"compressed": 141
+		},
+		"textures/entity/shield/square_bottom_left.png": {
+			"sha1": "fc8e2f31baf25612ac32487e186b4bdaab48f9b7",
+			"size": 130,
+			"offset": 13182450,
+			"compressed": 124
+		},
+		"textures/entity/shield/square_bottom_right.png": {
+			"sha1": "2b671c114deaa379705d22061068efb8086b7e23",
+			"size": 128,
+			"offset": 13182683,
+			"compressed": 122
+		},
+		"textures/entity/shield/square_top_left.png": {
+			"sha1": "51a50a6bd3cbb0435895415a56a64469a10cd5bd",
+			"size": 120,
+			"offset": 13182910,
+			"compressed": 113
+		},
+		"textures/entity/shield/square_top_right.png": {
+			"sha1": "97e4cdc5c808c09d2a8a58c00830c9350a237374",
+			"size": 124,
+			"offset": 13183129,
+			"compressed": 116
+		},
+		"textures/entity/shield/straight_cross.png": {
+			"sha1": "dcacb3d50861e3bf86743b93425ef750aca9e92e",
+			"size": 127,
+			"offset": 13183349,
+			"compressed": 121
+		},
+		"textures/entity/shield/stripe_bottom.png": {
+			"sha1": "1eccce94d72d5dbc3c0b2b5478fcffb57ea0c158",
+			"size": 142,
+			"offset": 13183573,
+			"compressed": 138
+		},
+		"textures/entity/shield/stripe_center.png": {
+			"sha1": "31bb1c2e7cd82900492113be9bc8a9fda050b25e",
+			"size": 128,
+			"offset": 13183814,
+			"compressed": 123
+		},
+		"textures/entity/shield/stripe_downleft.png": {
+			"sha1": "6f01116fb59bcd90de8112221d1a71edd2ca5032",
+			"size": 136,
+			"offset": 13184042,
+			"compressed": 131
+		},
+		"textures/entity/shield/stripe_downright.png": {
+			"sha1": "24ff34c7e5d81d2b3f68b4b653ee3ca6fcbf0672",
+			"size": 133,
+			"offset": 13184279,
+			"compressed": 127
+		},
+		"textures/entity/shield/stripe_left.png": {
+			"sha1": "1c9ea78440840e60f64ae7812c572a336d5d1669",
+			"size": 139,
+			"offset": 13184507,
+			"compressed": 134
+		},
+		"textures/entity/shield/stripe_middle.png": {
+			"sha1": "53ad99c572dbf391ab2491e646e0c4cb646470f3",
+			"size": 117,
+			"offset": 13184744,
+			"compressed": 111
+		},
+		"textures/entity/shield/stripe_right.png": {
+			"sha1": "7210012b88ee8fc5c93a9dcfb5ea2340c5b0967f",
+			"size": 136,
+			"offset": 13184957,
+			"compressed": 131
+		},
+		"textures/entity/shield/stripe_top.png": {
+			"sha1": "b269d348faeff2f8d574a4381c72ae2e191683a7",
+			"size": 130,
+			"offset": 13185188,
+			"compressed": 124
+		},
+		"textures/entity/shield/triangle_bottom.png": {
+			"sha1": "7663b42fe4ae172dbe4f80a4f799dc481da733bb",
+			"size": 149,
+			"offset": 13185417,
+			"compressed": 142
+		},
+		"textures/entity/shield/triangle_top.png": {
+			"sha1": "3dd415979095ca457926ba683903fb00d53fc08d",
+			"size": 142,
+			"offset": 13185661,
+			"compressed": 131
+		},
+		"textures/entity/shield/triangles_bottom.png": {
+			"sha1": "b690d842ffa89e4e9beee0ec42ee744acb95b929",
+			"size": 136,
+			"offset": 13185898,
+			"compressed": 128
+		},
+		"textures/entity/shield/triangles_top.png": {
+			"sha1": "09abdadac6f1437ca455b5d1737d39b6c138fe8e",
+			"size": 129,
+			"offset": 13186129,
+			"compressed": 123
+		},
+		"textures/item/elytra.png": {
+			"sha1": "5e8cd8988f0585f1814dabd8537532446094ecad",
+			"size": 199,
+			"offset": 14448254,
+			"compressed": 195
+		},
+		"textures/item/elytra_broken.png": {
+			"sha1": "cbb9a27f36f9a941abb9d23c406a7671313703f6",
+			"size": 191,
+			"offset": 14448543,
+			"compressed": 188
+		},
+		"textures/item/totem_of_undying.png": {
+			"sha1": "89d8ddeb032970e7655f7084261a0b0ad850fbec",
+			"size": 205,
+			"offset": 14585358,
+			"compressed": 203
+		}
+	}
+}
