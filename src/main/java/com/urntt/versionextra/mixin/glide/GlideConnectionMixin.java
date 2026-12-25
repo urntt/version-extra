@@ -8,7 +8,9 @@ import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -17,6 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GlideConnectionMixin {
 	/** The square of a gliding player's speed may be 300 above what the server expects, and not only 100. */
 	private static final double MORE_SPEED = 200.0;
+	/** How far they may be in a block. 1.8.9 allows more, and they would sink into ground whose chunk they do not have yet. */
+	private static final float DEPTH = 1.0E-5F;
 
 	@Shadow
 	public EntityPlayerMP playerEntity;
@@ -39,5 +43,10 @@ public abstract class GlideConnectionMixin {
 			target = "Lnet/minecraft/entity/player/EntityPlayerMP;motionY:D"))
 	private double versionextra$mayBeFast(final EntityPlayerMP player) {
 		return Gliding.isGliding(player) ? Math.sqrt(player.motionY * player.motionY + MORE_SPEED) : player.motionY;
+	}
+
+	@ModifyConstant(method = "processPlayer", constant = @Constant(floatValue = 0.0625F))
+	private float versionextra$mayBeInBlocks(final float depth) {
+		return Gliding.isGliding(this.playerEntity) ? DEPTH : depth;
 	}
 }

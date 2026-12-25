@@ -42,6 +42,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.ChunkCoordIntPair;
 
 /**
  * Checks how an elytra is worn, how players glide with it, and how firework rockets pull them along. The expected ways were
@@ -57,6 +58,8 @@ final class VersionExtraElytraGameTest implements ClientGameTest {
 	private static final int CHEST_WINDOW_SLOT = 6;
 	private static final int HOTBAR_WINDOW_SLOT = 36;
 	private static final int REACT_TICKS = 40;
+	private static final int NO_CHUNK_TICKS = 10;
+	private static final double OTHER_CHUNK = 40.5;
 	/** The speed that a rocket soon gives someone who looks up by 20 degrees. */
 	private static final double ROCKET_UP = 0.6098;
 	private static final double ROCKET_AHEAD = 1.5628;
@@ -74,6 +77,7 @@ final class VersionExtraElytraGameTest implements ClientGameTest {
 		checkWall(context);
 		checkFall(context);
 		checkConnection(context);
+		checkMissingGround(context);
 		checkRockets(context);
 		checkStars(context);
 		context.leaveWorld();
@@ -589,6 +593,25 @@ final class VersionExtraElytraGameTest implements ClientGameTest {
 	}
 
 	/** Whether the server lets the player go that far to the south at once. */
+	/** Someone who glides to where the chunk has yet to come must not get stuck in the ground. */
+	private static void checkMissingGround(final ClientGameTestContext context) {
+		glide(context);
+		context.runCommand("tp @p 0.5 " + HIGH + " " + OTHER_CHUNK + " 0 0");
+		context.waitFor("the player above another chunk", client -> client.thePlayer.addedToChunk && client.thePlayer.chunkCoordZ == (int) OTHER_CHUNK >> 4);
+		context.runOnClient(client -> client.theWorld.doPreChunk(0, 0, false));
+		context.runCommand("tp @p 0.5 " + GROUND + " 0.5 0 0");
+		context.waitTicks(NO_CHUNK_TICKS);
+		check(context.computeOnClient(client -> glides(client) && client.theWorld.getChunkFromChunkCoords(0, 0).isEmpty()),
+				"the player should still glide as long as there is no ground");
+		context.runOnServer(server -> player(server).loadedChunks.add(new ChunkCoordIntPair(0, 0)));
+		context.waitFor("the chunk", client -> !client.theWorld.getChunkFromChunkCoords(0, 0).isEmpty());
+		context.waitFor("the player to land", client -> client.thePlayer.onGround && client.thePlayer.posY == GROUND && !glides(client));
+		TestWorld.waitForAnswer(context, 3);
+		double height = context.computeOnServer(server -> player(server).posY);
+		LOGGER.info("The ground came later than the player, who is at {} now", height);
+		check(height == GROUND && !serverGlides(context), "the player should stand on the ground, not at " + height);
+	}
+
 	private static boolean jumps(final ClientGameTestContext context, final double distance) {
 		TestWorld.waitForAnswer(context, 3);
 		double from = context.computeOnServer(server -> player(server).posZ);
