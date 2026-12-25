@@ -14,6 +14,8 @@ public final class ItemElytra extends Item {
 	private static final int DURABILITY = 432;
 	/** How {@link net.minecraft.item.ItemArmor#armorType} counts the chest. */
 	private static final int CHEST_ARMOR = 1;
+	/** Which slot of the inventory's screen holds what is worn on the chest. */
+	private static final int CHEST_SLOT_ON_SCREEN = 6;
 
 	ItemElytra() {
 		this.setMaxStackSize(1);
@@ -41,7 +43,8 @@ public final class ItemElytra extends Item {
 	@Override
 	public ItemStack onItemRightClick(final ItemStack stack, final World world, final EntityPlayer player) {
 		ItemStack worn = Gliding.chest(player);
-		if (ItemStack.areItemStacksEqual(stack, worn)) {
+		// With urntt/version-forge, the Curse of Binding keeps what is worn in its slot.
+		if (ItemStack.areItemStacksEqual(stack, worn) || !player.inventoryContainer.getSlot(CHEST_SLOT_ON_SCREEN).canTakeStack(player)) {
 			return stack;
 		}
 		player.setCurrentItemOrArmor(Gliding.CHEST_SLOT, stack.copy());

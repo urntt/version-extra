@@ -66,6 +66,7 @@ final class VersionExtraBothModsEquipmentGameTest implements ClientGameTest {
 		checkTooltip(context);
 		checkSound(context);
 		checkCurses(context);
+		checkElytra(context);
 		checkBrewing(context);
 		for (String rule : RULES) {
 			choose(context, rule, OLDER);
@@ -147,6 +148,26 @@ final class VersionExtraBothModsEquipmentGameTest implements ClientGameTest {
 		check(both.equals("binding_curse 1, vanishing_curse 1, repair cost 3"), "a grindstone should leave the curses of both, not " + both);
 		VersionExtraTablesGameTest.fill(context, null, null);
 		VersionExtraTablesGameTest.close(context);
+	}
+
+	/** An elytra only takes the place of a chestplate that comes off. */
+	private static void checkElytra(final ClientGameTestContext context) {
+		String worn = context.computeOnServer(server -> worn(player(server), true) + " " + worn(player(server), false));
+		LOGGER.info("What is worn after using an elytra with and without the Curse of Binding on the chestplate: {}", worn);
+		check(worn.equals("chestplateIron elytra"), "the curse should keep the chestplate on, but only the curse, not: " + worn);
+	}
+
+	private static String worn(final EntityPlayerMP player, final boolean isBound) {
+		ItemStack chestplate = new ItemStack(Items.iron_chestplate);
+		if (isBound) {
+			chestplate.addEnchantment(Enchantment.getEnchantmentByLocation("binding_curse"), 1);
+		}
+		player.inventory.armorInventory[CHEST - 1] = chestplate;
+		player.inventory.setInventorySlotContents(player.inventory.currentItem, new ItemStack(ExtraItems.ELYTRA));
+		player.getHeldItem().useItemRightClick(player.worldObj, player);
+		String worn = player.inventory.armorInventory[CHEST - 1].getUnlocalizedName();
+		player.inventory.clear();
+		return worn.substring(worn.lastIndexOf('.') + 1);
 	}
 
 	private static ItemStack cursed(final boolean vanishes, final boolean binds) {
