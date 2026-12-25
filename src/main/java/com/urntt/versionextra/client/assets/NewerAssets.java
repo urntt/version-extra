@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -97,7 +98,11 @@ public final class NewerAssets {
 	/** Starts to download the missing files, or returns the download that is running. */
 	Download startDownload() {
 		if (this.download == null || this.download.isOver()) {
-			this.download = Download.start(this.missing(), file -> this.store.save(file, this.server.download(file)));
+			this.download = Download.start(MojangServer.group(this.missing()), files -> {
+				for (Map.Entry<NewerFile, byte[]> file : this.server.download(files).entrySet()) {
+					this.store.save(file.getKey(), file.getValue());
+				}
+			});
 		}
 		return this.download;
 	}
