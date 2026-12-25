@@ -17,6 +17,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
@@ -71,5 +72,10 @@ public final class VersionExtraMod {
 		BlockDispenser.dispenseBehaviorRegistry.putObject(ExtraItems.ELYTRA,
 				BlockDispenser.dispenseBehaviorRegistry.getObject(Items.iron_chestplate));
 		proxy.init();
+	}
+
+	@Mod.EventHandler
+	public void postInit(final FMLPostInitializationEvent event) {
+		proxy.postInit();
 	}
 }

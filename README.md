@@ -6,7 +6,7 @@ English | [中文](#中文)
 
 A Forge mod for Minecraft: Java Edition 1.8.9 that adds content of newer Minecraft versions, such as the shield, the elytra, and the totem of undying.
 
-It is the companion of [version for 1.8.9](https://github.com/urntt/version-forge), which brings newer behavior to 1.8.9 and lets players with and without it play together. Content cannot do that: everyone on a server needs to know its blocks and items. So it has a mod of its own, and each of the two works without the other.
+It is the companion of [version for 1.8.9](https://github.com/urntt/version-forge), which brings newer behavior to 1.8.9 and lets players with and without it play together. Content cannot do that: everyone on a server needs to know its blocks and items. So it has a mod of its own, and each of the two works without the other. Both work together with [OptiFine](https://optifine.net/), tested with HD U M5.
 
 **This mod is in development.** More content is planned, and there is no release to download yet.
 
@@ -30,6 +30,14 @@ Everything works as in Minecraft 26.4.1 unless noted. World generation stays 1.8
 | Dragon's breath | Creative mode and commands only | With version for 1.8.9, it turns splash potions into lingering ones |
 
 1.8.9 has no offhand, so you block with a shield in the main hand. If you also install [version for 1.8.9](https://github.com/urntt/version-forge), its offhand holds shields and totems, and you glide with its poses and camera. Netherite then also has the damage, the toughness, and the sound of the newer game, as far as that mod is set to it.
+
+## World Height
+
+The overworld reaches from -64 to 319 instead of from 0 to 255, in new and in old worlds. You can build, light, and live there as anywhere else. Bedrock stays where it is and nothing is generated below it, so the room below 0 is empty until you fill it, and in survival mode you only get there where bedrock is missing. The Nether and the End keep their heights.
+
+With [ViaForge](https://modrinth.com/mod/viaforge), you also see and use what newer servers have at these heights, on servers of 1.17 and later. At most, that is from -128 to 383.
+
+Without this mod, such a world still opens in 1.8.9, but what is below 0 and above 255 is lost where 1.8.9 saves it again.
 
 ## Newer Sounds and Textures
 
@@ -78,7 +86,7 @@ The game tests need a display. On a headless Linux machine, run them under Xvfb 
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
 
-With `-PversionForge=<path>`, the tests also run with [version for 1.8.9](https://github.com/urntt/version-forge) installed. The path is that of its development jar, which `./gradlew shadowJar` writes to `build/intermediates/` there.
+With `-PversionForge=<path>`, the tests also run with [version for 1.8.9](https://github.com/urntt/version-forge) installed. The path is that of its development jar, which `./gradlew shadowJar` writes to `build/intermediates/` there. With `-PviaForgeRuntime=true`, they run with ViaForge and join Mojang's 1.21.11 server through it. The build downloads that server from Mojang.
 
 Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshots/`.
 
@@ -92,7 +100,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 一个适用于 Minecraft Java 版 1.8.9 的 Forge 模组：加入更新版本的内容，例如盾牌、鞘翅和不死图腾。
 
-它是 [1.8.9 版 version](https://github.com/urntt/version-forge) 的搭档。version 把新版本的行为带到 1.8.9，装了和没装它的玩家可以一起玩。新内容做不到这一点：服务器上的每个人都必须认识这些方块和物品。所以它们单独放在这个模组里，两个模组可以各自单独使用。
+它是 [1.8.9 版 version](https://github.com/urntt/version-forge) 的搭档。version 把新版本的行为带到 1.8.9，装了和没装它的玩家可以一起玩。新内容做不到这一点：服务器上的每个人都必须认识这些方块和物品。所以它们单独放在这个模组里，两个模组可以各自单独使用，也都可以和 [OptiFine](https://optifine.net/) 一起使用，已用 HD U M5 测试。
 
 **这个模组还在开发中。** 还会加入更多内容，目前没有可以下载的版本。
 
@@ -116,6 +124,14 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 龙息 | 只能在创造模式里或用命令得到 | 配合 1.8.9 版 version，把喷溅药水变成滞留药水 |
 
 1.8.9 没有副手，所以用主手里的盾牌格挡。如果同时安装 [1.8.9 版 version](https://github.com/urntt/version-forge)，它的副手可以拿盾牌和图腾，滑翔时也会用上它的姿态和视角。下界合金也会有新版本的伤害、韧性和音效，看那个模组怎样设置。
+
+## 世界高度
+
+主世界的范围是 −64 到 319，而不是 0 到 255，新存档和旧存档都一样。你可以像在别处一样在那里建造、照明和生活。基岩的位置不变，它下面不会生成任何东西，所以 0 以下是空的，要由你自己填；在生存模式里，只有基岩有缺口的地方才下得去。下界和末地的高度不变。
+
+装上 [ViaForge](https://modrinth.com/mod/viaforge) 后，在 1.17 及以上的服务器上，你也能看到并使用这些高度里的东西，最多从 −128 到 383。
+
+不装本模组时，1.8.9 仍然能打开这样的存档，但在它重新保存过的地方，0 以下和 255 以上的内容会丢失。
 
 ## 新版音效和材质
 
@@ -164,7 +180,7 @@ Gradle 使用 `gradle.properties` 里 `gradle_jdk_version` 指定的 JDK 版本�
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
 
-加上 `-PversionForge=<路径>` 时，测试会同时装上 [1.8.9 版 version](https://github.com/urntt/version-forge)。路径指向它的开发版 jar，在那个仓库里运行 `./gradlew shadowJar` 后位于 `build/intermediates/`。
+加上 `-PversionForge=<路径>` 时，测试会同时装上 [1.8.9 版 version](https://github.com/urntt/version-forge)。路径指向它的开发版 jar，在那个仓库里运行 `./gradlew shadowJar` 后位于 `build/intermediates/`。加上 `-PviaForgeRuntime=true` 时，测试会带着 ViaForge 运行，并通过它加入 Mojang 的 1.21.11 服务器。构建时会从 Mojang 下载这个服务器。
 
 测试的截图保存在 `build/run/clientGameTest/screenshots/`。
 

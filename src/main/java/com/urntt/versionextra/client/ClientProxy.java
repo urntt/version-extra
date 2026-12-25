@@ -2,9 +2,11 @@ package com.urntt.versionextra.client;
 
 import com.urntt.versionextra.CommonProxy;
 import com.urntt.versionextra.client.assets.NewerAssetEvents;
+import com.urntt.versionextra.client.compat.viaforge.NewerHeights;
 import com.urntt.versionextra.client.glide.WingsLayer;
 import com.urntt.versionextra.client.gui.GrindstoneScreen;
 import com.urntt.versionextra.client.gui.SmithingScreen;
+import com.urntt.versionextra.client.height.ServerHeights;
 import com.urntt.versionextra.client.item.BrokenItems;
 import com.urntt.versionextra.client.item.CooldownOverlay;
 import com.urntt.versionextra.client.item.ItemModels;
@@ -15,8 +17,9 @@ import com.urntt.versionextra.client.trim.TrimmedIcons;
 import com.urntt.versionextra.client.trim.WornTrims;
 import com.urntt.versionextra.cooldown.Cooldowns;
 import com.urntt.versionextra.grindstone.ContainerGrindstone;
-import com.urntt.versionextra.smithing.ContainerSmithing;
+import com.urntt.versionextra.height.HeightRange;
 import com.urntt.versionextra.mixin.client.assets.MinecraftAccessor;
+import com.urntt.versionextra.smithing.ContainerSmithing;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.resources.IReloadableResourceManager;
@@ -24,10 +27,14 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.Loader;
 
 /** The mod's client side: what its content looks and sounds like. */
 public final class ClientProxy extends CommonProxy {
+	private static final String VIAFORGE = "viaforge";
+
 	private static NewerAssetEvents newerAssets;
 
 	@Override
@@ -39,14 +46,29 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new CooldownOverlay());
 		MinecraftForge.EVENT_BUS.register(new TotemAnimation());
 		MinecraftForge.EVENT_BUS.register(new TrimmedIcons());
+		MinecraftForge.EVENT_BUS.register(new ServerHeights());
 		((MinecraftAccessor) client).versionextra$defaultResourcePacks().add(new HorseArmorPack(client));
 		ItemModels.register();
+	}
+
+	/** In a world that a server sends, the same as there. */
+	@Override
+	public HeightRange heights(final World world) {
+		return world.isRemote ? ServerHeights.of(isOverworld(world)) : super.heights(world);
 	}
 
 	@Override
 	public void init() {
 		((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(WornTrims.get());
 		WingsLayer.add(Minecraft.getMinecraft().getRenderManager());
+	}
+
+	@Override
+	public void postInit() {
+		// ViaForge starts together with the other mods' init.
+		if (Loader.isModLoaded(VIAFORGE)) {
+			NewerHeights.register();
+		}
 	}
 
 	public static NewerAssetEvents newerAssets() {

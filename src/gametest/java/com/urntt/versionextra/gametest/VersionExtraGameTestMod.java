@@ -24,8 +24,10 @@ public final class VersionExtraGameTestMod {
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionExtraClientGameTest(),
 			new VersionExtraShieldGameTest(), new VersionExtraShieldLooksGameTest(), new VersionExtraElytraGameTest(),
 			new VersionExtraElytraLooksGameTest(), new VersionExtraTotemGameTest(), new VersionExtraTablesGameTest(),
-			new VersionExtraNetheriteGameTest(), new VersionExtraTrimsGameTest(), new VersionExtraBothModsGameTest(), new VersionExtraBothModsEquipmentGameTest(),
-			new VersionExtraServerGameTest());
+			new VersionExtraNetheriteGameTest(), new VersionExtraTrimsGameTest(), new VersionExtraHeightGameTest(),
+			new VersionExtraHeightBlocksGameTest(), new VersionExtraHeightLooksGameTest(), new VersionExtraBothModsGameTest(),
+			new VersionExtraBothModsEquipmentGameTest(), new VersionExtraBothModsHeightGameTest(), new VersionExtraServerGameTest(),
+			new VersionExtraViaForgeGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 15;
 	/** Time allowed for a normal shutdown before the process is halted. */

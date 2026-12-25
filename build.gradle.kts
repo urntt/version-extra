@@ -1,5 +1,7 @@
 import net.fabricmc.loom.task.RemapJarTask
 import net.fabricmc.loom.task.RunGameTask
+import java.net.URI
+import java.security.MessageDigest
 import org.apache.commons.lang3.SystemUtils
 
 plugins {
@@ -19,6 +21,7 @@ val mcp_mappings: String by project
 val java_version: String by project
 val mixin_version: String by project
 val mixin_processor_version: String by project
+val viaforge_version: String by project
 val junit_version: String by project
 
 val mixinTweaker = "org.spongepowered.asm.launch.MixinTweaker"
@@ -28,6 +31,9 @@ val mixinConfig = "mixins.$modId.json"
 val gameTestMixinConfig = "mixins.$modId-gametest.json"
 // Runs the client game tests together with urntt/version-forge, whose development jar (its shadowJar task) this names.
 val versionForge = providers.gradleProperty("versionForge").orNull
+
+// Runs the client game tests with ViaForge, through which they join a newer server.
+val viaForgeRuntime = providers.gradleProperty("viaForgeRuntime").orNull.toBoolean()
 
 val gameTestRunDir = "build/run/clientGameTest"
 
@@ -94,6 +100,11 @@ repositories {
             includeGroup("org.spongepowered")
         }
     }
+    maven("https://api.modrinth.com/maven") {
+        content {
+            includeGroup("maven.modrinth")
+        }
+    }
 }
 
 dependencies {
@@ -106,6 +117,9 @@ dependencies {
     }
     annotationProcessor("org.spongepowered:mixin:$mixin_processor_version:processor")
     "gametestAnnotationProcessor"("org.spongepowered:mixin:$mixin_processor_version:processor")
+
+    // Optional: the mod loads without it.
+    modCompileOnly("maven.modrinth:viaforge:$viaforge_version")
 
     testImplementation(platform("org.junit:junit-bom:$junit_version"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -143,6 +157,37 @@ if (versionForge != null) {
     }
     tasks.withType<RunGameTask>().matching { it.name == "runClientGameTest" }.configureEach {
         dependsOn(installVersionForge)
+    }
+}
+
+// The newer server for the ViaForge game test, downloaded from Mojang and checked against its SHA-1.
+val downloadNewerServer by tasks.registering {
+    val url = providers.gradleProperty("newer_server_url").get()
+    val sha1 = providers.gradleProperty("newer_server_sha1").get()
+    val jar = layout.buildDirectory.file("newer-server/server.jar")
+    inputs.property("sha1", sha1)
+    outputs.file(jar)
+    doLast {
+        val bytes = URI.create(url).toURL().readBytes()
+        val found = MessageDigest.getInstance("SHA-1").digest(bytes).joinToString("") { "%02x".format(it) }
+        if (found != sha1) {
+            throw GradleException("The server from $url has the SHA-1 $found, expected $sha1")
+        }
+        jar.get().asFile.writeBytes(bytes)
+    }
+}
+// ViaForge hooks into Forge's own start, which only works from the folder where players put it, not from the class path.
+val installViaForge by tasks.registering(Copy::class) {
+    mustRunAfter(cleanClientGameTestRun)
+    from(configurations.compileClasspath.map { files -> files.filter { it.name.startsWith("viaforge") } })
+    into("$gameTestRunDir/mods")
+}
+if (viaForgeRuntime) {
+    tasks.withType<RunGameTask>().matching { it.name == "runClientGameTest" }.configureEach {
+        dependsOn(downloadNewerServer, installViaForge)
+        systemProperty("$modId.gametest.newerServer", downloadNewerServer.get().outputs.files.singleFile.absolutePath)
+        // It needs the Java that Gradle runs on, which is newer than the game's.
+        systemProperty("$modId.gametest.newerJava", File(System.getProperty("java.home"), "bin/java").path)
     }
 }
 

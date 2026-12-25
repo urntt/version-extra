@@ -9,12 +9,13 @@ jobs:
     name: build ${{ matrix.variant }}
     runs-on: ubuntu-24.04
     strategy:
-      # A failure with version-forge says nothing about the mod alone, so let both variants finish.
+      # A failure with one optional mod says nothing about the others, so let every variant finish.
       fail-fast: false
       matrix:
         variant:
           - without extra mods
           - with version-forge
+          - with ViaForge
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -48,7 +49,7 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
-      # The jar is the same in both variants.
+      # The jar is the same in all variants.
       - name: capture build artifacts
         if: matrix.variant == 'without extra mods'
         uses: actions/upload-artifact@v7
@@ -67,6 +68,9 @@ jobs:
         run: |
           ./gradlew shadowJar
           echo "GAME_TEST_ARGUMENTS=-PversionForge=$(ls "$PWD"/build/intermediates/*-dev-bundled.jar)" >> "$GITHUB_ENV"
+      - name: choose ViaForge
+        if: matrix.variant == 'with ViaForge'
+        run: echo "GAME_TEST_ARGUMENTS=-PviaForgeRuntime=true" >> "$GITHUB_ENV"
       # Minecraft 1.8.9 uses LWJGL 2, which needs an OpenGL-capable X display
       # (Xvfb with Mesa's software renderer) and the xrandr tool.
       - name: install headless rendering

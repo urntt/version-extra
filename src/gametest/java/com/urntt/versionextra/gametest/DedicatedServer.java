@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.fml.common.Loader;
@@ -25,9 +26,10 @@ import net.minecraftforge.fml.common.Loader;
 /**
  * A real dedicated server with a superflat world where nothing happens by itself. It runs in a process of its own,
  * because the game's classes in the client process lack those of the dedicated server, and is launched from the same
- * class path. Its log goes to {@code server.log} in its directory.
+ * class path, or from Mojang's jar for a newer version. Its log goes to {@code server.log} in its directory.
  */
 final class DedicatedServer implements AutoCloseable {
+	private static final String MEMORY = "-Xmx1G";
 	private static final long START_TIMEOUT_MILLIS = TimeUnit.MINUTES.toMillis(3);
 	private static final long REPLY_TIMEOUT_MILLIS = TimeUnit.SECONDS.toMillis(30);
 	private static final long STOP_TIMEOUT_SECONDS = 60;
@@ -52,12 +54,27 @@ final class DedicatedServer implements AutoCloseable {
 	}
 
 	/**
-	 * Starts a server and waits until players can join.
+	 * Starts a server of this version and waits until players can join.
 	 *
 	 * @param name    names the server's directory in the game directory
 	 * @param withMod whether the server has this mod
 	 */
 	static DedicatedServer start(final File gameDirectory, final String name, final boolean withMod) {
+		return start(gameDirectory, name, directory -> command(directory, withMod));
+	}
+
+	/**
+	 * Starts the server in {@code jar} and waits until players can join.
+	 *
+	 * @param name names the server's directory in the game directory
+	 * @param java the Java that runs it
+	 */
+	static DedicatedServer start(final File gameDirectory, final String name, final File jar, final File java) {
+		return start(gameDirectory, name, directory -> Arrays.asList(java.getPath(), MEMORY, "-jar", jar.getAbsolutePath(), "nogui"));
+	}
+
+	/** @param command makes the command that starts the server in its directory */
+	private static DedicatedServer start(final File gameDirectory, final String name, final Function<File, List<String>> command) {
 		File directory = new File(gameDirectory, name);
 		try {
 			int port = freePort();
@@ -66,7 +83,7 @@ final class DedicatedServer implements AutoCloseable {
 			write(new File(directory, "server.properties"), "server-ip=127.0.0.1", "server-port=" + port, "online-mode=false",
 					"level-type=FLAT", "generate-structures=false", "spawn-monsters=false", "spawn-animals=false",
 					"spawn-npcs=false", "view-distance=4", "spawn-protection=0");
-			ProcessBuilder builder = new ProcessBuilder(command(directory, withMod)).directory(directory).redirectErrorStream(true);
+			ProcessBuilder builder = new ProcessBuilder(command.apply(directory)).directory(directory).redirectErrorStream(true);
 			DedicatedServer server = new DedicatedServer(directory, port, builder.start());
 			server.readOutput();
 			server.waitForOutput("Done (", 0, START_TIMEOUT_MILLIS);
@@ -77,7 +94,7 @@ final class DedicatedServer implements AutoCloseable {
 		}
 	}
 
-	private static List<String> command(final File directory, final boolean withMod) throws IOException {
+	private static List<String> command(final File directory, final boolean withMod) {
 		String classPath = System.getProperty("java.class.path");
 		File launcherConfig = new File(launcherProperty(LAUNCHER_CONFIG));
 		if (!withMod) {
@@ -87,11 +104,15 @@ final class DedicatedServer implements AutoCloseable {
 			check(entries.remove(mod), "the class path should have contained the mod at " + mod);
 			classPath = String.join(File.pathSeparator, entries);
 			File withoutMixins = new File(directory, "launch.cfg");
-			Files.write(Files.toString(launcherConfig, StandardCharsets.UTF_8).replaceAll("\t--mixin\n\t[^\n]*\n", ""),
-					withoutMixins, StandardCharsets.UTF_8);
+			try {
+				Files.write(Files.toString(launcherConfig, StandardCharsets.UTF_8).replaceAll("\t--mixin\n\t[^\n]*\n", ""),
+						withoutMixins, StandardCharsets.UTF_8);
+			} catch (IOException e) {
+				throw new UncheckedIOException(e);
+			}
 			launcherConfig = withoutMixins;
 		}
-		return new ArrayList<>(Arrays.asList(new File(System.getProperty("java.home"), "bin/java").getPath(), "-Xmx1G",
+		return new ArrayList<>(Arrays.asList(new File(System.getProperty("java.home"), "bin/java").getPath(), MEMORY,
 				"-Dfile.encoding=" + StandardCharsets.UTF_8, "-cp", classPath,
 				"-D" + LAUNCHER_CONFIG + "=" + launcherConfig.getAbsolutePath(), "-Dfabric.dli.env=server",
 				"-D" + LAUNCHER_MAIN + "=" + launcherProperty(LAUNCHER_MAIN), LAUNCHER,
