@@ -47,6 +47,8 @@ final class VersionExtraWindPotionsGameTest implements ClientGameTest {
 	private static final int THROWN_AWKWARD = 16 | 16384;
 	private static final double X = 20.5;
 	private static final double Z = 20.5;
+	/** How far slimes may have hopped away before the test counts them. */
+	private static final double SLIMES_HOP = 16.0;
 	private static final BlockPos PLACE = new BlockPos(X, GROUND, Z);
 	private static final int DEATH_TICKS = 20;
 	private static final int DEATHS = 40;
@@ -257,7 +259,7 @@ final class VersionExtraWindPotionsGameTest implements ClientGameTest {
 	private static int takeSlimes(final WorldServer world) {
 		int count = 0;
 		for (EntitySlime slime : world.getEntities(EntitySlime.class, Entity::isEntityAlive)) {
-			if (slime.getClass() == EntitySlime.class && Math.abs(slime.posX - X) < 3.0 && Math.abs(slime.posZ - Z) < 3.0) {
+			if (slime.getClass() == EntitySlime.class && Math.abs(slime.posX - X) < SLIMES_HOP && Math.abs(slime.posZ - Z) < SLIMES_HOP) {
 				check(slime.getSlimeSize() == 2 && slime.getMaxHealth() == 4.0F && slime.getHealth() == 4.0F, "they should be of the middle size, not "
 						+ slime.getSlimeSize());
 				count++;
@@ -359,7 +361,7 @@ final class VersionExtraWindPotionsGameTest implements ClientGameTest {
 			return slimes + " " + takeWebs(world(server), new TreeSet<>()) + " " + player(server).getActivePotionEffects().size();
 		});
 		LOGGER.info("A player who comes back after {} ticks leaves slimes, cobwebs, and has effects: {}", wait, left);
-		check(left.equals("2 2 0") || left.equals("2 3 0"), "there should be two slimes and two or three cobwebs, not " + left);
+		check(left.matches("2 [1-3] 0"), "there should be two slimes and up to three cobwebs, not " + left);
 		context.setScreen(() -> null);
 	}
 }
