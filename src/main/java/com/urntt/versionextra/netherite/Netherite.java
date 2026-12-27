@@ -2,7 +2,9 @@ package com.urntt.versionextra.netherite;
 
 import com.urntt.versionextra.VersionExtraMod;
 import com.urntt.versionextra.block.ExtraBlocks;
+import com.urntt.versionextra.horse.HorseArmor;
 import com.urntt.versionextra.item.ExtraItems;
+import com.urntt.versionextra.spear.SpearKind;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
@@ -45,12 +47,18 @@ public final class Netherite {
 		Collections.addAll(FIREPROOF, Item.getItemFromBlock(ExtraBlocks.ANCIENT_DEBRIS), Item.getItemFromBlock(ExtraBlocks.NETHERITE_BLOCK),
 				ExtraItems.NETHERITE_SCRAP, ExtraItems.NETHERITE_INGOT, ExtraItems.NETHERITE_SWORD, ExtraItems.NETHERITE_SHOVEL,
 				ExtraItems.NETHERITE_PICKAXE, ExtraItems.NETHERITE_AXE, ExtraItems.NETHERITE_HOE, ExtraItems.NETHERITE_HELMET,
-				ExtraItems.NETHERITE_CHESTPLATE, ExtraItems.NETHERITE_LEGGINGS, ExtraItems.NETHERITE_BOOTS, ExtraItems.NETHERITE_HORSE_ARMOR);
+				ExtraItems.NETHERITE_CHESTPLATE, ExtraItems.NETHERITE_LEGGINGS, ExtraItems.NETHERITE_BOOTS, ExtraItems.NETHERITE_HORSE_ARMOR,
+				ExtraItems.spear(SpearKind.NETHERITE));
 	}
 
 	/** Whether {@code stack} neither burns nor melts. */
 	public static boolean isFireproof(final ItemStack stack) {
 		return stack != null && FIREPROOF.contains(stack.getItem());
+	}
+
+	/** Whether {@code item} is a piece of armor made of netherite. */
+	public static boolean isArmor(final Item item) {
+		return item instanceof ItemArmor && ((ItemArmor) item).getArmorMaterial() == ARMOR;
 	}
 
 	/** Lets everyone who wears netherite resist pushes. Vanilla would also count armor that is only held. */
@@ -78,12 +86,12 @@ public final class Netherite {
 
 		private static int pieces(final EntityLivingBase entity) {
 			if (entity instanceof EntityHorse) {
-				return ((EntityHorse) entity).getHorseArmorIndexSynced() == ItemNetheriteHorseArmor.INDEX ? 1 : 0;
+				return ((EntityHorse) entity).getHorseArmorIndexSynced() == HorseArmor.NETHERITE.index() ? 1 : 0;
 			}
 			int pieces = 0;
 			for (int slot = FEET; slot <= HEAD; slot++) {
 				ItemStack stack = entity.getEquipmentInSlot(slot);
-				if (stack != null && stack.getItem() instanceof ItemArmor && ((ItemArmor) stack.getItem()).getArmorMaterial() == ARMOR) {
+				if (stack != null && isArmor(stack.getItem())) {
 					pieces++;
 				}
 			}

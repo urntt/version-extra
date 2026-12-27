@@ -1,0 +1,22 @@
+{
+	"variants": {
+		"facing=down": {
+			"model": "version-extra:magenta_shulker_box"
+		},
+		"facing=up": {
+			"model": "version-extra:magenta_shulker_box"
+		},
+		"facing=north": {
+			"model": "version-extra:magenta_shulker_box"
+		},
+		"facing=south": {
+			"model": "version-extra:magenta_shulker_box"
+		},
+		"facing=west": {
+			"model": "version-extra:magenta_shulker_box"
+		},
+		"facing=east": {
+			"model": "version-extra:magenta_shulker_box"
+		}
+	}
+}

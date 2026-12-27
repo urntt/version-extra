@@ -18,18 +18,11 @@ public final class GrindstoneScreen extends TableScreen {
 	}
 
 	@Override
-	protected boolean isUseless() {
-		return this.window.isUseless();
-	}
-
-	@Override
-	protected int errorX() {
-		return ERROR_X;
-	}
-
-	@Override
-	protected int errorY() {
-		return ERROR_Y;
+	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
+		super.drawGuiContainerBackgroundLayer(partialTicks, mouseX, mouseY);
+		if (this.window.isUseless()) {
+			this.drawError(ERROR_X, ERROR_Y);
+		}
 	}
 
 	@Override

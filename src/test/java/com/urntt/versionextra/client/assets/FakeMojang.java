@@ -22,20 +22,25 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
-/** A server on this machine with a tiny release of its own: two sounds of one event and a texture in the client's jar. */
+/**
+ * A server on this machine with a tiny release of its own: two sounds of one event, the music of a disc, and a texture in
+ * the client's jar.
+ */
 final class FakeMojang implements AutoCloseable {
 	static final String VERSION = "26.4.1";
 	static final String EVENT = "item.shield.block";
 	static final byte[] FIRST_SOUND = bytes("the first sound");
 	static final byte[] SECOND_SOUND = bytes("the second sound, which is longer");
+	static final String SONG = "pigstep";
+	static final byte[] MUSIC = bytes("the music of a disc");
 	static final byte[] TEXTURE = bytes("a texture, a texture, a texture, a texture");
 	static final byte[] NEAR_TEXTURE = bytes("the texture right behind it");
 	static final byte[] FAR_TEXTURE = bytes("a texture further away");
 	/** Textures that nothing uses, one close to the one that is used and one not. */
-	static final String NEAR = "gui/sprites/hud/air_empty_too";
+	static final String NEAR = "block/campfire_fire_too";
 	static final String FAR = "gui/sprites/hud/zombie";
 	private static final int DISTANCE = 3000;
-	private static final String TEXTURE_NAME = "gui/sprites/hud/air_empty";
+	private static final String TEXTURE_NAME = "block/campfire_fire";
 
 	final byte[] jar = jar();
 	/** The paths and ranges that were asked for, in order. */
@@ -85,6 +90,9 @@ final class FakeMojang implements AutoCloseable {
 		source.addProperty("objects", this.url("objects"));
 		source.add("sounds", sounds);
 		source.add("files", files);
+		JsonObject music = new JsonObject();
+		music.add(SONG, file(MUSIC));
+		source.add("music", music);
 
 		JsonObject features = new JsonObject();
 		features.add("attack_sounds", names("sounds", EVENT));
@@ -184,7 +192,7 @@ final class FakeMojang implements AutoCloseable {
 		if (path.equals("/client.jar")) {
 			return this.jar;
 		}
-		for (byte[] sound : Arrays.asList(FIRST_SOUND, SECOND_SOUND)) {
+		for (byte[] sound : Arrays.asList(FIRST_SOUND, SECOND_SOUND, MUSIC)) {
 			String hash = Hashes.sha1(sound);
 			if (path.equals("/objects/" + hash.substring(0, 2) + "/" + hash)) {
 				return sound;

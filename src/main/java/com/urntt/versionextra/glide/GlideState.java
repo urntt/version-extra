@@ -3,13 +3,14 @@ package com.urntt.versionextra.glide;
 import com.urntt.versionextra.item.ItemElytra;
 import com.urntt.versionextra.mixin.entity.EntityAccessor;
 import com.urntt.versionextra.sound.ExtraSounds;
+import com.urntt.versionextra.trident.SpinAttack;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.fml.common.Loader;
 
-/** What the mod remembers about a player's wings: for how long they glide, how fast, and how low they lie while doing so. */
+/** What the mod remembers about a player's wings: for how long they glide, how fast, and how low they lie while doing so, or in a {@link SpinAttack}. */
 public final class GlideState {
 	/** The box and the eyes of a gliding player ({@code Pose.FALL_FLYING}). */
 	private static final float WIDTH = 0.6F;
@@ -57,17 +58,17 @@ public final class GlideState {
 		this.lastMovement = this.movement;
 		this.movement = Gliding.movement(player);
 		this.wings.tick(isGliding ? this.movement : null, player.isSneaking());
-		this.lie(player, isGliding);
+		this.lie(player, isGliding || SpinAttack.isActive(player));
 		if (!player.worldObj.isRemote) {
 			this.hearWings(player);
 		}
 	}
 
-	private void lie(final EntityPlayer player, final boolean isGliding) {
+	private void lie(final EntityPlayer player, final boolean isInAir) {
 		// The game gives them a small box of their own.
 		if (player.isPlayerSleeping() || !player.isEntityAlive()) {
 			this.isLow = false;
-		} else if (isGliding) {
+		} else if (isInAir) {
 			this.isLow = true;
 			((EntityAccessor) player).versionextra$setSize(WIDTH, LOW_HEIGHT);
 		} else if (this.isLow) {

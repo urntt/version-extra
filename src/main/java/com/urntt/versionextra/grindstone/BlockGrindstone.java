@@ -1,5 +1,7 @@
 package com.urntt.versionextra.grindstone;
 
+import com.urntt.versionextra.block.Looks;
+import com.urntt.versionextra.block.Pushed;
 import com.urntt.versionextra.gui.ExtraGuis;
 import java.util.List;
 import net.minecraft.block.Block;
@@ -29,8 +31,6 @@ public final class BlockGrindstone extends Block {
 	public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
 	public static final PropertyEnum<AttachFace> FACE = PropertyEnum.create("face", AttachFace.class);
 	private static final int SIDES = 4;
-	/** What pistons cannot move. */
-	private static final int IMMOVABLE = 2;
 
 	public BlockGrindstone() {
 		super(Material.iron, MapColor.ironColor);
@@ -60,19 +60,12 @@ public final class BlockGrindstone extends Block {
 	@Override
 	public IBlockState onBlockPlaced(final World world, final BlockPos pos, final EnumFacing side, final float hitX, final float hitY,
 			final float hitZ, final int meta, final EntityLivingBase placer) {
-		EnumFacing attached = world.isAirBlock(pos) ? side.getOpposite() : nearest(placer.rotationYaw, placer.rotationPitch);
+		EnumFacing attached = world.isAirBlock(pos) ? side.getOpposite() : Looks.nearest(placer);
 		if (attached.getAxis() == EnumFacing.Axis.Y) {
 			return this.getDefaultState().withProperty(FACING, placer.getHorizontalFacing())
 					.withProperty(FACE, attached == EnumFacing.UP ? AttachFace.CEILING : AttachFace.FLOOR);
 		}
 		return this.getDefaultState().withProperty(FACING, attached.getOpposite()).withProperty(FACE, AttachFace.WALL);
-	}
-
-	/** The side that someone looks to the most. */
-	private static EnumFacing nearest(final float yaw, final float pitch) {
-		double across = Math.cos(Math.toRadians(pitch));
-		return EnumFacing.getFacingFromVector((float) (-Math.sin(Math.toRadians(yaw)) * across), (float) -Math.sin(Math.toRadians(pitch)),
-				(float) (Math.cos(Math.toRadians(yaw)) * across));
 	}
 
 	@Override
@@ -133,7 +126,7 @@ public final class BlockGrindstone extends Block {
 
 	@Override
 	public int getMobilityFlag() {
-		return IMMOVABLE;
+		return Pushed.STAYS;
 	}
 
 	@Override

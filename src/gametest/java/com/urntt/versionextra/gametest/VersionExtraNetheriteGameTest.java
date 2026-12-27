@@ -2,9 +2,10 @@ package com.urntt.versionextra.gametest;
 
 import static com.urntt.versionextra.gametest.ClientGameTestContext.LOGGER;
 import static com.urntt.versionextra.gametest.ClientGameTestContext.check;
+import static com.urntt.versionextra.gametest.Crafting.checkMade;
+import static com.urntt.versionextra.gametest.Crafting.craft;
 import static com.urntt.versionextra.gametest.TestWorld.player;
 import static com.urntt.versionextra.gametest.TestWorld.world;
-import static com.urntt.versionextra.gametest.VersionExtraShieldGameTest.craft;
 
 import com.urntt.versionextra.block.ExtraBlocks;
 import com.urntt.versionextra.item.ExtraItems;
@@ -82,10 +83,6 @@ final class VersionExtraNetheriteGameTest implements ClientGameTest {
 			checkMade(craft(server, diamond, upgrade, diamond, diamond, new ItemStack(Blocks.netherrack), diamond, diamond, diamond, diamond),
 					ExtraItems.NETHERITE_UPGRADE, 2);
 		});
-	}
-
-	private static void checkMade(final ItemStack made, final Item item, final int count) {
-		check(made != null && made.getItem() == item && made.stackSize == count, item.getUnlocalizedName() + " should be made, not " + made);
 	}
 
 	private static void checkTools(final ClientGameTestContext context) {

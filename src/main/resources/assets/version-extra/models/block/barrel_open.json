@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"bottom": "version-extra:block/barrel_bottom",
+		"side": "version-extra:block/barrel_side",
+		"top": "version-extra:block/barrel_top_open"
+	}
+}

@@ -4,6 +4,7 @@ import com.urntt.versionextra.VersionExtraMod;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -16,6 +17,11 @@ import org.apache.logging.log4j.Logger;
  * one of its own instead, which its jar has under the same name.
  */
 public final class NewerAssets {
+	/** How a search for one file ended. */
+	enum Search {
+		FOUND, DECLINED, FAILED
+	}
+
 	private static final Logger LOGGER = LogManager.getLogger(VersionExtraMod.MOD_ID);
 
 	private final NewerFiles files;
@@ -50,6 +56,9 @@ public final class NewerAssets {
 				}
 			}
 		}
+		for (NewerFile piece : this.files.allMusic()) {
+			this.store.lookUp(piece);
+		}
 		LOGGER.info("Took {} sounds and textures from the installed Minecraft {}, {} of {} are missing", found,
 				this.files.minecraftVersion(), this.missing().size(), this.files.all().size());
 	}
@@ -64,6 +73,21 @@ public final class NewerAssets {
 
 	Path pathOf(final NewerFile file) {
 		return this.store.pathOf(file);
+	}
+
+	/** Gets {@code file} from the installed copy, or else from Mojang's server unless the player declined that. This may take a while. */
+	Search search(final NewerFile file) {
+		try {
+			Optional<byte[]> content = this.local.find(file);
+			if (!content.isPresent() && !this.store.downloadChoice().orElse(true)) {
+				return Search.DECLINED;
+			}
+			this.store.save(file, content.isPresent() ? content.get() : this.server.download(Collections.singletonList(file)).get(file));
+			return Search.FOUND;
+		} catch (IOException e) {
+			LOGGER.warn("Could not get {}", file, e);
+			return Search.FAILED;
+		}
 	}
 
 	/** The files that are neither in the folder nor in an installed copy of the newer release. */

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/iron_ingot",
+	"textures": {
+		"layer0": "version-extra:item/pink_bundle_open_front"
+	}
+}

@@ -70,6 +70,7 @@ tasks.register("updateNewerAssets") {
 
         val events = sortedMapOf<String, Any>()
         val files = sortedMapOf<String, Any>()
+        val music = sortedMapOf<String, Any>()
         @Suppress("UNCHECKED_CAST")
         for (needed in json(folder.file("features.json").asFile.readBytes()).values as Collection<Map<String, Any>>) {
             for (event in needed["sounds"] as List<String>? ?: emptyList()) {
@@ -81,6 +82,10 @@ tasks.register("updateNewerAssets") {
                     files["sounds/$name.ogg"] = linkedMapOf("sha1" to file["hash"], "size" to file["size"])
                 }
             }
+            for (song in needed["music"] as List<String>? ?: emptyList()) {
+                val file = indexed("sounds/records/$song.ogg")
+                music[song] = linkedMapOf("sha1" to file["hash"], "size" to file["size"])
+            }
             val replacements = needed["replaces"] as Map<String, String>? ?: emptyMap()
             for (texture in (needed["textures"] as List<String>? ?: emptyList()) + replacements.values) {
                 val entry = jar.entries.getValue("assets/minecraft/textures/$texture.png")
@@ -89,9 +94,10 @@ tasks.register("updateNewerAssets") {
             }
         }
         val result = linkedMapOf("minecraft" to release, "client" to client.getValue("url"), "objects" to objects,
-            "sounds" to events, "files" to files)
+            "sounds" to events, "files" to files, "music" to music)
         folder.file("files.json").asFile.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(result)).replace("    ", "\t") + "\n")
         logger.lifecycle("{} files of Minecraft {}, {} bytes", files.size, release,
             files.values.sumOf { (it as Map<*, *>)["size"] as Int })
+        logger.lifecycle("{} pieces of music, {} bytes", music.size, music.values.sumOf { (it as Map<*, *>)["size"] as Int })
     }
 }

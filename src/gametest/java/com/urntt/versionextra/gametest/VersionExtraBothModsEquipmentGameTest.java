@@ -46,6 +46,7 @@ final class VersionExtraBothModsEquipmentGameTest implements ClientGameTest {
 	private static final float HIT = 10.0F;
 	private static final float PRECISION = 1.0E-3F;
 	private static final int CHEST = 3;
+	private static final int HEAD = 4;
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -57,12 +58,14 @@ final class VersionExtraBothModsEquipmentGameTest implements ClientGameTest {
 		TestWorld.moveToOrigin(context);
 		// Four more than diamond's material adds to each kind of tool in 1.8.9, and one for the hand.
 		checkNumbers(context, "9.0 8.0 7.0 6.0", 2.0F, HIT * (25 - 19) / 25.0F);
+		checkCopper(context, "6.0 5.0 4.0 3.0");
 		for (String rule : RULES) {
 			choose(context, rule, NEWER);
 		}
 		TestWorld.waitForAnswer(context, 2);
 		// 20 points with a toughness of 12 take off 20 - 10 / 5 of 25 parts, and 19 with one of 3 take off 19 - 10 / 2.75.
 		checkNumbers(context, "8.0 10.0 6.0 6.5", HIT * (25 - 18) / 25.0F, HIT * (25.0F - 19.0F + 10.0F / 2.75F) / 25.0F);
+		checkCopper(context, "5.0 9.0 3.0 3.5");
 		checkTooltip(context);
 		checkSound(context);
 		checkCurses(context);
@@ -105,6 +108,15 @@ final class VersionExtraBothModsEquipmentGameTest implements ClientGameTest {
 		check(Math.abs(taken[1] - horse) < PRECISION, "a horse in netherite should take " + horse + ", not " + taken[1]);
 	}
 
+	/** Copper follows version-forge's weapon damage as well. */
+	private static void checkCopper(final ClientGameTestContext context, final String damage) {
+		String hurt = context.computeOnServer(server -> Arrays.stream(new Item[] {ExtraItems.COPPER_SWORD, ExtraItems.COPPER_AXE,
+				ExtraItems.COPPER_PICKAXE, ExtraItems.COPPER_SHOVEL}).map(tool -> String.valueOf(hit(player(server), tool)))
+				.collect(Collectors.joining(" ")));
+		LOGGER.info("What a sword, an axe, a pickaxe, and a shovel of copper take: {}", hurt);
+		check(hurt.equals(damage), "copper tools should take " + damage + ", not " + hurt);
+	}
+
 	private static float hit(final EntityPlayerMP player, final Item tool) {
 		player.inventory.mainInventory[player.inventory.currentItem] = new ItemStack(tool);
 		// Lets the tool count, as the next tick would.
@@ -131,11 +143,17 @@ final class VersionExtraBothModsEquipmentGameTest implements ClientGameTest {
 
 	private static void checkSound(final ClientGameTestContext context) {
 		PlayedSounds.take(context);
-		context.runOnServer(server -> player(server).setCurrentItemOrArmor(CHEST, new ItemStack(ExtraItems.NETHERITE_CHESTPLATE)));
+		checkSound(context, CHEST, ExtraItems.NETHERITE_CHESTPLATE, "netherite");
+		checkSound(context, CHEST, ExtraItems.COPPER_CHESTPLATE, "copper");
+		checkSound(context, HEAD, ExtraItems.TURTLE_HELMET, "turtle");
+	}
+
+	private static void checkSound(final ClientGameTestContext context, final int slot, final Item armor, final String material) {
+		context.runOnServer(server -> player(server).setCurrentItemOrArmor(slot, new ItemStack(armor)));
 		TestWorld.waitForAnswer(context, 3);
 		String heard = PlayedSounds.takeNames(context, "");
-		check(heard.equals("item.armor.equip_netherite"), "putting netherite on should have its own sound, not \"" + heard + "\"");
-		context.runOnServer(server -> player(server).setCurrentItemOrArmor(CHEST, null));
+		check(heard.equals("item.armor.equip_" + material), "putting " + material + " on should have its own sound, not \"" + heard + "\"");
+		context.runOnServer(server -> player(server).setCurrentItemOrArmor(slot, null));
 		TestWorld.waitForAnswer(context, 3);
 	}
 

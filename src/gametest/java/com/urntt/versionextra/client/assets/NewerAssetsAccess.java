@@ -1,14 +1,21 @@
 package com.urntt.versionextra.client.assets;
 
+import com.urntt.versionextra.VersionExtraMod;
 import com.urntt.versionextra.client.ClientProxy;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.util.ResourceLocation;
+import org.apache.commons.io.IOUtils;
 import org.lwjgl.input.Keyboard;
 
 /**
@@ -16,6 +23,8 @@ import org.lwjgl.input.Keyboard;
  * the screen about them. Call it on the client thread.
  */
 public final class NewerAssetsAccess {
+	private static final Map<String, NewerFile> REPLACED = new HashMap<>();
+
 	private NewerAssetsAccess() {
 	}
 
@@ -62,6 +71,50 @@ public final class NewerAssetsAccess {
 			paths.add(file.path());
 		}
 		return paths;
+	}
+
+	/** Lets a disc have the music that has {@code sha1}, wherever that is, until {@link #restoreMusic}. */
+	public static void replaceMusic(final String song, final String sha1, final int size) {
+		NewerFile replaced = music().put(song, new NewerFile("sounds/records/" + song + ".ogg", sha1, size, 0, 0));
+		REPLACED.putIfAbsent(song, replaced);
+	}
+
+	/** Undoes {@link #replaceMusic}, with the files that the mod saved. */
+	public static void restoreMusic() {
+		REPLACED.forEach((song, music) -> {
+			try {
+				Files.deleteIfExists(assets().pathOf(music));
+			} catch (IOException e) {
+				throw new UncheckedIOException(e);
+			}
+			music().put(song, music);
+		});
+		REPLACED.clear();
+	}
+
+	public static boolean hasMusic(final String song) {
+		return assets().has(assets().files().music(song));
+	}
+
+	/** How many bytes the game reads to play {@code song}. */
+	public static int sizeOfMusic(final String song) {
+		try (InputStream stream = Minecraft.getMinecraft().getResourceManager()
+				.getResource(new ResourceLocation(VersionExtraMod.MOD_ID, "sounds/records/" + song + ".ogg")).getInputStream()) {
+			return IOUtils.toByteArray(stream).length;
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	private static Map<String, NewerFile> music() {
+		try {
+			Field field = NewerFiles.class.getDeclaredField("music");
+			field.setAccessible(true);
+			return (Map<String, NewerFile>) field.get(assets().files());
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError(e);
+		}
 	}
 
 	/** Presses the button with {@code caption}. */

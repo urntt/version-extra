@@ -1,0 +1,52 @@
+{
+	"variants": {
+		"color=white": {
+			"model": "version-extra:white_concrete"
+		},
+		"color=orange": {
+			"model": "version-extra:orange_concrete"
+		},
+		"color=magenta": {
+			"model": "version-extra:magenta_concrete"
+		},
+		"color=light_blue": {
+			"model": "version-extra:light_blue_concrete"
+		},
+		"color=yellow": {
+			"model": "version-extra:yellow_concrete"
+		},
+		"color=lime": {
+			"model": "version-extra:lime_concrete"
+		},
+		"color=pink": {
+			"model": "version-extra:pink_concrete"
+		},
+		"color=gray": {
+			"model": "version-extra:gray_concrete"
+		},
+		"color=silver": {
+			"model": "version-extra:light_gray_concrete"
+		},
+		"color=cyan": {
+			"model": "version-extra:cyan_concrete"
+		},
+		"color=purple": {
+			"model": "version-extra:purple_concrete"
+		},
+		"color=blue": {
+			"model": "version-extra:blue_concrete"
+		},
+		"color=brown": {
+			"model": "version-extra:brown_concrete"
+		},
+		"color=green": {
+			"model": "version-extra:green_concrete"
+		},
+		"color=red": {
+			"model": "version-extra:red_concrete"
+		},
+		"color=black": {
+			"model": "version-extra:black_concrete"
+		}
+	}
+}

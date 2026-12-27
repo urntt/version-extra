@@ -33,21 +33,16 @@ public abstract class TableScreen extends GuiContainer {
 		return new ResourceLocation(VersionExtraMod.MOD_ID, "textures/gui/" + name + ".png");
 	}
 
-	/** Whether what is in the slots gives nothing, for which the arrow is crossed out. */
-	protected abstract boolean isUseless();
-
-	protected abstract int errorX();
-
-	protected abstract int errorY();
-
 	@Override
 	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 		this.mc.getTextureManager().bindTexture(this.background);
 		this.drawTexturedModalRect(this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
-		if (this.isUseless()) {
-			this.drawPicture(this.error, this.guiLeft + this.errorX(), this.guiTop + this.errorY(), ERROR_WIDTH, ERROR_HEIGHT, 1.0F);
-		}
+	}
+
+	/** Crosses out the arrow, because what is in the slots gives nothing. */
+	protected final void drawError(final int x, final int y) {
+		this.drawPicture(this.error, this.guiLeft + x, this.guiTop + y, ERROR_WIDTH, ERROR_HEIGHT, 1.0F);
 	}
 
 	/** Draws a whole texture. */

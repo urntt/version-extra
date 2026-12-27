@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "version-extra:stonecutter"
+		},
+		"facing=south": {
+			"model": "version-extra:stonecutter",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "version-extra:stonecutter",
+			"y": 270
+		},
+		"facing=east": {
+			"model": "version-extra:stonecutter",
+			"y": 90
+		}
+	}
+}

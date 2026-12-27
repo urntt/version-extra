@@ -1,0 +1,6 @@
+{
+	"parent": "version-extra:block/observer",
+	"textures": {
+		"back": "version-extra:block/observer_back_on"
+	}
+}

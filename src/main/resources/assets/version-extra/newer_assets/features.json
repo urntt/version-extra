@@ -1,4 +1,219 @@
 {
+	"amethyst": {
+		"textures": [
+			"block/amethyst_block",
+			"block/amethyst_cluster",
+			"block/budding_amethyst",
+			"block/large_amethyst_bud",
+			"block/medium_amethyst_bud",
+			"block/small_amethyst_bud",
+			"block/tinted_glass"
+		],
+		"sounds": [
+			"block.amethyst_block.break",
+			"block.amethyst_block.chime",
+			"block.amethyst_block.place",
+			"block.amethyst_block.step",
+			"block.amethyst_cluster.break",
+			"block.amethyst_cluster.place",
+			"block.amethyst_cluster.step",
+			"block.large_amethyst_bud.break",
+			"block.large_amethyst_bud.place",
+			"block.medium_amethyst_bud.break",
+			"block.medium_amethyst_bud.place",
+			"block.small_amethyst_bud.break",
+			"block.small_amethyst_bud.place"
+		]
+	},
+	"barrel": {
+		"textures": [
+			"block/barrel_bottom",
+			"block/barrel_side",
+			"block/barrel_top",
+			"block/barrel_top_open"
+		],
+		"sounds": [
+			"block.barrel.close",
+			"block.barrel.open"
+		]
+	},
+	"blast_furnace": {
+		"textures": [
+			"block/blast_furnace_front",
+			"block/blast_furnace_front_on",
+			"block/blast_furnace_side",
+			"block/blast_furnace_top"
+		],
+		"sounds": [
+			"block.blastfurnace.fire_crackle"
+		]
+	},
+	"bundle": {
+		"textures": [
+			"gui/sprites/container/bundle/bundle_progressbar_border",
+			"gui/sprites/container/bundle/bundle_progressbar_fill",
+			"gui/sprites/container/bundle/bundle_progressbar_full",
+			"gui/sprites/container/bundle/slot_background",
+			"gui/sprites/container/bundle/slot_highlight_back",
+			"gui/sprites/container/bundle/slot_highlight_front",
+			"item/black_bundle",
+			"item/black_bundle_open_back",
+			"item/black_bundle_open_front",
+			"item/blue_bundle",
+			"item/blue_bundle_open_back",
+			"item/blue_bundle_open_front",
+			"item/brown_bundle",
+			"item/brown_bundle_open_back",
+			"item/brown_bundle_open_front",
+			"item/bundle",
+			"item/bundle_open_back",
+			"item/bundle_open_front",
+			"item/cyan_bundle",
+			"item/cyan_bundle_open_back",
+			"item/cyan_bundle_open_front",
+			"item/gray_bundle",
+			"item/gray_bundle_open_back",
+			"item/gray_bundle_open_front",
+			"item/green_bundle",
+			"item/green_bundle_open_back",
+			"item/green_bundle_open_front",
+			"item/light_blue_bundle",
+			"item/light_blue_bundle_open_back",
+			"item/light_blue_bundle_open_front",
+			"item/light_gray_bundle",
+			"item/light_gray_bundle_open_back",
+			"item/light_gray_bundle_open_front",
+			"item/lime_bundle",
+			"item/lime_bundle_open_back",
+			"item/lime_bundle_open_front",
+			"item/magenta_bundle",
+			"item/magenta_bundle_open_back",
+			"item/magenta_bundle_open_front",
+			"item/orange_bundle",
+			"item/orange_bundle_open_back",
+			"item/orange_bundle_open_front",
+			"item/pink_bundle",
+			"item/pink_bundle_open_back",
+			"item/pink_bundle_open_front",
+			"item/purple_bundle",
+			"item/purple_bundle_open_back",
+			"item/purple_bundle_open_front",
+			"item/red_bundle",
+			"item/red_bundle_open_back",
+			"item/red_bundle_open_front",
+			"item/white_bundle",
+			"item/white_bundle_open_back",
+			"item/white_bundle_open_front",
+			"item/yellow_bundle",
+			"item/yellow_bundle_open_back",
+			"item/yellow_bundle_open_front"
+		],
+		"sounds": [
+			"item.bundle.drop_contents",
+			"item.bundle.insert",
+			"item.bundle.insert_fail",
+			"item.bundle.remove_one"
+		]
+	},
+	"campfire": {
+		"textures": [
+			"block/campfire_fire",
+			"block/campfire_log",
+			"block/campfire_log_lit",
+			"item/campfire",
+			"particle/big_smoke_0",
+			"particle/big_smoke_1",
+			"particle/big_smoke_2",
+			"particle/big_smoke_3",
+			"particle/big_smoke_4",
+			"particle/big_smoke_5",
+			"particle/big_smoke_6",
+			"particle/big_smoke_7",
+			"particle/big_smoke_8",
+			"particle/big_smoke_9",
+			"particle/big_smoke_10",
+			"particle/big_smoke_11"
+		],
+		"sounds": [
+			"block.campfire.crackle"
+		]
+	},
+	"concrete": {
+		"textures": [
+			"block/black_concrete",
+			"block/black_concrete_powder",
+			"block/blue_concrete",
+			"block/blue_concrete_powder",
+			"block/brown_concrete",
+			"block/brown_concrete_powder",
+			"block/cyan_concrete",
+			"block/cyan_concrete_powder",
+			"block/gray_concrete",
+			"block/gray_concrete_powder",
+			"block/green_concrete",
+			"block/green_concrete_powder",
+			"block/light_blue_concrete",
+			"block/light_blue_concrete_powder",
+			"block/light_gray_concrete",
+			"block/light_gray_concrete_powder",
+			"block/lime_concrete",
+			"block/lime_concrete_powder",
+			"block/magenta_concrete",
+			"block/magenta_concrete_powder",
+			"block/orange_concrete",
+			"block/orange_concrete_powder",
+			"block/pink_concrete",
+			"block/pink_concrete_powder",
+			"block/purple_concrete",
+			"block/purple_concrete_powder",
+			"block/red_concrete",
+			"block/red_concrete_powder",
+			"block/white_concrete",
+			"block/white_concrete_powder",
+			"block/yellow_concrete",
+			"block/yellow_concrete_powder"
+		]
+	},
+	"copper": {
+		"textures": [
+			"entity/equipment/humanoid/copper",
+			"entity/equipment/humanoid_leggings/copper",
+			"item/copper_axe",
+			"item/copper_boots",
+			"item/copper_chestplate",
+			"item/copper_helmet",
+			"item/copper_hoe",
+			"item/copper_horse_armor",
+			"item/copper_leggings",
+			"item/copper_nugget",
+			"item/copper_pickaxe",
+			"item/copper_shovel",
+			"item/copper_sword"
+		],
+		"sounds": [
+			"item.armor.equip_copper"
+		]
+	},
+	"crossbow": {
+		"textures": [
+			"item/crossbow_standby",
+			"item/crossbow_pulling_0",
+			"item/crossbow_pulling_1",
+			"item/crossbow_pulling_2",
+			"item/crossbow_arrow",
+			"item/crossbow_firework"
+		],
+		"sounds": [
+			"item.crossbow.hit",
+			"item.crossbow.loading_end",
+			"item.crossbow.loading_middle",
+			"item.crossbow.loading_start",
+			"item.crossbow.quick_charge_1",
+			"item.crossbow.quick_charge_2",
+			"item.crossbow.quick_charge_3",
+			"item.crossbow.shoot"
+		]
+	},
 	"dragon_breath": {
 		"textures": [
 			"item/dragon_breath"
@@ -15,6 +230,26 @@
 			"item.elytra.flying"
 		]
 	},
+	"glazed_terracotta": {
+		"textures": [
+			"block/black_glazed_terracotta",
+			"block/blue_glazed_terracotta",
+			"block/brown_glazed_terracotta",
+			"block/cyan_glazed_terracotta",
+			"block/gray_glazed_terracotta",
+			"block/green_glazed_terracotta",
+			"block/light_blue_glazed_terracotta",
+			"block/light_gray_glazed_terracotta",
+			"block/lime_glazed_terracotta",
+			"block/magenta_glazed_terracotta",
+			"block/orange_glazed_terracotta",
+			"block/pink_glazed_terracotta",
+			"block/purple_glazed_terracotta",
+			"block/red_glazed_terracotta",
+			"block/white_glazed_terracotta",
+			"block/yellow_glazed_terracotta"
+		]
+	},
 	"grindstone": {
 		"textures": [
 			"block/grindstone_pivot",
@@ -25,6 +260,49 @@
 		],
 		"sounds": [
 			"block.grindstone.use"
+		]
+	},
+	"mace": {
+		"textures": [
+			"block/heavy_core",
+			"item/mace"
+		],
+		"sounds": [
+			"block.heavy_core.break",
+			"block.heavy_core.place",
+			"block.heavy_core.step",
+			"item.mace.smash_air",
+			"item.mace.smash_ground",
+			"item.mace.smash_ground_heavy"
+		]
+	},
+	"music_discs": {
+		"textures": [
+			"item/music_disc_pigstep",
+			"item/music_disc_otherside",
+			"item/music_disc_5",
+			"item/music_disc_relic",
+			"item/music_disc_creator",
+			"item/music_disc_creator_music_box",
+			"item/music_disc_precipice",
+			"item/music_disc_tears",
+			"item/music_disc_lava_chicken",
+			"item/music_disc_bounce",
+			"item/music_disc_flurry",
+			"item/disc_fragment_5"
+		],
+		"music": [
+			"pigstep",
+			"otherside",
+			"5",
+			"relic",
+			"creator",
+			"creator_music_box",
+			"precipice",
+			"tears",
+			"lava_chicken",
+			"bounce",
+			"flurry"
 		]
 	},
 	"netherite": {
@@ -53,6 +331,25 @@
 			"block.netherite_block.break",
 			"block.netherite_block.step",
 			"item.armor.equip_netherite"
+		]
+	},
+	"observer": {
+		"textures": [
+			"block/observer_back",
+			"block/observer_back_on",
+			"block/observer_front",
+			"block/observer_side",
+			"block/observer_top"
+		]
+	},
+	"raw_ores": {
+		"textures": [
+			"block/raw_copper_block",
+			"block/raw_gold_block",
+			"block/raw_iron_block",
+			"item/raw_copper",
+			"item/raw_gold",
+			"item/raw_iron"
 		]
 	},
 	"shield": {
@@ -104,6 +401,49 @@
 			"item.shield.break"
 		]
 	},
+	"shulker_box": {
+		"textures": [
+			"block/black_shulker_box",
+			"block/blue_shulker_box",
+			"block/brown_shulker_box",
+			"block/cyan_shulker_box",
+			"block/gray_shulker_box",
+			"block/green_shulker_box",
+			"block/light_blue_shulker_box",
+			"block/light_gray_shulker_box",
+			"block/lime_shulker_box",
+			"block/magenta_shulker_box",
+			"block/orange_shulker_box",
+			"block/pink_shulker_box",
+			"block/purple_shulker_box",
+			"block/red_shulker_box",
+			"block/shulker_box",
+			"block/white_shulker_box",
+			"block/yellow_shulker_box",
+			"entity/shulker/shulker",
+			"entity/shulker/shulker_black",
+			"entity/shulker/shulker_blue",
+			"entity/shulker/shulker_brown",
+			"entity/shulker/shulker_cyan",
+			"entity/shulker/shulker_gray",
+			"entity/shulker/shulker_green",
+			"entity/shulker/shulker_light_blue",
+			"entity/shulker/shulker_light_gray",
+			"entity/shulker/shulker_lime",
+			"entity/shulker/shulker_magenta",
+			"entity/shulker/shulker_orange",
+			"entity/shulker/shulker_pink",
+			"entity/shulker/shulker_purple",
+			"entity/shulker/shulker_red",
+			"entity/shulker/shulker_white",
+			"entity/shulker/shulker_yellow",
+			"item/shulker_shell"
+		],
+		"sounds": [
+			"block.shulker_box.close",
+			"block.shulker_box.open"
+		]
+	},
 	"smithing_table": {
 		"textures": [
 			"block/smithing_table_bottom",
@@ -135,12 +475,104 @@
 			"block.smithing_table.use"
 		]
 	},
+	"smoker": {
+		"textures": [
+			"block/smoker_bottom",
+			"block/smoker_front",
+			"block/smoker_front_on",
+			"block/smoker_side",
+			"block/smoker_top"
+		],
+		"sounds": [
+			"block.smoker.smoke"
+		]
+	},
+	"spears": {
+		"textures": [
+			"item/copper_spear",
+			"item/copper_spear_in_hand",
+			"item/diamond_spear",
+			"item/diamond_spear_in_hand",
+			"item/golden_spear",
+			"item/golden_spear_in_hand",
+			"item/iron_spear",
+			"item/iron_spear_in_hand",
+			"item/netherite_spear",
+			"item/netherite_spear_in_hand",
+			"item/stone_spear",
+			"item/stone_spear_in_hand",
+			"item/wooden_spear",
+			"item/wooden_spear_in_hand"
+		],
+		"sounds": [
+			"item.spear.attack",
+			"item.spear.hit",
+			"item.spear.lunge_1",
+			"item.spear.lunge_2",
+			"item.spear.lunge_3",
+			"item.spear.use",
+			"item.spear_wood.attack",
+			"item.spear_wood.hit",
+			"item.spear_wood.use"
+		]
+	},
+	"spectral_arrow": {
+		"textures": [
+			"entity/projectiles/arrow_spectral",
+			"item/spectral_arrow"
+		]
+	},
+	"spyglass": {
+		"textures": [
+			"item/spyglass",
+			"item/spyglass_model",
+			"misc/spyglass_scope"
+		],
+		"sounds": [
+			"item.spyglass.stop_using",
+			"item.spyglass.use"
+		]
+	},
+	"stonecutter": {
+		"textures": [
+			"block/stonecutter_bottom",
+			"block/stonecutter_saw",
+			"block/stonecutter_side",
+			"block/stonecutter_top",
+			"gui/container/stonecutter",
+			"gui/sprites/container/stonecutter/recipe",
+			"gui/sprites/container/stonecutter/recipe_highlighted",
+			"gui/sprites/container/stonecutter/recipe_selected",
+			"gui/sprites/container/stonecutter/scroller_disabled"
+		],
+		"sounds": [
+			"ui.stonecutter.select_recipe",
+			"ui.stonecutter.take_result"
+		]
+	},
 	"totem_of_undying": {
 		"textures": [
 			"item/totem_of_undying"
 		],
 		"sounds": [
 			"item.totem.use"
+		]
+	},
+	"trident": {
+		"textures": [
+			"entity/trident/trident",
+			"entity/trident/trident_riptide",
+			"item/trident"
+		],
+		"sounds": [
+			"item.trident.hit",
+			"item.trident.hit_ground",
+			"item.trident.return",
+			"item.trident.riptide_1",
+			"item.trident.riptide_2",
+			"item.trident.riptide_3",
+			"item.trident.throw",
+			"item.trident.thunder"
 		]
 	},
 	"trim": {
@@ -224,6 +656,45 @@
 			"trims/items/chestplate_trim",
 			"trims/items/helmet_trim",
 			"trims/items/leggings_trim"
+		]
+	},
+	"turtle_shell": {
+		"textures": [
+			"entity/equipment/humanoid/turtle_scute",
+			"item/turtle_helmet",
+			"item/turtle_scute"
+		],
+		"sounds": [
+			"item.armor.equip_turtle"
+		]
+	},
+	"wind": {
+		"textures": [
+			"entity/projectiles/wind_charge",
+			"item/breeze_rod",
+			"item/wind_charge",
+			"mob_effect/infested",
+			"mob_effect/oozing",
+			"mob_effect/weaving",
+			"mob_effect/wind_charged",
+			"particle/gust_0",
+			"particle/gust_1",
+			"particle/gust_2",
+			"particle/gust_3",
+			"particle/gust_4",
+			"particle/gust_5",
+			"particle/gust_6",
+			"particle/gust_7",
+			"particle/gust_8",
+			"particle/gust_9",
+			"particle/gust_10",
+			"particle/gust_11"
+		],
+		"sounds": [
+			"block.cobweb.place",
+			"entity.breeze.wind_burst",
+			"entity.wind_charge.throw",
+			"entity.wind_charge.wind_burst"
 		]
 	}
 }

@@ -53,21 +53,6 @@ public final class SmithingScreen extends TableScreen {
 	}
 
 	@Override
-	protected boolean isUseless() {
-		return this.window.isUseless();
-	}
-
-	@Override
-	protected int errorX() {
-		return ERROR_X;
-	}
-
-	@Override
-	protected int errorY() {
-		return ERROR_Y;
-	}
-
-	@Override
 	public void updateScreen() {
 		super.updateScreen();
 		ItemSmithingTemplate template = this.template();
@@ -80,6 +65,9 @@ public final class SmithingScreen extends TableScreen {
 	@Override
 	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
 		super.drawGuiContainerBackgroundLayer(partialTicks, mouseX, mouseY);
+		if (this.window.isUseless()) {
+			this.drawError(ERROR_X, ERROR_Y);
+		}
 		this.drawIcons(this.templateIcons, ContainerSmithing.TEMPLATE, partialTicks);
 		this.drawIcons(this.baseIcons, ContainerSmithing.BASE, partialTicks);
 		this.drawIcons(this.additionIcons, ContainerSmithing.ADDITION, partialTicks);
@@ -102,7 +90,7 @@ public final class SmithingScreen extends TableScreen {
 	@Override
 	public void drawScreen(final int mouseX, final int mouseY, final float partialTicks) {
 		super.drawScreen(mouseX, mouseY, partialTicks);
-		if (this.isUseless() && this.isPointInRegion(ERROR_X, ERROR_Y, ERROR_WIDTH, ERROR_HEIGHT, mouseX, mouseY)) {
+		if (this.window.isUseless() && this.isPointInRegion(ERROR_X, ERROR_Y, ERROR_WIDTH, ERROR_HEIGHT, mouseX, mouseY)) {
 			this.drawHint("container.version-extra.upgrade.error_tooltip", ERROR_TEXT_WIDTH, mouseX, mouseY);
 		}
 		Slot slot = this.getSlotUnderMouse();

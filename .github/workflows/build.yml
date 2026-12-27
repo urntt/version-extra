@@ -6,16 +6,15 @@ on: [pull_request, push]
 
 jobs:
   build:
-    name: build ${{ matrix.variant }}
+    name: build ${{ matrix.variant }}, part ${{ matrix.part }}
     runs-on: ubuntu-24.04
     strategy:
       # A failure with one optional mod says nothing about the others, so let every variant finish.
       fail-fast: false
+      # Each job builds the mod and runs half of the client game tests, which take half an hour together.
       matrix:
-        variant:
-          - without extra mods
-          - with version-forge
-          - with ViaForge
+        variant: [without extra mods, with version-forge, with ViaForge]
+        part: [1, 2]
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -51,7 +50,7 @@ jobs:
         run: ./gradlew build
       # The jar is the same in all variants.
       - name: capture build artifacts
-        if: matrix.variant == 'without extra mods'
+        if: matrix.variant == 'without extra mods' && matrix.part == 1
         uses: actions/upload-artifact@v7
         with:
           name: Artifacts
@@ -76,13 +75,13 @@ jobs:
       - name: install headless rendering
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri x11-xserver-utils
       - name: run client game tests
-        timeout-minutes: 20
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest $GAME_TEST_ARGUMENTS
+        timeout-minutes: 30
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest -PgameTests=${{ matrix.part }}/2 $GAME_TEST_ARGUMENTS
       - name: capture client game test screenshots and server logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Client game test results ${{ matrix.variant }}
+          name: Client game test results ${{ matrix.variant }}, part ${{ matrix.part }}
           path: |
             build/run/clientGameTest/screenshots/
             build/run/clientGameTest/server-*/server.log

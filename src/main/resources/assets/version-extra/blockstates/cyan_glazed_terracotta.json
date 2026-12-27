@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=south": {
+			"model": "version-extra:cyan_glazed_terracotta"
+		},
+		"facing=west": {
+			"model": "version-extra:cyan_glazed_terracotta",
+			"y": 90
+		},
+		"facing=north": {
+			"model": "version-extra:cyan_glazed_terracotta",
+			"y": 180
+		},
+		"facing=east": {
+			"model": "version-extra:cyan_glazed_terracotta",
+			"y": 270
+		}
+	}
+}

@@ -1,7 +1,7 @@
 package com.urntt.versionextra.mixin.netherite;
 
 import com.urntt.versionextra.netherite.BurntPlayer;
-import com.urntt.versionextra.netherite.ItemNetheriteArmor;
+import com.urntt.versionextra.netherite.Netherite;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -19,7 +19,7 @@ public abstract class WornStackMixin {
 
 	@Inject(method = "damageItem", at = @At("HEAD"), cancellable = true)
 	private void versionextra$resistFire(final int amount, final EntityLivingBase wearer, final CallbackInfo ci) {
-		if (wearer instanceof BurntPlayer && ((BurntPlayer) wearer).versionextra$isBurnt() && this.getItem() instanceof ItemNetheriteArmor) {
+		if (wearer instanceof BurntPlayer && ((BurntPlayer) wearer).versionextra$isBurnt() && Netherite.isArmor(this.getItem())) {
 			ci.cancel();
 		}
 	}

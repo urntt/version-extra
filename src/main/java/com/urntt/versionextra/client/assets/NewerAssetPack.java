@@ -30,7 +30,10 @@ import net.minecraft.util.ResourceLocation;
 final class NewerAssetPack implements IResourcePack {
 	private static final String SOUNDS = "sounds.json";
 	private static final String TEXTURE_SUFFIX = ".png";
-	private static final String OWN_SOUNDS = "/assets/version-extra/" + SOUNDS;
+	/** The end of the name of the file beside a texture that says how it moves. */
+	private static final String ANIMATION_SUFFIX = ".mcmeta";
+	private static final String OWN = "/assets/version-extra/";
+	private static final String OWN_SOUNDS = OWN + SOUNDS;
 
 	private final NewerAssets assets;
 	private final Map<String, NewerFile> files;
@@ -49,6 +52,13 @@ final class NewerAssetPack implements IResourcePack {
 		if (this.isSounds(location)) {
 			return new ByteArrayInputStream(this.sounds().toString().getBytes(StandardCharsets.UTF_8));
 		}
+		if (this.isAnimation(location)) {
+			return NewerAssetPack.class.getResourceAsStream(OWN + location.getResourcePath());
+		}
+		NewerFile piece = this.music(location);
+		if (piece != null) {
+			return this.assets.has(piece) ? Files.newInputStream(this.assets.pathOf(piece)) : new ByteArrayInputStream(new byte[0]);
+		}
 		NewerFile file = this.file(location);
 		if (file == null) {
 			throw new FileNotFoundException(location.toString());
@@ -60,7 +70,26 @@ final class NewerAssetPack implements IResourcePack {
 
 	@Override
 	public boolean resourceExists(final ResourceLocation location) {
-		return this.isSounds(location) || this.file(location) != null;
+		return this.isSounds(location) || this.isAnimation(location) || this.file(location) != null || this.music(location) != null;
+	}
+
+	/**
+	 * The music of a disc, or {@code null}. It counts as there even if it is not: when the game loads its sounds, it leaves
+	 * out those that are missing, but the mod may get a piece at any time ({@link DiscMusic}), and only then plays it.
+	 */
+	private NewerFile music(final ResourceLocation location) {
+		return location.getResourceDomain().equals(VersionExtraMod.MOD_ID) ? this.assets.files().musicAt(location.getResourcePath()) : null;
+	}
+
+	/**
+	 * Whether {@code location} says how a texture that is there moves. The game only takes this from the pack of the texture
+	 * or from one above it. The mod's own drawings have as many pictures below each other as the newer textures.
+	 */
+	private boolean isAnimation(final ResourceLocation location) {
+		String path = location.getResourcePath();
+		return path.endsWith(ANIMATION_SUFFIX)
+				&& this.file(new ResourceLocation(location.getResourceDomain(), path.substring(0, path.length() - ANIMATION_SUFFIX.length()))) != null
+				&& NewerAssetPack.class.getResource(OWN + path) != null;
 	}
 
 	private boolean isSounds(final ResourceLocation location) {

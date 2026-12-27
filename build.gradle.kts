@@ -146,7 +146,7 @@ val cleanClientGameTestRun by tasks.registering(Delete::class) {
 }
 tasks.withType<RunGameTask>().matching { it.name == "runClientGameTest" }.configureEach {
     dependsOn(cleanClientGameTestRun)
-    // -PgameTests=<class>,<class> runs only those tests.
+    // -PgameTests=<class>,<class> runs only those tests, and -PgameTests=1/2 the first of two parts.
     providers.gradleProperty("gameTests").orNull?.let { systemProperty("$modId.gametests", it) }
 }
 if (versionForge != null) {

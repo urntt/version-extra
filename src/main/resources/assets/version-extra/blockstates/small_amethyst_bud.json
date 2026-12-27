@@ -1,0 +1,30 @@
+{
+	"variants": {
+		"facing=down": {
+			"model": "version-extra:small_amethyst_bud",
+			"x": 180
+		},
+		"facing=up": {
+			"model": "version-extra:small_amethyst_bud"
+		},
+		"facing=north": {
+			"model": "version-extra:small_amethyst_bud",
+			"x": 90
+		},
+		"facing=south": {
+			"model": "version-extra:small_amethyst_bud",
+			"x": 90,
+			"y": 180
+		},
+		"facing=west": {
+			"model": "version-extra:small_amethyst_bud",
+			"x": 90,
+			"y": 270
+		},
+		"facing=east": {
+			"model": "version-extra:small_amethyst_bud",
+			"x": 90,
+			"y": 90
+		}
+	}
+}

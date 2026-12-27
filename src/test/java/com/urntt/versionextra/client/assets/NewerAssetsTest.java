@@ -25,7 +25,9 @@ import org.junit.jupiter.api.io.TempDir;
 class NewerAssetsTest {
 	private static final int TIMEOUT_MILLIS = 20_000;
 	private static final ResourceLocation SOUNDS = new ResourceLocation("version-extra", "sounds.json");
-	private static final ResourceLocation TEXTURE = new ResourceLocation("version-extra", "textures/gui/sprites/hud/air_empty.png");
+	private static final ResourceLocation TEXTURE = new ResourceLocation("version-extra", "textures/block/campfire_fire.png");
+	/** What says how that texture moves, which is the mod's own. */
+	private static final ResourceLocation ANIMATION = new ResourceLocation("version-extra", "textures/block/campfire_fire.png.mcmeta");
 
 	@TempDir
 	Path directory;
@@ -104,7 +106,7 @@ class NewerAssetsTest {
 		assertEquals(3, download.total());
 		assertTrue(assets.missing().isEmpty());
 		assertArrayEquals(FakeMojang.TEXTURE, Files.readAllBytes(
-				this.directory.resolve("newer-assets/26.4.1/textures/gui/sprites/hud/air_empty.png")));
+				this.directory.resolve("newer-assets/26.4.1/textures/block/campfire_fire.png")));
 		int requests = this.mojang.requests.size();
 		assertTrue(this.start().missing().isEmpty());
 		assertEquals(requests, this.mojang.requests.size(), "nothing should be downloaded again");
@@ -151,6 +153,7 @@ class NewerAssetsTest {
 		NewerAssetPack without = new NewerAssetPack(this.start());
 		assertEquals("{}", read(without, SOUNDS).toString());
 		assertFalse(without.resourceExists(TEXTURE));
+		assertFalse(without.resourceExists(ANIMATION));
 
 		download(this.start());
 		Path sound = this.directory.resolve("newer-assets/26.4.1/sounds/item/shield/block2.ogg");
@@ -166,6 +169,58 @@ class NewerAssetsTest {
 				+ "{\"name\":\"item/shield/block2\",\"volume\":0.7}]}", read(complete, SOUNDS).get(FakeMojang.EVENT).toString());
 		assertArrayEquals(FakeMojang.TEXTURE, IOUtils.toByteArray(complete.getInputStream(TEXTURE)));
 		assertFalse(complete.resourceExists(new ResourceLocation("minecraft", TEXTURE.getResourcePath())));
+		assertTrue(complete.resourceExists(ANIMATION));
+		assertEquals("{\"animation\":{\"frametime\":2}}", read(complete, ANIMATION).toString());
+		assertFalse(complete.resourceExists(new ResourceLocation("version-extra", "textures/block/campfire_log_lit.png.mcmeta")));
+	}
+
+	/** Nobody is asked about music, and only a jukebox makes the mod get it. */
+	@Test
+	void musicComesOnItsOwn() throws IOException, InterruptedException {
+		ResourceLocation place = new ResourceLocation("version-extra", "sounds/records/pigstep.ogg");
+		NewerAssets assets = this.start();
+		NewerFile music = assets.files().music(FakeMojang.SONG);
+		assertFalse(assets.missing().contains(music));
+		download(assets);
+		assertFalse(assets.has(music));
+		NewerAssetPack pack = new NewerAssetPack(assets);
+		assertTrue(pack.resourceExists(place), "the game leaves out sounds without a file");
+		assertEquals(0, IOUtils.toByteArray(pack.getInputStream(place)).length);
+		assertFalse(pack.resourceExists(new ResourceLocation("minecraft", place.getResourcePath())));
+		assertFalse(pack.resourceExists(new ResourceLocation("version-extra", "sounds/records/cat.ogg")));
+
+		assertEquals(NewerAssets.Search.FOUND, assets.search(music));
+		assertArrayEquals(FakeMojang.MUSIC, IOUtils.toByteArray(pack.getInputStream(place)));
+		NewerAssets later = this.start();
+		assertTrue(later.has(later.files().music(FakeMojang.SONG)), "it should be there after the next start");
+	}
+
+	@Test
+	void musicIsNotDownloadedForThoseWhoDeclined() {
+		this.start().allow(false);
+		NewerAssets assets = this.start();
+		assertEquals(NewerAssets.Search.DECLINED, assets.search(assets.files().music(FakeMojang.SONG)));
+		assertTrue(this.mojang.requests.isEmpty());
+		assets.allow(true);
+		this.mojang.status = 503;
+		assertEquals(NewerAssets.Search.FAILED, assets.search(assets.files().music(FakeMojang.SONG)));
+		assertFalse(assets.has(assets.files().music(FakeMojang.SONG)));
+		this.mojang.status = 0;
+		this.mojang.damaged = true;
+		assertEquals(NewerAssets.Search.FAILED, assets.search(assets.files().music(FakeMojang.SONG)));
+	}
+
+	/** Those who have the newer release need no download, so it does not matter what they answered. */
+	@Test
+	void installedMusicIsTaken() throws IOException {
+		this.start().allow(false);
+		Path installed = this.directory.resolve("installed");
+		String hash = Hashes.sha1(FakeMojang.MUSIC);
+		Files.createDirectories(installed.resolve("assets/objects/" + hash.substring(0, 2)));
+		Files.write(installed.resolve("assets/objects/" + hash.substring(0, 2) + "/" + hash), FakeMojang.MUSIC);
+		NewerAssets assets = this.start(installed);
+		assertEquals(NewerAssets.Search.FOUND, assets.search(assets.files().music(FakeMojang.SONG)));
+		assertTrue(this.mojang.requests.isEmpty());
 	}
 
 	private static JsonObject read(final NewerAssetPack pack, final ResourceLocation location) throws IOException {

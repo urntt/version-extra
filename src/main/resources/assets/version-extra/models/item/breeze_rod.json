@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/stick",
+	"textures": {
+		"layer0": "version-extra:item/breeze_rod"
+	}
+}

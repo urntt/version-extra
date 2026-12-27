@@ -10,7 +10,8 @@
     "RenderItemMixin",
     "SoundHandlerMixin",
     "TessellatorMixin",
-    "TextureManagerMixin"
+    "TextureManagerMixin",
+    "WindowFocusMixin"
   ],
   "injectors": {
     "defaultRequire": 1

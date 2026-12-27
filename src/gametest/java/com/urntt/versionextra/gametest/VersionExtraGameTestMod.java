@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -19,17 +21,25 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 @Mod(modid = "version-extra-gametest", name = "version-extra client game tests", version = "test", clientSideOnly = true,
 		acceptableRemoteVersions = "*")
 public final class VersionExtraGameTestMod {
-	/** Names the classes of the tests to run, separated by commas; without it, all of them run. */
+	/** Names the classes of the tests to run, separated by commas, or one of several equal parts, such as {@code 1/2}; without it, all of them run. */
 	private static final String SELECTION_PROPERTY = "version-extra.gametests";
+	private static final Pattern PART = Pattern.compile("([1-9]\\d*)/([1-9]\\d*)");
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionExtraClientGameTest(),
 			new VersionExtraShieldGameTest(), new VersionExtraShieldLooksGameTest(), new VersionExtraElytraGameTest(),
 			new VersionExtraElytraLooksGameTest(), new VersionExtraTotemGameTest(), new VersionExtraTablesGameTest(),
-			new VersionExtraNetheriteGameTest(), new VersionExtraTrimsGameTest(), new VersionExtraHeightGameTest(),
-			new VersionExtraHeightBlocksGameTest(), new VersionExtraHeightLooksGameTest(), new VersionExtraBothModsGameTest(),
-			new VersionExtraBothModsEquipmentGameTest(), new VersionExtraBothModsHeightGameTest(), new VersionExtraServerGameTest(),
-			new VersionExtraViaForgeGameTest());
+			new VersionExtraNetheriteGameTest(), new VersionExtraTrimsGameTest(), new VersionExtraCopperGameTest(),
+			new VersionExtraColorsGameTest(), new VersionExtraAmethystGameTest(),
+			new VersionExtraStorageGameTest(), new VersionExtraObserverGameTest(), new VersionExtraFurnacesGameTest(),
+			new VersionExtraCampfireGameTest(), new VersionExtraStonecutterGameTest(),
+			new VersionExtraBundleGameTest(), new VersionExtraShulkerBoxGameTest(), new VersionExtraSpyglassGameTest(),
+			new VersionExtraTurtleGameTest(), new VersionExtraSpectralArrowGameTest(), new VersionExtraDiscsGameTest(),
+			new VersionExtraWindGameTest(), new VersionExtraWindPotionsGameTest(), new VersionExtraMaceGameTest(),
+			new VersionExtraCrossbowGameTest(), new VersionExtraTridentGameTest(), new VersionExtraSpearGameTest(),
+			new VersionExtraHeightGameTest(), new VersionExtraHeightBlocksGameTest(), new VersionExtraHeightLooksGameTest(),
+			new VersionExtraBothModsGameTest(), new VersionExtraBothModsEquipmentGameTest(), new VersionExtraBothModsWeaponsGameTest(),
+			new VersionExtraBothModsHeightGameTest(), new VersionExtraServerGameTest(), new VersionExtraViaForgeGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
-	private static final long RUN_TIMEOUT_MINUTES = 15;
+	private static final long RUN_TIMEOUT_MINUTES = 25;
 	/** Time allowed for a normal shutdown before the process is halted. */
 	private static final long SHUTDOWN_TIMEOUT_SECONDS = 60;
 
@@ -88,6 +98,13 @@ public final class VersionExtraGameTestMod {
 			return TESTS;
 		}
 		List<ClientGameTest> selected = new ArrayList<>();
+		Matcher part = PART.matcher(selection);
+		if (part.matches()) {
+			for (int test = Integer.parseInt(part.group(1)) - 1; test < TESTS.size(); test += Integer.parseInt(part.group(2))) {
+				selected.add(TESTS.get(test));
+			}
+			return selected;
+		}
 		for (String name : selection.split(",")) {
 			int before = selected.size();
 			for (ClientGameTest test : TESTS) {

@@ -4,6 +4,18 @@ import static com.urntt.versionextra.gametest.ClientGameTestContext.LOGGER;
 import static com.urntt.versionextra.gametest.ClientGameTestContext.check;
 
 import com.urntt.versionextra.VersionExtraMod;
+import com.urntt.versionextra.block.ExtraBlocks;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.block.Block;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BlockModelShapes;
+import net.minecraft.client.renderer.ItemModelMesher;
+import net.minecraft.client.resources.model.IBakedModel;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ModContainer;
 
@@ -18,6 +30,7 @@ final class VersionExtraClientGameTest implements ClientGameTest {
 	@Override
 	public void run(final ClientGameTestContext context) {
 		checkMetadata();
+		context.runOnClient(VersionExtraClientGameTest::checkNamesAndModels);
 		context.createWorld();
 		checkJumpHeight(context);
 		context.takeScreenshot("version-extra-world");
@@ -31,6 +44,40 @@ final class VersionExtraClientGameTest implements ClientGameTest {
 		check(mod.getVersion().endsWith("+" + Loader.MC_VERSION), "the mod's version should name the Minecraft version, but is "
 				+ mod.getVersion());
 		check(mod.getVersion().equals(mod.getMetadata().version), "mcmod.info and version.properties should name the same version");
+	}
+
+	/** Everything needs a name, a model, and textures. */
+	private static void checkNamesAndModels(final Minecraft client) {
+		ItemModelMesher models = client.getRenderItem().getItemModelMesher();
+		String missingTexture = client.getTextureMapBlocks().getMissingSprite().getIconName();
+		int count = 0;
+		for (Item item : Item.itemRegistry) {
+			if (!VersionExtraMod.MOD_ID.equals(Item.itemRegistry.getNameForObject(item).getResourceDomain())) {
+				continue;
+			}
+			List<ItemStack> stacks = new ArrayList<>();
+			item.getSubItems(item, null, stacks);
+			for (ItemStack stack : stacks) {
+				count++;
+				check(StatCollector.canTranslate(stack.getUnlocalizedName() + ".name"), stack + " should have a name");
+				IBakedModel model = models.getItemModel(stack);
+				check(model != models.getModelManager().getMissingModel(), stack + " should have a model");
+				check(!model.getParticleTexture().getIconName().equals(missingTexture), stack + " should have a texture");
+			}
+		}
+		LOGGER.info("{} items have names, models, and textures", count);
+		check(count > 0, "there should be items");
+		BlockModelShapes shapes = client.getBlockRendererDispatcher().getBlockModelShapes();
+		int states = 0;
+		for (Block block : ExtraBlocks.all().values()) {
+			for (IBlockState state : block.getBlockState().getValidStates()) {
+				states++;
+				IBakedModel model = shapes.getModelForState(state);
+				check(model != models.getModelManager().getMissingModel(), state + " should have a model");
+				check(!model.getParticleTexture().getIconName().equals(missingTexture), state + " should have a texture");
+			}
+		}
+		LOGGER.info("{} states of blocks have models and textures", states);
 	}
 
 	private static void checkJumpHeight(final ClientGameTestContext context) {

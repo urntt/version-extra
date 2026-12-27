@@ -13,6 +13,8 @@ final class TestWorld {
 	private static final int LOADED_REACH = 80;
 	private static final int CHUNK_TICKS = 400;
 	private static final int CLIENT_TICKS = 2;
+	private static final int PACE_TICKS = 10;
+	private static final int PACE_ROUNDS = 40;
 
 	private TestWorld() {
 	}
@@ -31,15 +33,30 @@ final class TestWorld {
 			context.waitTick();
 		}
 		context.waitFor("the player at the origin", client -> client.thePlayer.onGround && Math.abs(client.thePlayer.posX) < 1.0);
+		waitForPace(context);
+	}
+
+	/** Waits until the server has made up for the time that something, like creating the world, took. */
+	static void waitForPace(final ClientGameTestContext context) {
+		for (int round = 0;; round++) {
+			int before = context.computeOnServer(server -> server.getTickCounter());
+			context.waitTicks(PACE_TICKS);
+			int ticks = context.computeOnServer(server -> server.getTickCounter()) - before;
+			if (Math.abs(ticks - PACE_TICKS) <= 2) {
+				return;
+			}
+			ClientGameTestContext.check(round < PACE_ROUNDS, "the server should be as fast as the client, not have " + ticks + " ticks in " + PACE_TICKS);
+		}
 	}
 
 	private static boolean hasLoadedOrigin(final MinecraftServer server) {
 		return world(server).isAreaLoaded(BlockPos.ORIGIN, LOADED_REACH);
 	}
 
-	/** Lets the server run {@code ticks} ticks. The client is not a clock for that: it may be faster after a pause. */
+	/** Lets both sides run {@code ticks} ticks at least. Neither is a clock for the other: whoever was held up hurries afterwards. */
 	static void waitForServer(final ClientGameTestContext context, final int ticks) {
 		int end = context.computeOnServer(server -> server.getTickCounter()) + ticks;
+		context.waitTicks(ticks);
 		context.waitFor("the server's tick " + end, client -> client.getIntegratedServer().getTickCounter() >= end || client.isGamePaused());
 	}
 

@@ -2,8 +2,9 @@ package com.urntt.versionextra.gametest;
 
 import static com.urntt.versionextra.gametest.ClientGameTestContext.LOGGER;
 import static com.urntt.versionextra.gametest.ClientGameTestContext.check;
+import static com.urntt.versionextra.gametest.HeldPlaces.display;
+import static com.urntt.versionextra.gametest.HeldPlaces.only;
 
-import com.urntt.versionextra.gametest.DrawnItems.DrawnItem;
 import com.urntt.versionextra.gametest.DrawnVertices.Vertex;
 import com.urntt.versionextra.item.ExtraItems;
 import com.urntt.versionextra.shield.ShieldBlocking;
@@ -12,12 +13,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBiped;
-import net.minecraft.client.model.ModelPlayer;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.block.model.ItemCameraTransforms.TransformType;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.entity.RenderPlayer;
-import net.minecraft.client.renderer.entity.layers.LayerHeldItem;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.item.EntityItem;
@@ -63,65 +60,13 @@ final class VersionExtraShieldLooksGameTest implements ClientGameTest {
 		context.leaveWorld();
 	}
 
-	// What the newer game's files say
-
-	private static Matrix4f display(final float rotationX, final float rotationY, final float rotationZ, final float x, final float y,
-			final float z, final float scale) {
-		return ModelView.of(() -> {
-			GlStateManager.translate(x * SCALE, y * SCALE, z * SCALE);
-			GlStateManager.rotate(rotationX, 1.0F, 0.0F, 0.0F);
-			GlStateManager.rotate(rotationY, 0.0F, 1.0F, 0.0F);
-			GlStateManager.rotate(rotationZ, 0.0F, 0.0F, 1.0F);
-			GlStateManager.scale(scale, scale, scale);
-		});
-	}
-
-	private static void expectPlace(final String where, final Matrix4f drawn, final Matrix4f expected) {
-		double difference = ModelView.difference(drawn, expected);
-		LOGGER.info("The shield {} is {} away from its place", where, difference);
-		check(difference < PRECISION, "the shield " + where + " should be drawn at\n" + expected + "but is at\n" + drawn);
-	}
-
-	private static DrawnItem only(final List<DrawnItem> items) {
-		check(items.size() == 1, "one item should be drawn, not " + items.size());
-		return items.get(0);
-	}
-
-	/** {@code ItemInHandRenderer.renderArmWithItem} and {@code ItemInHandLayer.submitArmWithItem}. */
 	private static void checkHands(final ClientGameTestContext context, final boolean isBlocking) {
 		context.runOnClient(client -> {
-			Matrix4f first = only(DrawnItems.of(() -> client.getItemRenderer().renderItemInFirstPerson(1.0F))).place;
-			Matrix4f arm = ModelView.of(() -> {
-				// What the view does as the player looks around.
-				float partialTicks = 1.0F;
-				float pitch = client.thePlayer.rotationPitch - (client.thePlayer.prevRenderArmPitch
-						+ (client.thePlayer.renderArmPitch - client.thePlayer.prevRenderArmPitch) * partialTicks);
-				float yaw = client.thePlayer.rotationYaw - (client.thePlayer.prevRenderArmYaw
-						+ (client.thePlayer.renderArmYaw - client.thePlayer.prevRenderArmYaw) * partialTicks);
-				GlStateManager.rotate(pitch * 0.1F, 1.0F, 0.0F, 0.0F);
-				GlStateManager.rotate(yaw * 0.1F, 0.0F, 1.0F, 0.0F);
-				GlStateManager.translate(0.56F, -0.52F, -0.72F);
-			});
-			expectPlace("in first person" + (isBlocking ? " that blocks" : ""), first, ModelView.multiply(arm, isBlocking
-					? display(0.0F, 180.0F, -5.0F, -15.0F, 3.25F, -11.0F, 1.25F) : display(0.0F, 180.0F, 5.0F, -10.0F, 1.75F, -10.0F, 1.25F)));
-
-			Render<?> any = client.getRenderManager().getEntityRenderObject(client.thePlayer);
-			RenderPlayer renderer = (RenderPlayer) any;
-			ModelPlayer model = renderer.getMainModel();
-			model.isChild = false;
-			model.bipedRightArm.rotateAngleX = -0.4F;
-			model.bipedRightArm.rotateAngleY = 0.2F;
-			model.bipedRightArm.rotateAngleZ = 0.1F;
-			Matrix4f third = only(DrawnItems.of(() -> new LayerHeldItem(renderer).doRenderLayer(client.thePlayer, 0.0F, 0.0F, 1.0F, 0.0F,
-					0.0F, 0.0F, SCALE))).place;
-			Matrix4f hand = ModelView.of(() -> {
-				model.postRenderArm(SCALE);
-				GlStateManager.rotate(-90.0F, 1.0F, 0.0F, 0.0F);
-				GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
-				GlStateManager.translate(0.0625F, 0.125F, -0.625F);
-			});
-			expectPlace("in third person" + (isBlocking ? " that blocks" : ""), third, ModelView.multiply(hand, isBlocking
-					? display(45.0F, 155.0F, 0.0F, -3.49F, 11.0F, -2.0F, 1.0F) : display(0.0F, 90.0F, 0.0F, 10.0F, 6.0F, -4.0F, 1.0F)));
+			String what = "the shield" + (isBlocking ? " that blocks" : "");
+			HeldPlaces.expectFirstPerson(client, what, isBlocking
+					? display(0.0F, 180.0F, -5.0F, -15.0F, 3.25F, -11.0F, 1.25F) : display(0.0F, 180.0F, 5.0F, -10.0F, 1.75F, -10.0F, 1.25F));
+			HeldPlaces.expectThirdPerson(client, client.thePlayer, what, isBlocking
+					? display(45.0F, 155.0F, 0.0F, -3.49F, 11.0F, -2.0F, 1.0F) : display(0.0F, 90.0F, 0.0F, 10.0F, 6.0F, -4.0F, 1.0F));
 		});
 	}
 
@@ -132,7 +77,7 @@ final class VersionExtraShieldLooksGameTest implements ClientGameTest {
 				GlStateManager.translate(28.0F, 38.0F, 100.0F);
 				GlStateManager.scale(16.0F, -16.0F, 16.0F);
 			});
-			expectPlace("in the interface", drawn, ModelView.multiply(slot, display(15.0F, -25.0F, -5.0F, 2.0F, 3.0F, 0.0F, 0.65F)));
+			HeldPlaces.expect("the shield in the interface", drawn, ModelView.multiply(slot, display(15.0F, -25.0F, -5.0F, 2.0F, 3.0F, 0.0F, 0.65F)));
 		});
 	}
 

@@ -1,0 +1,6 @@
+{
+	"parent": "builtin/generated",
+	"textures": {
+		"layer0": "version-extra:item/golden_spear_in_hand"
+	}
+}

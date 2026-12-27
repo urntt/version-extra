@@ -1,6 +1,7 @@
 package com.urntt.versionextra.smithing;
 
 import com.urntt.versionextra.item.ExtraItems;
+import com.urntt.versionextra.spear.SpearKind;
 import com.urntt.versionextra.trim.ArmorTrim;
 import com.urntt.versionextra.trim.TrimMaterial;
 import com.urntt.versionextra.trim.TrimPattern;
@@ -26,6 +27,7 @@ public final class SmithingRecipes {
 		UPGRADES.put(Items.diamond_pickaxe, ExtraItems.NETHERITE_PICKAXE);
 		UPGRADES.put(Items.diamond_axe, ExtraItems.NETHERITE_AXE);
 		UPGRADES.put(Items.diamond_hoe, ExtraItems.NETHERITE_HOE);
+		UPGRADES.put(ExtraItems.spear(SpearKind.DIAMOND), ExtraItems.spear(SpearKind.NETHERITE));
 		UPGRADES.put(Items.diamond_helmet, ExtraItems.NETHERITE_HELMET);
 		UPGRADES.put(Items.diamond_chestplate, ExtraItems.NETHERITE_CHESTPLATE);
 		UPGRADES.put(Items.diamond_leggings, ExtraItems.NETHERITE_LEGGINGS);

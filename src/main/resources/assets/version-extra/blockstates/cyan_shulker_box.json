@@ -1,0 +1,22 @@
+{
+	"variants": {
+		"facing=down": {
+			"model": "version-extra:cyan_shulker_box"
+		},
+		"facing=up": {
+			"model": "version-extra:cyan_shulker_box"
+		},
+		"facing=north": {
+			"model": "version-extra:cyan_shulker_box"
+		},
+		"facing=south": {
+			"model": "version-extra:cyan_shulker_box"
+		},
+		"facing=west": {
+			"model": "version-extra:cyan_shulker_box"
+		},
+		"facing=east": {
+			"model": "version-extra:cyan_shulker_box"
+		}
+	}
+}

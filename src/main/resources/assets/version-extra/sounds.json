@@ -1,4 +1,194 @@
 {
+	"block.amethyst_block.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/glass1",
+				"volume": 0.7,
+				"pitch": 1.5
+			},
+			{
+				"name": "minecraft:dig/glass2",
+				"volume": 0.7,
+				"pitch": 1.5
+			},
+			{
+				"name": "minecraft:dig/glass3",
+				"volume": 0.7,
+				"pitch": 1.5
+			}
+		]
+	},
+	"block.amethyst_block.chime": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:note/pling",
+				"volume": 0.2,
+				"pitch": 1.4
+			}
+		]
+	},
+	"block.amethyst_block.place": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 0.7,
+				"pitch": 1.5
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 0.7,
+				"pitch": 1.5
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 0.7,
+				"pitch": 1.5
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 0.7,
+				"pitch": 1.5
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 0.7,
+				"pitch": 1.5
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 0.7,
+				"pitch": 1.5
+			}
+		]
+	},
+	"block.amethyst_block.step": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 1.0,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 1.0,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 1.0,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 1.0,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 1.0,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 1.0,
+				"pitch": 1.6
+			}
+		]
+	},
+	"block.amethyst_cluster.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/glass1",
+				"volume": 0.6,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:dig/glass2",
+				"volume": 0.6,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:dig/glass3",
+				"volume": 0.6,
+				"pitch": 1.6
+			}
+		]
+	},
+	"block.amethyst_cluster.place": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 0.6,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 0.6,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 0.6,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 0.6,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 0.6,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 0.6,
+				"pitch": 1.6
+			}
+		]
+	},
+	"block.amethyst_cluster.step": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 1.0,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 1.0,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 1.0,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 1.0,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 1.0,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 1.0,
+				"pitch": 1.7
+			}
+		]
+	},
 	"block.ancient_debris.break": {
 		"category": "block",
 		"sounds": [
@@ -59,6 +249,71 @@
 			}
 		]
 	},
+	"block.barrel.close": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:random/door_close",
+				"volume": 0.7,
+				"pitch": 0.8
+			}
+		]
+	},
+	"block.barrel.open": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:random/door_open",
+				"volume": 0.7,
+				"pitch": 0.8
+			}
+		]
+	},
+	"block.blastfurnace.fire_crackle": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:fire/fire",
+				"volume": 0.3,
+				"pitch": 1.2
+			}
+		]
+	},
+	"block.campfire.crackle": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:fire/fire",
+				"volume": 0.6,
+				"pitch": 1.1
+			}
+		]
+	},
+	"block.cobweb.place": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/cloth1",
+				"volume": 0.8,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:dig/cloth2",
+				"volume": 0.8,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:dig/cloth3",
+				"volume": 0.8,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:dig/cloth4",
+				"volume": 0.8,
+				"pitch": 1.2
+			}
+		]
+	},
 	"block.grindstone.use": {
 		"category": "block",
 		"sounds": [
@@ -66,6 +321,201 @@
 				"name": "minecraft:random/anvil_use",
 				"volume": 0.3,
 				"pitch": 1.6
+			}
+		]
+	},
+	"block.heavy_core.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/stone1",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone2",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone3",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone4",
+				"volume": 1.0,
+				"pitch": 0.7
+			}
+		]
+	},
+	"block.heavy_core.place": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/stone1",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone2",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone3",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:dig/stone4",
+				"volume": 1.0,
+				"pitch": 0.7
+			}
+		]
+	},
+	"block.heavy_core.step": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 1.0,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 1.0,
+				"pitch": 0.8
+			}
+		]
+	},
+	"block.large_amethyst_bud.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/glass1",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:dig/glass2",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:dig/glass3",
+				"volume": 0.5,
+				"pitch": 1.7
+			}
+		]
+	},
+	"block.large_amethyst_bud.place": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 0.5,
+				"pitch": 1.7
+			}
+		]
+	},
+	"block.medium_amethyst_bud.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/glass1",
+				"volume": 0.4,
+				"pitch": 1.8
+			},
+			{
+				"name": "minecraft:dig/glass2",
+				"volume": 0.4,
+				"pitch": 1.8
+			},
+			{
+				"name": "minecraft:dig/glass3",
+				"volume": 0.4,
+				"pitch": 1.8
+			}
+		]
+	},
+	"block.medium_amethyst_bud.place": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 0.4,
+				"pitch": 1.8
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 0.4,
+				"pitch": 1.8
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 0.4,
+				"pitch": 1.8
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 0.4,
+				"pitch": 1.8
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 0.4,
+				"pitch": 1.8
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 0.4,
+				"pitch": 1.8
 			}
 		]
 	},
@@ -129,6 +579,81 @@
 			}
 		]
 	},
+	"block.shulker_box.close": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:random/chestclosed",
+				"volume": 0.6,
+				"pitch": 1.4
+			}
+		]
+	},
+	"block.shulker_box.open": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:random/chestopen",
+				"volume": 0.6,
+				"pitch": 1.4
+			}
+		]
+	},
+	"block.small_amethyst_bud.break": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/glass1",
+				"volume": 0.3,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:dig/glass2",
+				"volume": 0.3,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:dig/glass3",
+				"volume": 0.3,
+				"pitch": 1.9
+			}
+		]
+	},
+	"block.small_amethyst_bud.place": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 0.3,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 0.3,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 0.3,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 0.3,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 0.3,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 0.3,
+				"pitch": 1.9
+			}
+		]
+	},
 	"block.smithing_table.use": {
 		"category": "block",
 		"sounds": [
@@ -136,6 +661,131 @@
 				"name": "minecraft:random/anvil_use",
 				"volume": 0.5,
 				"pitch": 0.9
+			}
+		]
+	},
+	"block.smoker.smoke": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:fire/fire",
+				"volume": 0.3,
+				"pitch": 0.8
+			}
+		]
+	},
+	"entity.breeze.wind_burst": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:mob/enderdragon/wings1",
+				"volume": 0.8,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings2",
+				"volume": 0.8,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings3",
+				"volume": 0.8,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings4",
+				"volume": 0.8,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings5",
+				"volume": 0.8,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings6",
+				"volume": 0.8,
+				"pitch": 1.4
+			}
+		]
+	},
+	"entity.wind_charge.throw": {
+		"category": "neutral",
+		"sounds": [
+			{
+				"name": "minecraft:random/bow",
+				"volume": 1.0,
+				"pitch": 1.0
+			}
+		]
+	},
+	"entity.wind_charge.wind_burst": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:mob/enderdragon/wings1",
+				"volume": 0.6,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings2",
+				"volume": 0.6,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings3",
+				"volume": 0.6,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings4",
+				"volume": 0.6,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings5",
+				"volume": 0.6,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:mob/enderdragon/wings6",
+				"volume": 0.6,
+				"pitch": 1.7
+			}
+		]
+	},
+	"item.armor.equip_copper": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:step/stone1",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/stone2",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/stone3",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/stone4",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/stone5",
+				"volume": 0.6,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:step/stone6",
+				"volume": 0.6,
+				"pitch": 1.1
 			}
 		]
 	},
@@ -199,6 +849,221 @@
 			}
 		]
 	},
+	"item.armor.equip_turtle": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:step/wood1",
+				"volume": 0.6,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:step/wood2",
+				"volume": 0.6,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:step/wood3",
+				"volume": 0.6,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:step/wood4",
+				"volume": 0.6,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:step/wood5",
+				"volume": 0.6,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:step/wood6",
+				"volume": 0.6,
+				"pitch": 1.2
+			}
+		]
+	},
+	"item.bundle.drop_contents": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:dig/cloth1",
+				"volume": 0.8,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:dig/cloth2",
+				"volume": 0.8,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:dig/cloth3",
+				"volume": 0.8,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:dig/cloth4",
+				"volume": 0.8,
+				"pitch": 0.8
+			}
+		]
+	},
+	"item.bundle.insert": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:dig/cloth1",
+				"volume": 0.5,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:dig/cloth2",
+				"volume": 0.5,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:dig/cloth3",
+				"volume": 0.5,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:dig/cloth4",
+				"volume": 0.5,
+				"pitch": 1.4
+			}
+		]
+	},
+	"item.bundle.insert_fail": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:dig/cloth1",
+				"volume": 0.4,
+				"pitch": 0.6
+			}
+		]
+	},
+	"item.bundle.remove_one": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:dig/cloth1",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:dig/cloth2",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:dig/cloth3",
+				"volume": 0.5,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:dig/cloth4",
+				"volume": 0.5,
+				"pitch": 1.7
+			}
+		]
+	},
+	"item.crossbow.hit": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bowhit1",
+				"volume": 1.0,
+				"pitch": 1.0
+			},
+			{
+				"name": "minecraft:random/bowhit2",
+				"volume": 1.0,
+				"pitch": 1.0
+			},
+			{
+				"name": "minecraft:random/bowhit3",
+				"volume": 1.0,
+				"pitch": 1.0
+			},
+			{
+				"name": "minecraft:random/bowhit4",
+				"volume": 1.0,
+				"pitch": 1.0
+			}
+		]
+	},
+	"item.crossbow.loading_end": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/door_close",
+				"volume": 0.4,
+				"pitch": 1.6
+			}
+		]
+	},
+	"item.crossbow.loading_middle": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/wood_click",
+				"volume": 0.35,
+				"pitch": 1.0
+			}
+		]
+	},
+	"item.crossbow.loading_start": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/wood_click",
+				"volume": 0.25,
+				"pitch": 0.8
+			}
+		]
+	},
+	"item.crossbow.quick_charge_1": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/wood_click",
+				"volume": 0.3,
+				"pitch": 1.15
+			}
+		]
+	},
+	"item.crossbow.quick_charge_2": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/wood_click",
+				"volume": 0.3,
+				"pitch": 1.3
+			}
+		]
+	},
+	"item.crossbow.quick_charge_3": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/wood_click",
+				"volume": 0.3,
+				"pitch": 1.45
+			}
+		]
+	},
+	"item.crossbow.shoot": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bow",
+				"volume": 0.9,
+				"pitch": 0.8
+			}
+		]
+	},
 	"item.elytra.flying": {
 		"category": "player",
 		"sounds": [
@@ -206,6 +1071,36 @@
 				"name": "minecraft:minecart/inside",
 				"volume": 0.5,
 				"pitch": 0.8
+			}
+		]
+	},
+	"item.mace.smash_air": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/anvil_land",
+				"volume": 0.3,
+				"pitch": 1.6
+			}
+		]
+	},
+	"item.mace.smash_ground": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/anvil_land",
+				"volume": 0.5,
+				"pitch": 0.9
+			}
+		]
+	},
+	"item.mace.smash_ground_heavy": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/anvil_land",
+				"volume": 0.8,
+				"pitch": 0.6
 			}
 		]
 	},
@@ -244,6 +1139,141 @@
 			}
 		]
 	},
+	"item.spear.attack": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bow",
+				"volume": 0.5,
+				"pitch": 1.5
+			}
+		]
+	},
+	"item.spear.hit": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:damage/hit1",
+				"volume": 0.7,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:damage/hit2",
+				"volume": 0.7,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:damage/hit3",
+				"volume": 0.7,
+				"pitch": 1.2
+			}
+		]
+	},
+	"item.spear.lunge_1": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:mob/bat/takeoff",
+				"volume": 0.4,
+				"pitch": 0.9500000000000001
+			}
+		]
+	},
+	"item.spear.lunge_2": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:mob/bat/takeoff",
+				"volume": 0.4,
+				"pitch": 0.8
+			}
+		]
+	},
+	"item.spear.lunge_3": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:mob/bat/takeoff",
+				"volume": 0.4,
+				"pitch": 0.6500000000000001
+			}
+		]
+	},
+	"item.spear.use": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bow",
+				"volume": 0.5,
+				"pitch": 0.6
+			}
+		]
+	},
+	"item.spear_wood.attack": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bow",
+				"volume": 0.5,
+				"pitch": 1.3
+			}
+		]
+	},
+	"item.spear_wood.hit": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:dig/wood1",
+				"volume": 0.7,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:dig/wood2",
+				"volume": 0.7,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:dig/wood3",
+				"volume": 0.7,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:dig/wood4",
+				"volume": 0.7,
+				"pitch": 1.2
+			}
+		]
+	},
+	"item.spear_wood.use": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bow",
+				"volume": 0.5,
+				"pitch": 0.5
+			}
+		]
+	},
+	"item.spyglass.stop_using": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:tile/piston/in",
+				"volume": 0.15,
+				"pitch": 1.9
+			}
+		]
+	},
+	"item.spyglass.use": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:tile/piston/out",
+				"volume": 0.15,
+				"pitch": 1.9
+			}
+		]
+	},
 	"item.totem.use": {
 		"category": "player",
 		"sounds": [
@@ -251,6 +1281,275 @@
 				"name": "minecraft:random/levelup",
 				"volume": 1.0,
 				"pitch": 0.7
+			}
+		]
+	},
+	"item.trident.hit": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:damage/hit1",
+				"volume": 0.8,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:damage/hit2",
+				"volume": 0.8,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:damage/hit3",
+				"volume": 0.8,
+				"pitch": 0.8
+			}
+		]
+	},
+	"item.trident.hit_ground": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bowhit1",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:random/bowhit2",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:random/bowhit3",
+				"volume": 1.0,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:random/bowhit4",
+				"volume": 1.0,
+				"pitch": 0.7
+			}
+		]
+	},
+	"item.trident.return": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:liquid/swim1",
+				"volume": 0.5,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:liquid/swim2",
+				"volume": 0.5,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:liquid/swim3",
+				"volume": 0.5,
+				"pitch": 1.4
+			},
+			{
+				"name": "minecraft:liquid/swim4",
+				"volume": 0.5,
+				"pitch": 1.4
+			}
+		]
+	},
+	"item.trident.riptide_1": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:liquid/splash",
+				"volume": 0.7,
+				"pitch": 0.9
+			},
+			{
+				"name": "minecraft:liquid/splash2",
+				"volume": 0.7,
+				"pitch": 0.9
+			}
+		]
+	},
+	"item.trident.riptide_2": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:liquid/splash",
+				"volume": 0.7,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:liquid/splash2",
+				"volume": 0.7,
+				"pitch": 0.8
+			}
+		]
+	},
+	"item.trident.riptide_3": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:liquid/splash",
+				"volume": 0.7,
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:liquid/splash2",
+				"volume": 0.7,
+				"pitch": 0.7
+			}
+		]
+	},
+	"item.trident.throw": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/bow",
+				"volume": 0.9,
+				"pitch": 0.6
+			}
+		]
+	},
+	"item.trident.thunder": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:ambient/weather/thunder1",
+				"volume": 1.0,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:ambient/weather/thunder2",
+				"volume": 1.0,
+				"pitch": 1.2
+			},
+			{
+				"name": "minecraft:ambient/weather/thunder3",
+				"volume": 1.0,
+				"pitch": 1.2
+			}
+		]
+	},
+	"music_disc.5": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/5",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.bounce": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/bounce",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.creator": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/creator",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.creator_music_box": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/creator_music_box",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.flurry": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/flurry",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.lava_chicken": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/lava_chicken",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.otherside": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/otherside",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.pigstep": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/pigstep",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.precipice": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/precipice",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.relic": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/relic",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.tears": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "version-extra:records/tears",
+				"stream": true
+			}
+		]
+	},
+	"ui.stonecutter.select_recipe": {
+		"category": "master",
+		"sounds": [
+			{
+				"name": "minecraft:random/click",
+				"volume": 1.0,
+				"pitch": 1.0
+			}
+		]
+	},
+	"ui.stonecutter.take_result": {
+		"category": "block",
+		"sounds": [
+			{
+				"name": "minecraft:dig/stone1",
+				"volume": 0.5,
+				"pitch": 1.3
+			},
+			{
+				"name": "minecraft:dig/stone2",
+				"volume": 0.5,
+				"pitch": 1.3
 			}
 		]
 	}

@@ -4,6 +4,7 @@ import com.urntt.versionextra.glide.GlideState;
 import com.urntt.versionextra.glide.Gliding;
 import com.urntt.versionextra.glide.GlidingPlayer;
 import com.urntt.versionextra.mixin.entity.EntityAccessor;
+import com.urntt.versionextra.trident.SpinAttack;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.model.ModelBiped;
@@ -26,15 +27,15 @@ public final class GlidingLooks {
 	private static final float CALM_SPEED = 0.2F;
 	private static final int SNEAKING_FLAG = 1;
 
-	/** A gliding player who holds the sneak key while they are drawn, or {@code null}. */
+	/** A player in the air who holds the sneak key while they are drawn, or {@code null}. */
 	private static AbstractClientPlayer sneaking;
 
 	private GlidingLooks() {
 	}
 
-	/** Called before {@code player} is drawn. Vanilla bends whoever sneaks, but wings keep the body straight. */
+	/** Called before {@code player} is drawn. Vanilla bends whoever sneaks, but nobody bends in the air. */
 	public static void start(final AbstractClientPlayer player) {
-		if (Gliding.isGliding(player) && player.isSneaking()) {
+		if ((Gliding.isGliding(player) || SpinAttack.isActive(player)) && player.isSneaking()) {
 			sneaking = player;
 			setSneaking(player, false);
 		}

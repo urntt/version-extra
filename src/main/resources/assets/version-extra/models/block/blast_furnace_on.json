@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/orientable",
+	"textures": {
+		"front": "version-extra:block/blast_furnace_front_on",
+		"side": "version-extra:block/blast_furnace_side",
+		"top": "version-extra:block/blast_furnace_top"
+	}
+}

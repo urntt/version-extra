@@ -65,6 +65,11 @@ public abstract class TableContainer extends Container {
 	/** What comes out of {@link #inputs}, or {@code null}. */
 	protected abstract ItemStack createResult();
 
+	/** Whether the client can tell the result as well, so that it does not have to wait for the server. */
+	protected boolean isClear() {
+		return false;
+	}
+
 	/** The player took the result. */
 	protected abstract void onTaken(EntityPlayer player);
 
@@ -78,8 +83,7 @@ public abstract class TableContainer extends Container {
 	@Override
 	public void onCraftMatrixChanged(final IInventory inventory) {
 		if (inventory == this.inputs) {
-			// The client learns the result from the server.
-			if (!this.world.isRemote) {
+			if (!this.world.isRemote || this.isClear()) {
 				this.result.setInventorySlotContents(0, this.createResult());
 			}
 			this.detectAndSendChanges();
@@ -145,6 +149,9 @@ public abstract class TableContainer extends Container {
 			slot.onSlotChanged();
 		}
 		slot.onPickupFromSlot(player, stack);
+		if (index == this.resultSlot && stack.stackSize > 0) {
+			player.dropPlayerItemWithRandomChoice(stack, false);
+		}
 		return before;
 	}
 

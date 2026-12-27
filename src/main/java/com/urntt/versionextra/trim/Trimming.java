@@ -2,8 +2,10 @@ package com.urntt.versionextra.trim;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
+import com.urntt.versionextra.copper.Copper;
 import com.urntt.versionextra.item.ExtraItems;
 import com.urntt.versionextra.netherite.Netherite;
+import com.urntt.versionextra.turtle.ItemTurtleHelmet;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.IdentityHashMap;
@@ -27,10 +29,13 @@ public final class Trimming {
 	static {
 		ARMOR.addAll(EnumSet.of(ArmorMaterial.LEATHER, ArmorMaterial.CHAIN, ArmorMaterial.IRON, ArmorMaterial.GOLD, ArmorMaterial.DIAMOND));
 		ARMOR.add(Netherite.ARMOR);
+		ARMOR.add(Copper.ARMOR);
+		ARMOR.add(ItemTurtleHelmet.MATERIAL);
 		SAME.put(ArmorMaterial.IRON, TrimMaterial.IRON);
 		SAME.put(ArmorMaterial.GOLD, TrimMaterial.GOLD);
 		SAME.put(ArmorMaterial.DIAMOND, TrimMaterial.DIAMOND);
 		SAME.put(Netherite.ARMOR, TrimMaterial.NETHERITE);
+		SAME.put(Copper.ARMOR, TrimMaterial.COPPER);
 		MATERIALS.put(Items.quartz, TrimMaterial.QUARTZ);
 		MATERIALS.put(Items.iron_ingot, TrimMaterial.IRON);
 		MATERIALS.put(ExtraItems.NETHERITE_INGOT, TrimMaterial.NETHERITE);

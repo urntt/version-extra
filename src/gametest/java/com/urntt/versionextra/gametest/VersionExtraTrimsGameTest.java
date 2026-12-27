@@ -2,8 +2,8 @@ package com.urntt.versionextra.gametest;
 
 import static com.urntt.versionextra.gametest.ClientGameTestContext.LOGGER;
 import static com.urntt.versionextra.gametest.ClientGameTestContext.check;
+import static com.urntt.versionextra.gametest.Crafting.craft;
 import static com.urntt.versionextra.gametest.TestWorld.player;
-import static com.urntt.versionextra.gametest.VersionExtraShieldGameTest.craft;
 
 import com.urntt.versionextra.block.ExtraBlocks;
 import com.urntt.versionextra.client.trim.WornTrims;

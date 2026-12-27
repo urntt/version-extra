@@ -26,21 +26,32 @@ public final class NewerFiles {
 	private static final String FOLDER = "/assets/version-extra/newer_assets/";
 	private static final String SOUNDS = "sounds";
 	private static final String TEXTURES = "textures";
+	private static final String MUSIC = "music";
+	private static final String RECORDS = "sounds/records/";
+	private static final String SOUND_ENDING = ".ogg";
 
 	private final JsonObject source;
 	private final Map<String, NewerFile> files = new LinkedHashMap<>();
+	/** The music of discs by the name of the song. The mod only gets a piece once a jukebox plays it. */
+	private final Map<String, NewerFile> music = new LinkedHashMap<>();
 	private final Map<String, Set<NewerFile>> filesByUser = new HashMap<>();
 
 	NewerFiles(final JsonObject features, final JsonObject source) {
 		this.source = source;
 		for (Map.Entry<String, JsonElement> entry : source.getAsJsonObject("files").entrySet()) {
-			JsonObject file = entry.getValue().getAsJsonObject();
-			this.files.put(entry.getKey(), new NewerFile(entry.getKey(), file.get("sha1").getAsString(), file.get("size").getAsInt(),
-					file.has("offset") ? file.get("offset").getAsInt() : 0, file.has("compressed") ? file.get("compressed").getAsInt() : 0));
+			this.files.put(entry.getKey(), file(entry.getKey(), entry.getValue().getAsJsonObject()));
+		}
+		for (Map.Entry<String, JsonElement> entry : source.getAsJsonObject(MUSIC).entrySet()) {
+			this.music.put(entry.getKey(), file(RECORDS + entry.getKey() + SOUND_ENDING, entry.getValue().getAsJsonObject()));
 		}
 		for (Map.Entry<String, JsonElement> feature : features.entrySet()) {
 			this.filesByUser.put(feature.getKey(), this.filesOf(feature.getValue().getAsJsonObject()));
 		}
+	}
+
+	private static NewerFile file(final String path, final JsonObject file) {
+		return new NewerFile(path, file.get("sha1").getAsString(), file.get("size").getAsInt(),
+				file.has("offset") ? file.get("offset").getAsInt() : 0, file.has("compressed") ? file.get("compressed").getAsInt() : 0);
 	}
 
 	/** Reads the lists in the mod's jar. */
@@ -72,8 +83,28 @@ public final class NewerFiles {
 		return this.source.get("objects").getAsString();
 	}
 
+	/** All files but the music. */
 	public Collection<NewerFile> all() {
 		return Collections.unmodifiableCollection(this.files.values());
+	}
+
+	/** The songs of discs. */
+	public Set<String> songs() {
+		return Collections.unmodifiableSet(this.music.keySet());
+	}
+
+	/** The music of {@code song}, or {@code null}. */
+	public NewerFile music(final String song) {
+		return this.music.get(song);
+	}
+
+	/** The music that has {@code path}, or {@code null}. */
+	NewerFile musicAt(final String path) {
+		return path.startsWith(RECORDS) && path.endsWith(SOUND_ENDING) ? this.music(path.substring(RECORDS.length(), path.length() - SOUND_ENDING.length())) : null;
+	}
+
+	Collection<NewerFile> allMusic() {
+		return Collections.unmodifiableCollection(this.music.values());
 	}
 
 	/** The names of the items that use files. */

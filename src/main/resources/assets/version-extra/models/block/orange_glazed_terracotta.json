@@ -1,0 +1,6 @@
+{
+	"parent": "version-extra:block/glazed_terracotta",
+	"textures": {
+		"pattern": "version-extra:block/orange_glazed_terracotta"
+	}
+}

@@ -14,12 +14,14 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 public final class NewerAssetEvents {
 	private final Minecraft minecraft;
 	private final NewerAssets assets;
+	private final DiscMusic music;
 	/** Whether the title screen has been drawn since the game started. */
 	private boolean titleDrawn;
 
 	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets) {
 		this.minecraft = minecraft;
 		this.assets = assets;
+		this.music = new DiscMusic(minecraft, assets);
 	}
 
 	/** Looks for the files and adds them to the game's resources, before it loads them for the first time. */
@@ -45,6 +47,11 @@ public final class NewerAssetEvents {
 	/** The screen about the files, which the button in Forge's list of mods opens. */
 	public GuiScreen screen(final GuiScreen next) {
 		return new NewerAssetsScreen(next, this.assets);
+	}
+
+	/** What gets the music of discs. */
+	public DiscMusic music() {
+		return this.music;
 	}
 
 	/** The files themselves, for the game test. */

@@ -3,6 +3,96 @@
 	"client": "https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar",
 	"objects": "https://resources.download.minecraft.net",
 	"sounds": {
+		"block.amethyst_block.break": [
+			"block/amethyst/break1",
+			"block/amethyst/break2",
+			"block/amethyst/break3",
+			"block/amethyst/break4"
+		],
+		"block.amethyst_block.chime": [
+			{
+				"name": "block/amethyst/shimmer",
+				"volume": 0.2
+			}
+		],
+		"block.amethyst_block.place": [
+			"block/amethyst/place1",
+			"block/amethyst/place2",
+			"block/amethyst/place3",
+			"block/amethyst/place4"
+		],
+		"block.amethyst_block.step": [
+			"block/amethyst/step1",
+			"block/amethyst/step2",
+			"block/amethyst/step3",
+			"block/amethyst/step4",
+			"block/amethyst/step5",
+			"block/amethyst/step6",
+			"block/amethyst/step7",
+			"block/amethyst/step8",
+			"block/amethyst/step9",
+			"block/amethyst/step10",
+			"block/amethyst/step11",
+			"block/amethyst/step12",
+			"block/amethyst/step13",
+			"block/amethyst/step14"
+		],
+		"block.amethyst_cluster.break": [
+			{
+				"name": "block/amethyst_cluster/break1",
+				"pitch": 0.8,
+				"volume": 0.8
+			},
+			{
+				"name": "block/amethyst_cluster/break2",
+				"pitch": 0.8,
+				"volume": 0.8
+			},
+			{
+				"name": "block/amethyst_cluster/break3",
+				"pitch": 0.8,
+				"volume": 0.8
+			},
+			{
+				"name": "block/amethyst_cluster/break4",
+				"pitch": 0.8,
+				"volume": 0.8
+			}
+		],
+		"block.amethyst_cluster.place": [
+			{
+				"name": "block/amethyst_cluster/place1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/amethyst_cluster/place2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/amethyst_cluster/place3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/amethyst_cluster/place4",
+				"volume": 0.9
+			}
+		],
+		"block.amethyst_cluster.step": [
+			"block/amethyst/step1",
+			"block/amethyst/step2",
+			"block/amethyst/step3",
+			"block/amethyst/step4",
+			"block/amethyst/step5",
+			"block/amethyst/step6",
+			"block/amethyst/step7",
+			"block/amethyst/step8",
+			"block/amethyst/step9",
+			"block/amethyst/step10",
+			"block/amethyst/step11",
+			"block/amethyst/step12",
+			"block/amethyst/step13",
+			"block/amethyst/step14"
+		],
 		"block.ancient_debris.break": [
 			"block/ancient_debris/break1",
 			"block/ancient_debris/break2",
@@ -18,6 +108,36 @@
 			"block/basalt/step5",
 			"block/basalt/step6"
 		],
+		"block.barrel.close": [
+			"block/barrel/close"
+		],
+		"block.barrel.open": [
+			"block/barrel/open1",
+			"block/barrel/open2"
+		],
+		"block.blastfurnace.fire_crackle": [
+			"block/blastfurnace/blastfurnace1",
+			"block/blastfurnace/blastfurnace2",
+			"block/blastfurnace/blastfurnace3",
+			"block/blastfurnace/blastfurnace4",
+			"block/blastfurnace/blastfurnace5"
+		],
+		"block.campfire.crackle": [
+			"block/campfire/crackle1",
+			"block/campfire/crackle2",
+			"block/campfire/crackle3",
+			"block/campfire/crackle4",
+			"block/campfire/crackle5",
+			"block/campfire/crackle6"
+		],
+		"block.cobweb.place": [
+			"block/cobweb/break1",
+			"block/cobweb/break2",
+			"block/cobweb/break3",
+			"block/cobweb/break4",
+			"block/cobweb/break5",
+			"block/cobweb/break6"
+		],
 		"block.grindstone.use": [
 			{
 				"name": "block/grindstone/grindstone1",
@@ -29,6 +149,108 @@
 			},
 			{
 				"name": "block/grindstone/grindstone3",
+				"volume": 0.5
+			}
+		],
+		"block.heavy_core.break": [
+			"block/heavy_core/break1",
+			"block/heavy_core/break2",
+			"block/heavy_core/break3",
+			"block/heavy_core/break4"
+		],
+		"block.heavy_core.place": [
+			"block/heavy_core/break1",
+			"block/heavy_core/break2",
+			"block/heavy_core/break3",
+			"block/heavy_core/break4"
+		],
+		"block.heavy_core.step": [
+			"block/heavy_core/step1",
+			"block/heavy_core/step2",
+			"block/heavy_core/step3",
+			"block/heavy_core/step4"
+		],
+		"block.large_amethyst_bud.break": [
+			{
+				"name": "block/amethyst_cluster/break1",
+				"pitch": 0.85,
+				"volume": 0.7
+			},
+			{
+				"name": "block/amethyst_cluster/break2",
+				"pitch": 0.85,
+				"volume": 0.7
+			},
+			{
+				"name": "block/amethyst_cluster/break3",
+				"pitch": 0.85,
+				"volume": 0.7
+			},
+			{
+				"name": "block/amethyst_cluster/break4",
+				"pitch": 0.85,
+				"volume": 0.7
+			}
+		],
+		"block.large_amethyst_bud.place": [
+			{
+				"name": "block/amethyst_cluster/place1",
+				"volume": 0.75
+			},
+			{
+				"name": "block/amethyst_cluster/place2",
+				"volume": 0.75
+			},
+			{
+				"name": "block/amethyst_cluster/place3",
+				"volume": 0.75
+			},
+			{
+				"name": "block/amethyst_cluster/place4",
+				"volume": 0.75
+			}
+		],
+		"block.medium_amethyst_bud.break": [
+			{
+				"name": "block/amethyst_cluster/break1",
+				"pitch": 0.95,
+				"volume": 0.55
+			},
+			{
+				"name": "block/amethyst_cluster/break2",
+				"pitch": 0.95,
+				"volume": 0.55
+			},
+			{
+				"name": "block/amethyst_cluster/break3",
+				"pitch": 0.95,
+				"volume": 0.55
+			},
+			{
+				"name": "block/amethyst_cluster/break4",
+				"pitch": 0.95,
+				"volume": 0.55
+			}
+		],
+		"block.medium_amethyst_bud.place": [
+			{
+				"name": "block/amethyst_cluster/place1",
+				"pitch": 1.1,
+				"volume": 0.5
+			},
+			{
+				"name": "block/amethyst_cluster/place2",
+				"pitch": 1.1,
+				"volume": 0.5
+			},
+			{
+				"name": "block/amethyst_cluster/place3",
+				"pitch": 1.1,
+				"volume": 0.5
+			},
+			{
+				"name": "block/amethyst_cluster/place4",
+				"pitch": 1.1,
 				"volume": 0.5
 			}
 		],
@@ -78,10 +300,105 @@
 			"block/netherite/step5",
 			"block/netherite/step6"
 		],
+		"block.shulker_box.close": [
+			"block/shulker_box/close"
+		],
+		"block.shulker_box.open": [
+			"block/shulker_box/open"
+		],
+		"block.small_amethyst_bud.break": [
+			{
+				"name": "block/amethyst_cluster/break1",
+				"volume": 0.4
+			},
+			{
+				"name": "block/amethyst_cluster/break2",
+				"volume": 0.4
+			},
+			{
+				"name": "block/amethyst_cluster/break3",
+				"volume": 0.4
+			},
+			{
+				"name": "block/amethyst_cluster/break4",
+				"volume": 0.4
+			}
+		],
+		"block.small_amethyst_bud.place": [
+			{
+				"name": "block/amethyst_cluster/place1",
+				"pitch": 1.2,
+				"volume": 0.4
+			},
+			{
+				"name": "block/amethyst_cluster/place2",
+				"pitch": 1.2,
+				"volume": 0.4
+			},
+			{
+				"name": "block/amethyst_cluster/place3",
+				"pitch": 1.2,
+				"volume": 0.4
+			},
+			{
+				"name": "block/amethyst_cluster/place4",
+				"pitch": 1.2,
+				"volume": 0.4
+			}
+		],
 		"block.smithing_table.use": [
 			"block/smithing_table/smithing_table1",
 			"block/smithing_table/smithing_table2",
 			"block/smithing_table/smithing_table3"
+		],
+		"block.smoker.smoke": [
+			"block/smoker/smoker1",
+			"block/smoker/smoker2",
+			"block/smoker/smoker3",
+			"block/smoker/smoker4",
+			"block/smoker/smoker5"
+		],
+		"entity.breeze.wind_burst": [
+			{
+				"name": "mob/breeze/wind_burst1",
+				"pitch": 1.2
+			},
+			{
+				"name": "mob/breeze/wind_burst2",
+				"pitch": 1.2
+			},
+			{
+				"name": "mob/breeze/wind_burst3",
+				"pitch": 1.2
+			}
+		],
+		"entity.wind_charge.throw": [
+			"random/bow"
+		],
+		"entity.wind_charge.wind_burst": [
+			{
+				"attenuation_distance": 8,
+				"name": "entity/wind_charge/wind_burst1",
+				"pitch": 1.25
+			},
+			{
+				"attenuation_distance": 8,
+				"name": "entity/wind_charge/wind_burst2",
+				"pitch": 1.25
+			},
+			{
+				"attenuation_distance": 8,
+				"name": "entity/wind_charge/wind_burst3",
+				"pitch": 1.25
+			}
+		],
+		"item.armor.equip_copper": [
+			"item/armor/equip_copper1",
+			"item/armor/equip_copper2",
+			"item/armor/equip_copper3",
+			"item/armor/equip_copper4",
+			"item/armor/equip_copper5",
+			"item/armor/equip_copper6"
 		],
 		"item.armor.equip_elytra": [
 			"item/armor/equip_leather1",
@@ -129,11 +446,320 @@
 				"volume": 0.8
 			}
 		],
+		"item.armor.equip_turtle": [
+			"mob/turtle/armor",
+			{
+				"name": "mob/turtle/armor",
+				"pitch": 0.85
+			},
+			{
+				"name": "mob/turtle/armor",
+				"pitch": 1.1
+			}
+		],
+		"item.bundle.drop_contents": [
+			"item/bundle/drop_contents1",
+			{
+				"name": "item/bundle/drop_contents1",
+				"pitch": 0.95
+			},
+			"item/bundle/drop_contents2",
+			{
+				"name": "item/bundle/drop_contents2",
+				"pitch": 0.95
+			},
+			"item/bundle/drop_contents3",
+			{
+				"name": "item/bundle/drop_contents3",
+				"pitch": 0.95
+			}
+		],
+		"item.bundle.insert": [
+			"item/bundle/insert1",
+			{
+				"name": "item/bundle/insert1",
+				"pitch": 0.95
+			},
+			{
+				"name": "item/bundle/insert1",
+				"pitch": 1.05
+			},
+			"item/bundle/insert2",
+			{
+				"name": "item/bundle/insert2",
+				"pitch": 0.95
+			},
+			{
+				"name": "item/bundle/insert2",
+				"pitch": 1.05
+			},
+			"item/bundle/insert3",
+			{
+				"name": "item/bundle/insert3",
+				"pitch": 0.95
+			},
+			{
+				"name": "item/bundle/insert3",
+				"pitch": 1.05
+			}
+		],
+		"item.bundle.insert_fail": [
+			"item/bundle/insert_fail"
+		],
+		"item.bundle.remove_one": [
+			"item/bundle/remove_one1",
+			{
+				"name": "item/bundle/remove_one1",
+				"pitch": 1.05
+			},
+			{
+				"name": "item/bundle/remove_one1",
+				"pitch": 1.1
+			},
+			"item/bundle/remove_one2",
+			{
+				"name": "item/bundle/remove_one2",
+				"pitch": 1.05
+			},
+			{
+				"name": "item/bundle/remove_one2",
+				"pitch": 1.1
+			},
+			"item/bundle/remove_one3",
+			{
+				"name": "item/bundle/remove_one3",
+				"pitch": 1.05
+			},
+			{
+				"name": "item/bundle/remove_one3",
+				"pitch": 1.1
+			}
+		],
+		"item.crossbow.hit": [
+			"random/bowhit1",
+			"random/bowhit2",
+			"random/bowhit3",
+			"random/bowhit4"
+		],
+		"item.crossbow.loading_end": [
+			"item/crossbow/loading_end"
+		],
+		"item.crossbow.loading_middle": [
+			{
+				"name": "item/crossbow/loading_middle1",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle1",
+				"pitch": 0.95,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle1",
+				"pitch": 1.2,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle2",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle2",
+				"pitch": 0.9,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle2",
+				"pitch": 1.05,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle3",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle3",
+				"pitch": 0.9,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle3",
+				"pitch": 1.05,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/loading_middle4",
+				"volume": 0.65
+			}
+		],
+		"item.crossbow.loading_start": [
+			{
+				"name": "item/crossbow/loading_start",
+				"volume": 0.3
+			}
+		],
+		"item.crossbow.quick_charge_1": [
+			{
+				"name": "item/crossbow/quick_charge/quick1_1",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick1_1",
+				"pitch": 0.9,
+				"volume": 0.5
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick1_2",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick1_2",
+				"pitch": 0.95,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick1_3",
+				"volume": 0.65
+			}
+		],
+		"item.crossbow.quick_charge_2": [
+			{
+				"name": "item/crossbow/quick_charge/quick2_1",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick2_1",
+				"pitch": 0.95,
+				"volume": 0.5
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick2_2",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick2_2",
+				"pitch": 0.95,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick2_2",
+				"pitch": 1.05,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick2_3",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick2_3",
+				"pitch": 0.9,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick2_3",
+				"pitch": 1.05,
+				"volume": 0.65
+			}
+		],
+		"item.crossbow.quick_charge_3": [
+			{
+				"name": "item/crossbow/quick_charge/quick3_1",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick3_1",
+				"pitch": 0.95,
+				"volume": 0.5
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick3_2",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick3_2",
+				"pitch": 0.95,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick3_2",
+				"pitch": 1.05,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick3_3",
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick3_3",
+				"pitch": 0.9,
+				"volume": 0.65
+			},
+			{
+				"name": "item/crossbow/quick_charge/quick3_3",
+				"pitch": 1.05,
+				"volume": 0.65
+			}
+		],
+		"item.crossbow.shoot": [
+			{
+				"name": "item/crossbow/shoot1",
+				"volume": 0.8
+			},
+			{
+				"name": "item/crossbow/shoot1",
+				"volume": 0.9
+			},
+			{
+				"name": "item/crossbow/shoot1",
+				"pitch": 0.9,
+				"volume": 0.9
+			},
+			{
+				"name": "item/crossbow/shoot2",
+				"volume": 0.8
+			},
+			{
+				"name": "item/crossbow/shoot2",
+				"volume": 0.9
+			},
+			{
+				"name": "item/crossbow/shoot2",
+				"pitch": 0.9,
+				"volume": 0.9
+			},
+			{
+				"name": "item/crossbow/shoot3",
+				"volume": 0.8
+			},
+			{
+				"name": "item/crossbow/shoot3",
+				"volume": 0.9
+			},
+			{
+				"name": "item/crossbow/shoot3",
+				"pitch": 0.9,
+				"volume": 0.9
+			}
+		],
 		"item.elytra.flying": [
 			{
 				"name": "item/elytra/elytra_loop",
 				"volume": 0.6
 			}
+		],
+		"item.mace.smash_air": [
+			"item/mace/smash_air1",
+			"item/mace/smash_air2",
+			"item/mace/smash_air3"
+		],
+		"item.mace.smash_ground": [
+			"item/mace/smash_ground1",
+			"item/mace/smash_ground2",
+			"item/mace/smash_ground3",
+			"item/mace/smash_ground4"
+		],
+		"item.mace.smash_ground_heavy": [
+			"item/mace/smash_ground_heavy"
 		],
 		"item.shield.block": [
 			"item/shield/block1",
@@ -145,11 +771,307 @@
 		"item.shield.break": [
 			"random/break"
 		],
+		"item.spear.attack": [
+			"item/spear/attack1",
+			"item/spear/attack2",
+			"item/spear/attack3"
+		],
+		"item.spear.hit": [
+			"item/spear/hit1",
+			"item/spear/hit2",
+			"item/spear/hit3"
+		],
+		"item.spear.lunge_1": [
+			"item/spear/lunge1"
+		],
+		"item.spear.lunge_2": [
+			"item/spear/lunge2"
+		],
+		"item.spear.lunge_3": [
+			"item/spear/lunge3"
+		],
+		"item.spear.use": [
+			"item/spear/use"
+		],
+		"item.spear_wood.attack": [
+			"item/spear/wood/attack1",
+			"item/spear/wood/attack2",
+			"item/spear/wood/attack3"
+		],
+		"item.spear_wood.hit": [
+			"item/spear/wood/hit1",
+			"item/spear/wood/hit2",
+			"item/spear/wood/hit3"
+		],
+		"item.spear_wood.use": [
+			"item/spear/wood/use"
+		],
+		"item.spyglass.stop_using": [
+			{
+				"name": "item/spyglass/stop",
+				"volume": 0.5
+			},
+			{
+				"name": "item/spyglass/stop",
+				"pitch": 0.8,
+				"volume": 0.5
+			},
+			{
+				"name": "item/spyglass/stop",
+				"pitch": 0.9,
+				"volume": 0.5
+			}
+		],
+		"item.spyglass.use": [
+			{
+				"name": "item/spyglass/use",
+				"pitch": 1.15,
+				"volume": 0.5
+			},
+			{
+				"name": "item/spyglass/use",
+				"pitch": 1.33,
+				"volume": 0.5
+			},
+			{
+				"name": "item/spyglass/use",
+				"pitch": 1.4,
+				"volume": 0.5
+			},
+			{
+				"name": "item/spyglass/use",
+				"pitch": 1.55,
+				"volume": 0.5
+			}
+		],
 		"item.totem.use": [
 			"item/totem/use_totem"
+		],
+		"item.trident.hit": [
+			"item/trident/pierce1",
+			"item/trident/pierce2",
+			"item/trident/pierce3"
+		],
+		"item.trident.hit_ground": [
+			{
+				"name": "item/trident/ground_impact1",
+				"volume": 0.9
+			},
+			{
+				"name": "item/trident/ground_impact2",
+				"volume": 0.9
+			},
+			{
+				"name": "item/trident/ground_impact3",
+				"volume": 0.9
+			},
+			{
+				"name": "item/trident/ground_impact4",
+				"volume": 0.9
+			}
+		],
+		"item.trident.return": [
+			{
+				"name": "item/trident/return1",
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return2",
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return2",
+				"pitch": 0.8,
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return2",
+				"pitch": 1.2,
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return2",
+				"pitch": 1.2,
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return3",
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return3",
+				"pitch": 0.8,
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return3",
+				"pitch": 0.8,
+				"volume": 0.8
+			},
+			{
+				"name": "item/trident/return3",
+				"pitch": 1.2,
+				"volume": 0.8
+			}
+		],
+		"item.trident.riptide_1": [
+			"item/trident/riptide1"
+		],
+		"item.trident.riptide_2": [
+			"item/trident/riptide2"
+		],
+		"item.trident.riptide_3": [
+			"item/trident/riptide3"
+		],
+		"item.trident.throw": [
+			"item/trident/throw1",
+			"item/trident/throw2"
+		],
+		"item.trident.thunder": [
+			"item/trident/thunder1",
+			"item/trident/thunder2"
+		],
+		"ui.stonecutter.select_recipe": [
+			"random/click"
+		],
+		"ui.stonecutter.take_result": [
+			"ui/stonecutter/cut1",
+			{
+				"name": "ui/stonecutter/cut1",
+				"pitch": 0.92
+			},
+			"ui/stonecutter/cut2",
+			{
+				"name": "ui/stonecutter/cut2",
+				"pitch": 0.92
+			}
 		]
 	},
 	"files": {
+		"sounds/block/amethyst/break1.ogg": {
+			"sha1": "97b47b7a62f22addf6ff1db0c57b2fce22504098",
+			"size": 13328
+		},
+		"sounds/block/amethyst/break2.ogg": {
+			"sha1": "fc857c1990d4bc7c157f4f8367ca4af0bd6168a2",
+			"size": 13479
+		},
+		"sounds/block/amethyst/break3.ogg": {
+			"sha1": "3df72a8b90820eb7edfdcc816bf0febf49d94b7c",
+			"size": 13102
+		},
+		"sounds/block/amethyst/break4.ogg": {
+			"sha1": "02ab34275a8711ea0145682083c321516b1ce490",
+			"size": 13613
+		},
+		"sounds/block/amethyst/place1.ogg": {
+			"sha1": "cd4043ed1b5f883545ff0a269ffaaaf2758670fb",
+			"size": 9045
+		},
+		"sounds/block/amethyst/place2.ogg": {
+			"sha1": "3a6ddcf1e7ea91f209713d03f713ef4d762a6437",
+			"size": 8932
+		},
+		"sounds/block/amethyst/place3.ogg": {
+			"sha1": "8047b9279c9ac27483a3cc9e46dbef7c91465a28",
+			"size": 8887
+		},
+		"sounds/block/amethyst/place4.ogg": {
+			"sha1": "1f049a7f368675990b173a101bcb92c90fcfab14",
+			"size": 8645
+		},
+		"sounds/block/amethyst/shimmer.ogg": {
+			"sha1": "a62c6054fe1ac8137b22f29959b562c0d821b6ed",
+			"size": 35227
+		},
+		"sounds/block/amethyst/step1.ogg": {
+			"sha1": "a0b189453154bd86ff8d6c941e4e01bd5021c472",
+			"size": 20669
+		},
+		"sounds/block/amethyst/step10.ogg": {
+			"sha1": "6b2a7ff4fabb0285c50785acbb92720610bf9a86",
+			"size": 19727
+		},
+		"sounds/block/amethyst/step11.ogg": {
+			"sha1": "a5335c2cf7877c146eee04e5b876ab0c01fe82d9",
+			"size": 17788
+		},
+		"sounds/block/amethyst/step12.ogg": {
+			"sha1": "793afdfc1b11b160bea076e18b635e78594ebf27",
+			"size": 20288
+		},
+		"sounds/block/amethyst/step13.ogg": {
+			"sha1": "c48966208f3b003318f411638e0319609065760f",
+			"size": 19854
+		},
+		"sounds/block/amethyst/step14.ogg": {
+			"sha1": "b65c21fa3dfb0b283db7f247f3bf7961832916e6",
+			"size": 20599
+		},
+		"sounds/block/amethyst/step2.ogg": {
+			"sha1": "c697b8d40bcc08d02fb14080bc0677554982be5d",
+			"size": 19928
+		},
+		"sounds/block/amethyst/step3.ogg": {
+			"sha1": "911cf4d77ca2cfc7a4d5ffdb2c40554036cad5d1",
+			"size": 22358
+		},
+		"sounds/block/amethyst/step4.ogg": {
+			"sha1": "92f61228a9a0dfab21dada9f530a8bf926266e21",
+			"size": 21298
+		},
+		"sounds/block/amethyst/step5.ogg": {
+			"sha1": "ebf37eeeee4b62c34b4694f96340c5f0b42e7d69",
+			"size": 18435
+		},
+		"sounds/block/amethyst/step6.ogg": {
+			"sha1": "0e12cc9cb756d12674ea01ec28762c05d2ceca35",
+			"size": 21543
+		},
+		"sounds/block/amethyst/step7.ogg": {
+			"sha1": "7b09812c2b6e891590794b9a781e0d6a0e8befe8",
+			"size": 19377
+		},
+		"sounds/block/amethyst/step8.ogg": {
+			"sha1": "dc74e553d162c301072dff6edf8d9d7b50a9fdd2",
+			"size": 18781
+		},
+		"sounds/block/amethyst/step9.ogg": {
+			"sha1": "c1f9797ddfd38e67cbafaaf93f54f191bbaca722",
+			"size": 20916
+		},
+		"sounds/block/amethyst_cluster/break1.ogg": {
+			"sha1": "e1740d184c200975ba50bda28b8095a782670b7d",
+			"size": 16963
+		},
+		"sounds/block/amethyst_cluster/break2.ogg": {
+			"sha1": "f083b4a80f957cdde6bbc30ae6a26f8d8d190ae4",
+			"size": 16271
+		},
+		"sounds/block/amethyst_cluster/break3.ogg": {
+			"sha1": "4bb85ec0463268e73658de26bc29ba60473abf96",
+			"size": 15913
+		},
+		"sounds/block/amethyst_cluster/break4.ogg": {
+			"sha1": "60c88b2d0a2c82635f1d2469323bb8affd4339b3",
+			"size": 16430
+		},
+		"sounds/block/amethyst_cluster/place1.ogg": {
+			"sha1": "979e158a9c798c2cb3fd6b83a675d3029795b1f7",
+			"size": 15178
+		},
+		"sounds/block/amethyst_cluster/place2.ogg": {
+			"sha1": "5739d04564662a44fed5f274e6c1e780c42193d8",
+			"size": 13988
+		},
+		"sounds/block/amethyst_cluster/place3.ogg": {
+			"sha1": "a850abda672f505eda68da08686ce5ba38e98424",
+			"size": 16830
+		},
+		"sounds/block/amethyst_cluster/place4.ogg": {
+			"sha1": "ee3766ad91311671fe51ab5aad1d1752559cc1e2",
+			"size": 14726
+		},
 		"sounds/block/ancient_debris/break1.ogg": {
 			"sha1": "80192b06c08980d15a933ee0aa1c7eba5bd9c110",
 			"size": 8447
@@ -169,6 +1091,18 @@
 		"sounds/block/ancient_debris/break5.ogg": {
 			"sha1": "610ec4abc16e8cab1b2133bfbb3d9926d3c629e1",
 			"size": 8195
+		},
+		"sounds/block/barrel/close.ogg": {
+			"sha1": "2933ec1db4be45d5c2980ddce10f2209c4ee5230",
+			"size": 9512
+		},
+		"sounds/block/barrel/open1.ogg": {
+			"sha1": "db0752c95ce3a167d0d21d0370e6824e120bee8c",
+			"size": 9367
+		},
+		"sounds/block/barrel/open2.ogg": {
+			"sha1": "4a6a5bd43789676bcee313f8071c1f9138729597",
+			"size": 10648
 		},
 		"sounds/block/basalt/step1.ogg": {
 			"sha1": "0e93efa70b9b8b2d4edd719b498b9c9c834a3832",
@@ -194,6 +1128,74 @@
 			"sha1": "3ef94652f082954479fb1b26ea42c92d1801bd0e",
 			"size": 8243
 		},
+		"sounds/block/blastfurnace/blastfurnace1.ogg": {
+			"sha1": "a11636025bd4e85fec2f40ced585ac7028ee6046",
+			"size": 46102
+		},
+		"sounds/block/blastfurnace/blastfurnace2.ogg": {
+			"sha1": "ca0c39fca7ab5b2dead37f6842a1d4ed4be1d621",
+			"size": 47784
+		},
+		"sounds/block/blastfurnace/blastfurnace3.ogg": {
+			"sha1": "428e0d0e7c25d8ca12f1839d7e8623465e745a35",
+			"size": 52973
+		},
+		"sounds/block/blastfurnace/blastfurnace4.ogg": {
+			"sha1": "2e9a2ad93404bf022c96f9fc944519ca21c14122",
+			"size": 49874
+		},
+		"sounds/block/blastfurnace/blastfurnace5.ogg": {
+			"sha1": "15fe7b6d1e021b98fba3db61cb6770a9c9fd4b54",
+			"size": 53944
+		},
+		"sounds/block/campfire/crackle1.ogg": {
+			"sha1": "5edb78c26e7c33f3b063ac681edd7b61dd3381a0",
+			"size": 33524
+		},
+		"sounds/block/campfire/crackle2.ogg": {
+			"sha1": "2af9e14d4d56044ab96b5fed96a4af261eb230d2",
+			"size": 30073
+		},
+		"sounds/block/campfire/crackle3.ogg": {
+			"sha1": "cb437915751e333e7054a2deb4e449612ae353dd",
+			"size": 34248
+		},
+		"sounds/block/campfire/crackle4.ogg": {
+			"sha1": "f6824f8bedd23384944188bf00f9bcb91c6ca759",
+			"size": 21046
+		},
+		"sounds/block/campfire/crackle5.ogg": {
+			"sha1": "40a50a72c02cd6b80815c5e9fe7c225cfab2f48b",
+			"size": 24027
+		},
+		"sounds/block/campfire/crackle6.ogg": {
+			"sha1": "46169daee2ece0a3d3018578c80e8d175d48d49e",
+			"size": 22977
+		},
+		"sounds/block/cobweb/break1.ogg": {
+			"sha1": "e3bf0330c20e1020e23eb873ad655686d3bb2eb3",
+			"size": 9339
+		},
+		"sounds/block/cobweb/break2.ogg": {
+			"sha1": "d691d8b12f320c6dde1edf27eea87db82b1d8a8f",
+			"size": 9052
+		},
+		"sounds/block/cobweb/break3.ogg": {
+			"sha1": "2219b4e3106c3491936c82624e76faeee2dd66aa",
+			"size": 8245
+		},
+		"sounds/block/cobweb/break4.ogg": {
+			"sha1": "d30cb8759cd6ec4da16d2cd3703efca5b0b5b413",
+			"size": 8652
+		},
+		"sounds/block/cobweb/break5.ogg": {
+			"sha1": "10425642c04c50bcfd974356d9b6c70d8a104730",
+			"size": 8859
+		},
+		"sounds/block/cobweb/break6.ogg": {
+			"sha1": "0abd682271cda1a5513e57cea7cdbcf383893813",
+			"size": 7823
+		},
 		"sounds/block/grindstone/grindstone1.ogg": {
 			"sha1": "ce7827134b654a394f9819ce77a1f3c9e0809070",
 			"size": 10281
@@ -205,6 +1207,38 @@
 		"sounds/block/grindstone/grindstone3.ogg": {
 			"sha1": "6b518182d367db6dd70fb81a204febd48821d4ef",
 			"size": 14431
+		},
+		"sounds/block/heavy_core/break1.ogg": {
+			"sha1": "8b4ac501a75c7a3f64b2a822b1f099a828ea8297",
+			"size": 7738
+		},
+		"sounds/block/heavy_core/break2.ogg": {
+			"sha1": "2f5ef01938e2150b020e84704f8f1d1097dc8879",
+			"size": 8152
+		},
+		"sounds/block/heavy_core/break3.ogg": {
+			"sha1": "9c80b75f314a4da35fe312c4455577526e0098ab",
+			"size": 7322
+		},
+		"sounds/block/heavy_core/break4.ogg": {
+			"sha1": "77b0b1385766ddfaf61bf952bf4bc056fb594782",
+			"size": 8059
+		},
+		"sounds/block/heavy_core/step1.ogg": {
+			"sha1": "3558e4e13ba3829cc69f1268581e30b962416816",
+			"size": 6406
+		},
+		"sounds/block/heavy_core/step2.ogg": {
+			"sha1": "c22a772466a47677068b27ce20486ce225944ae0",
+			"size": 5837
+		},
+		"sounds/block/heavy_core/step3.ogg": {
+			"sha1": "b2c137da3b3c4a462af349c2e12eaf54e2c6f86a",
+			"size": 5767
+		},
+		"sounds/block/heavy_core/step4.ogg": {
+			"sha1": "01e0a7d49b42e9544735260401c6fc23247f72f7",
+			"size": 6119
 		},
 		"sounds/block/netherite/break1.ogg": {
 			"sha1": "3773c5cbc781cea28dc05da324310db9e872830d",
@@ -246,6 +1280,14 @@
 			"sha1": "cd547d26573ab127a2cd668893dc85abb06fe84f",
 			"size": 6636
 		},
+		"sounds/block/shulker_box/close.ogg": {
+			"sha1": "20fc09bebf0cf9023d63564a411cd3c8083eb633",
+			"size": 9372
+		},
+		"sounds/block/shulker_box/open.ogg": {
+			"sha1": "0cdec84d6a3e1089d879410a960d2ae05dceaeb6",
+			"size": 9551
+		},
 		"sounds/block/smithing_table/smithing_table1.ogg": {
 			"sha1": "84680f16139f2d2ea3d6ac5276db83dae01efa87",
 			"size": 9652
@@ -257,6 +1299,62 @@
 		"sounds/block/smithing_table/smithing_table3.ogg": {
 			"sha1": "9f409623a7365a1d32d6b9601bb2014d8880c975",
 			"size": 11163
+		},
+		"sounds/block/smoker/smoker1.ogg": {
+			"sha1": "1b6e19574b10bd3e91ee40980bdfbab733e73486",
+			"size": 42795
+		},
+		"sounds/block/smoker/smoker2.ogg": {
+			"sha1": "812ffca1d982cd9decae23284044527c7d0dabb9",
+			"size": 46767
+		},
+		"sounds/block/smoker/smoker3.ogg": {
+			"sha1": "9c1aa4f0997c2e02617986a6c79d67c44f12f93f",
+			"size": 50088
+		},
+		"sounds/block/smoker/smoker4.ogg": {
+			"sha1": "0cac3b2fbb284e5121e8062b8a08f81b9eb4b53d",
+			"size": 48061
+		},
+		"sounds/block/smoker/smoker5.ogg": {
+			"sha1": "91effb4eb1199cf1f02db23f1004e006125b2950",
+			"size": 52351
+		},
+		"sounds/entity/wind_charge/wind_burst1.ogg": {
+			"sha1": "22b61f8192748c33e482b973edd993eed7c405da",
+			"size": 14478
+		},
+		"sounds/entity/wind_charge/wind_burst2.ogg": {
+			"sha1": "839b5c67010398d2e655500b498e9931e9a30ce1",
+			"size": 12663
+		},
+		"sounds/entity/wind_charge/wind_burst3.ogg": {
+			"sha1": "55ffa7726f8f2603fea7c0db2b27633a49b3fe20",
+			"size": 11676
+		},
+		"sounds/item/armor/equip_copper1.ogg": {
+			"sha1": "c52b2abc32f6f203bad20ccd1df41ea93dc019e6",
+			"size": 7927
+		},
+		"sounds/item/armor/equip_copper2.ogg": {
+			"sha1": "796abcbe8c5f8d4715afbe5d640317f4948a4bb0",
+			"size": 7684
+		},
+		"sounds/item/armor/equip_copper3.ogg": {
+			"sha1": "8cea574c406963f0bf7adedb0a396e4c532e715e",
+			"size": 7976
+		},
+		"sounds/item/armor/equip_copper4.ogg": {
+			"sha1": "6bad2067cffeadd34f2ccbe3f1f7d83716dd6811",
+			"size": 8021
+		},
+		"sounds/item/armor/equip_copper5.ogg": {
+			"sha1": "b2d0d39d20b6c580b61811f2e4a907d4206da8ce",
+			"size": 8285
+		},
+		"sounds/item/armor/equip_copper6.ogg": {
+			"sha1": "37b0c15ffd3b6a212423438d467cf1089e258fb0",
+			"size": 9184
 		},
 		"sounds/item/armor/equip_leather1.ogg": {
 			"sha1": "190fc3c07ce94bbb446911d1de5e71826e427162",
@@ -298,9 +1396,153 @@
 			"sha1": "3ef1282ef1b9783f295770629b0deb9a018858a4",
 			"size": 10087
 		},
+		"sounds/item/bundle/drop_contents1.ogg": {
+			"sha1": "fb00d15fdc16cadb33091b3af851bfa10faa0e1c",
+			"size": 9025
+		},
+		"sounds/item/bundle/drop_contents2.ogg": {
+			"sha1": "0b6a8010c62e24588a902e4224279c1ee25acb09",
+			"size": 8756
+		},
+		"sounds/item/bundle/drop_contents3.ogg": {
+			"sha1": "27c7f7454d70a924977b0f239febbbbde87ac06a",
+			"size": 9232
+		},
+		"sounds/item/bundle/insert1.ogg": {
+			"sha1": "c67d6555fcbd313040687c2d8df3036ad4c18275",
+			"size": 7527
+		},
+		"sounds/item/bundle/insert2.ogg": {
+			"sha1": "8ac3455f9b5cc8b7e92bfa750ee40186389bbb55",
+			"size": 7482
+		},
+		"sounds/item/bundle/insert3.ogg": {
+			"sha1": "526895e2cd6d5655326f39f8b045a2761c89094d",
+			"size": 7497
+		},
+		"sounds/item/bundle/insert_fail.ogg": {
+			"sha1": "e27673c973f083b21bcbdee2bd0b18daed3e95f8",
+			"size": 6179
+		},
+		"sounds/item/bundle/remove_one1.ogg": {
+			"sha1": "e66deffd7d46205db77a2d46ebea58f3818bf4da",
+			"size": 7528
+		},
+		"sounds/item/bundle/remove_one2.ogg": {
+			"sha1": "9e86260492f98274ee2b3a1db4fb352a7a991606",
+			"size": 7352
+		},
+		"sounds/item/bundle/remove_one3.ogg": {
+			"sha1": "a741083672035c9f7e67968b080b9a0f40b639a7",
+			"size": 7998
+		},
+		"sounds/item/crossbow/loading_end.ogg": {
+			"sha1": "37c6276a287144b5a2855d1c7e697500459d6070",
+			"size": 10203
+		},
+		"sounds/item/crossbow/loading_middle1.ogg": {
+			"sha1": "024adc119457d65ad4e77d447c59af2df2e9d56d",
+			"size": 17599
+		},
+		"sounds/item/crossbow/loading_middle2.ogg": {
+			"sha1": "bccd7d6902c9f32c6051ee7383886dbaf88f8632",
+			"size": 16036
+		},
+		"sounds/item/crossbow/loading_middle3.ogg": {
+			"sha1": "273f437147692f666f264dcc868dbb6ac9c69468",
+			"size": 15957
+		},
+		"sounds/item/crossbow/loading_middle4.ogg": {
+			"sha1": "0ab6fd973e07708127ef918c69ab224add2cbd35",
+			"size": 15766
+		},
+		"sounds/item/crossbow/loading_start.ogg": {
+			"sha1": "7ac730a63061814535b75dece8711fc97e072654",
+			"size": 13727
+		},
+		"sounds/item/crossbow/quick_charge/quick1_1.ogg": {
+			"sha1": "cf9bb5a571e80e643c2eb07928058ffde799fc38",
+			"size": 14068
+		},
+		"sounds/item/crossbow/quick_charge/quick1_2.ogg": {
+			"sha1": "c720d92eeacadfda441bbb4c1dc1b28b575e23f0",
+			"size": 12870
+		},
+		"sounds/item/crossbow/quick_charge/quick1_3.ogg": {
+			"sha1": "b30260a71e81bc8b912ded848a516d3aa93a5d6d",
+			"size": 14437
+		},
+		"sounds/item/crossbow/quick_charge/quick2_1.ogg": {
+			"sha1": "148064b50dcf31e9a72dee35a332b95db95c693d",
+			"size": 13555
+		},
+		"sounds/item/crossbow/quick_charge/quick2_2.ogg": {
+			"sha1": "b272eb3804cccb3cc691c228877717d9c6ded059",
+			"size": 13489
+		},
+		"sounds/item/crossbow/quick_charge/quick2_3.ogg": {
+			"sha1": "45febb0f2e4c7d7252aecd2b144f6b8015abad1a",
+			"size": 13861
+		},
+		"sounds/item/crossbow/quick_charge/quick3_1.ogg": {
+			"sha1": "0753fdb23227445dce935e2ec9a88ee4a0be8ae7",
+			"size": 13088
+		},
+		"sounds/item/crossbow/quick_charge/quick3_2.ogg": {
+			"sha1": "3bb88b8940d6dd7ea27496dacb41c7379bc9e1bb",
+			"size": 11772
+		},
+		"sounds/item/crossbow/quick_charge/quick3_3.ogg": {
+			"sha1": "73d7d9e0c010e376b0abaf4a0a64cfa073d6a24c",
+			"size": 13199
+		},
+		"sounds/item/crossbow/shoot1.ogg": {
+			"sha1": "c756a5998391027b765f39e0045ef41322d8bce7",
+			"size": 9000
+		},
+		"sounds/item/crossbow/shoot2.ogg": {
+			"sha1": "4ecc38b27694d9ad73b20dedd154e5efe6b23b8e",
+			"size": 8708
+		},
+		"sounds/item/crossbow/shoot3.ogg": {
+			"sha1": "e3afffc6ce280c71da16ece37339826d9dcdaa1c",
+			"size": 9391
+		},
 		"sounds/item/elytra/elytra_loop.ogg": {
 			"sha1": "75c3df1293a7a559a780b47d2f9e630e7b0a46ff",
 			"size": 137023
+		},
+		"sounds/item/mace/smash_air1.ogg": {
+			"sha1": "dcdef344e1dff43fd798e3faa41e3ac5e36410f2",
+			"size": 18247
+		},
+		"sounds/item/mace/smash_air2.ogg": {
+			"sha1": "15f8ff8cda809e33413e5aa428840f37caf15b3c",
+			"size": 17014
+		},
+		"sounds/item/mace/smash_air3.ogg": {
+			"sha1": "7114c65027e2ef0d8f42a406fa226e513a76ab72",
+			"size": 17545
+		},
+		"sounds/item/mace/smash_ground1.ogg": {
+			"sha1": "8f5008b42cf998a0bf391a9772fab8aa69049cac",
+			"size": 21491
+		},
+		"sounds/item/mace/smash_ground2.ogg": {
+			"sha1": "9f8089db25a221807d6650835ea6af22659ba4d1",
+			"size": 21670
+		},
+		"sounds/item/mace/smash_ground3.ogg": {
+			"sha1": "f0212098e16342cc0270c6b64eaffd7a6edc5c4c",
+			"size": 24144
+		},
+		"sounds/item/mace/smash_ground4.ogg": {
+			"sha1": "e747ec6761e14fa3fbb6e9e6c1dacb0891ef52f9",
+			"size": 25329
+		},
+		"sounds/item/mace/smash_ground_heavy.ogg": {
+			"sha1": "c43e28df256051df61e03b9d3ef5908a6c933e88",
+			"size": 36177
 		},
 		"sounds/item/shield/block1.ogg": {
 			"sha1": "f3b8dcde479d572a5c6973d5b73314eecd785dd6",
@@ -322,13 +1564,217 @@
 			"sha1": "1427db69fd890239451ba01a09774f3083e6980b",
 			"size": 6279
 		},
+		"sounds/item/spear/attack1.ogg": {
+			"sha1": "b7465f5c97e1056f5b49b6b0a7bb5205b21bca26",
+			"size": 11696
+		},
+		"sounds/item/spear/attack2.ogg": {
+			"sha1": "f93dad41a57680ecb0e0d65a3ca5776f608beb0b",
+			"size": 8733
+		},
+		"sounds/item/spear/attack3.ogg": {
+			"sha1": "605719f2e01fe91850a84c83f70b31853aa3e99b",
+			"size": 9892
+		},
+		"sounds/item/spear/hit1.ogg": {
+			"sha1": "0b00ccbaf87997fd2571946b20b8eedb29dd0388",
+			"size": 10036
+		},
+		"sounds/item/spear/hit2.ogg": {
+			"sha1": "d53d8610feeae6d4dc089a65f05e82c939b5eef2",
+			"size": 8974
+		},
+		"sounds/item/spear/hit3.ogg": {
+			"sha1": "07f255f4919ea113183e1148d96342723e622d07",
+			"size": 8782
+		},
+		"sounds/item/spear/lunge1.ogg": {
+			"sha1": "27f40dd42c41783cf8e37985a00f8dc30247daf2",
+			"size": 18954
+		},
+		"sounds/item/spear/lunge2.ogg": {
+			"sha1": "6d543461fdd01bb42aba1a4ea11991cce0a2cc2e",
+			"size": 20058
+		},
+		"sounds/item/spear/lunge3.ogg": {
+			"sha1": "9f98ac19da8a682da80b9f1a9c491a51fcb961fb",
+			"size": 22555
+		},
+		"sounds/item/spear/use.ogg": {
+			"sha1": "1ae7fea3dc9c7b3016ff1b79b5e51bd1c1e1cf50",
+			"size": 12217
+		},
+		"sounds/item/spear/wood/attack1.ogg": {
+			"sha1": "b83f0cec28f0b517507b54b879bab7d1e1f52462",
+			"size": 11211
+		},
+		"sounds/item/spear/wood/attack2.ogg": {
+			"sha1": "3d218c4cc63e12d5578675f2db6a6367db88d2fc",
+			"size": 8636
+		},
+		"sounds/item/spear/wood/attack3.ogg": {
+			"sha1": "cbe2ec25a4027f0fcfb0dece47e1cfd074ffaf53",
+			"size": 8961
+		},
+		"sounds/item/spear/wood/hit1.ogg": {
+			"sha1": "417611aaa8827bb57188a7b9e7535af4bfd00462",
+			"size": 10000
+		},
+		"sounds/item/spear/wood/hit2.ogg": {
+			"sha1": "95cc1a95725bc0dc66159d970664a12fa309d2e9",
+			"size": 8394
+		},
+		"sounds/item/spear/wood/hit3.ogg": {
+			"sha1": "5687c0f1c2766c3cb7d0aecfd2ddc34db2b9551b",
+			"size": 8434
+		},
+		"sounds/item/spear/wood/use.ogg": {
+			"sha1": "2e30e1421b2b749fc4bb1ea187cd497ae06ace90",
+			"size": 12791
+		},
+		"sounds/item/spyglass/stop.ogg": {
+			"sha1": "e6ee4114f1db6bba8ae04d24fe8313b5a8095bcf",
+			"size": 6015
+		},
+		"sounds/item/spyglass/use.ogg": {
+			"sha1": "433026dc9ff0946ef52622316550aef5fcf9fb46",
+			"size": 8669
+		},
 		"sounds/item/totem/use_totem.ogg": {
 			"sha1": "f3fa2f7ac95f0bd8419b9638b2e6b289265e4b18",
 			"size": 37839
 		},
+		"sounds/item/trident/ground_impact1.ogg": {
+			"sha1": "b6d586ac6b9ba1660b8f5c49463ff5860fc26914",
+			"size": 11563
+		},
+		"sounds/item/trident/ground_impact2.ogg": {
+			"sha1": "a1ef47e0497eb04404fd8c4625bb229c1295abfd",
+			"size": 12970
+		},
+		"sounds/item/trident/ground_impact3.ogg": {
+			"sha1": "816e9600a743cdc43a539dab603445ae7f6a27b1",
+			"size": 11718
+		},
+		"sounds/item/trident/ground_impact4.ogg": {
+			"sha1": "1956d4d05996b70d3dd3f8183a146705ae2d427f",
+			"size": 13036
+		},
+		"sounds/item/trident/pierce1.ogg": {
+			"sha1": "8636f54842ab14cbec18f43907c7e765d718ae88",
+			"size": 8027
+		},
+		"sounds/item/trident/pierce2.ogg": {
+			"sha1": "20ff9c365388f6d79ee733522dbe3aadbfd536f3",
+			"size": 7379
+		},
+		"sounds/item/trident/pierce3.ogg": {
+			"sha1": "3a67e115eda155d00a0c71fdc4f454f040d14e82",
+			"size": 10970
+		},
+		"sounds/item/trident/return1.ogg": {
+			"sha1": "d956f17b213d2f1cd188f2661660b8f21243dc4a",
+			"size": 19067
+		},
+		"sounds/item/trident/return2.ogg": {
+			"sha1": "a33fc4451792179988c4a8b82a941719f224c45a",
+			"size": 19683
+		},
+		"sounds/item/trident/return3.ogg": {
+			"sha1": "d772889423e6824e729c8454825b6f3db09782c9",
+			"size": 18004
+		},
+		"sounds/item/trident/riptide1.ogg": {
+			"sha1": "37320ce148b868929eed407e4ea5cf41613f8eaf",
+			"size": 17281
+		},
+		"sounds/item/trident/riptide2.ogg": {
+			"sha1": "47e7e34f63028843ca8086510feb6ab9b1f15ce3",
+			"size": 21614
+		},
+		"sounds/item/trident/riptide3.ogg": {
+			"sha1": "3ac386d9b02d557d06e9dfe701045b2b01b23fc3",
+			"size": 22837
+		},
+		"sounds/item/trident/throw1.ogg": {
+			"sha1": "57bc0d3c05470580efb254ec51262eae17ff0c4c",
+			"size": 9735
+		},
+		"sounds/item/trident/throw2.ogg": {
+			"sha1": "c8e64c102f026145de1da692d73ba8bb400ef025",
+			"size": 12582
+		},
+		"sounds/item/trident/thunder1.ogg": {
+			"sha1": "9b50f8b4ace51d032fdb0dfe37b5edd9591cb41e",
+			"size": 65245
+		},
+		"sounds/item/trident/thunder2.ogg": {
+			"sha1": "e93cec6a428a6459861daa2bb392094310186fdb",
+			"size": 61713
+		},
+		"sounds/mob/breeze/wind_burst1.ogg": {
+			"sha1": "88fcac4f179539ebd3fb60d92db4cdbf16266ddd",
+			"size": 19287
+		},
+		"sounds/mob/breeze/wind_burst2.ogg": {
+			"sha1": "f51bb9bbe6c1b2c4e0acc313908e9cd768b8c449",
+			"size": 17029
+		},
+		"sounds/mob/breeze/wind_burst3.ogg": {
+			"sha1": "32b595ddc5004a2bff43d90ed029a2cf934f0ac0",
+			"size": 15054
+		},
+		"sounds/mob/turtle/armor.ogg": {
+			"sha1": "ae40c4b39e59cfc7152b7ff647150e7a5f184bef",
+			"size": 8379
+		},
+		"sounds/random/bow.ogg": {
+			"sha1": "4a6c47aa4f8c2cfe3237b250ed19b8714d611fd2",
+			"size": 7282
+		},
+		"sounds/random/bowhit1.ogg": {
+			"sha1": "8648a8dcbe82c047b60d74783f7b1c9eb5826290",
+			"size": 11818
+		},
+		"sounds/random/bowhit2.ogg": {
+			"sha1": "f4e487a5fdbf864c782a09090aca709548183f44",
+			"size": 11630
+		},
+		"sounds/random/bowhit3.ogg": {
+			"sha1": "cc1872c0c02461eab4e70141cd7f29e512756e7a",
+			"size": 14307
+		},
+		"sounds/random/bowhit4.ogg": {
+			"sha1": "6bb2c7d902f930fa17c1df0739ae2cbeb452151f",
+			"size": 16869
+		},
 		"sounds/random/break.ogg": {
 			"sha1": "8abcbed843fff26146330dde170862e64b8491ab",
 			"size": 7010
+		},
+		"sounds/random/click.ogg": {
+			"sha1": "3455ca942556c7d5eac7dd5e458e7fb3bad564c9",
+			"size": 5468
+		},
+		"sounds/ui/stonecutter/cut1.ogg": {
+			"sha1": "0cce5dacf1a8f44502b8e22cff699e6903deb13c",
+			"size": 9279
+		},
+		"sounds/ui/stonecutter/cut2.ogg": {
+			"sha1": "daeb5ce102282ed1b537b15ffb98ac25bd5602da",
+			"size": 9398
+		},
+		"textures/block/amethyst_block.png": {
+			"sha1": "86aaf49cd6c83de68631fb295bf74c36dc6a5e23",
+			"size": 212,
+			"offset": 12257029,
+			"compressed": 214
+		},
+		"textures/block/amethyst_cluster.png": {
+			"sha1": "9d7e5ba95b611ba38ece8d0dc700660bba1490a6",
+			"size": 202,
+			"offset": 12257341,
+			"compressed": 200
 		},
 		"textures/block/ancient_debris_side.png": {
 			"sha1": "9575ebf4dba4c4584f84ba310af44a2633c4a068",
@@ -341,6 +1787,222 @@
 			"size": 207,
 			"offset": 12258105,
 			"compressed": 206
+		},
+		"textures/block/barrel_bottom.png": {
+			"sha1": "d6aca52ca559075e163677153255d150d55fa861",
+			"size": 210,
+			"offset": 12267653,
+			"compressed": 210
+		},
+		"textures/block/barrel_side.png": {
+			"sha1": "c9e64b47fb846121f6d57a7285e209419640145b",
+			"size": 204,
+			"offset": 12267956,
+			"compressed": 204
+		},
+		"textures/block/barrel_top.png": {
+			"sha1": "29a9f8af0a57df211d946bab85454135e6ae7209",
+			"size": 182,
+			"offset": 12268252,
+			"compressed": 180
+		},
+		"textures/block/barrel_top_open.png": {
+			"sha1": "dc8803b8120bb0478f0923345724780757a2dbd2",
+			"size": 181,
+			"offset": 12268529,
+			"compressed": 179
+		},
+		"textures/block/black_concrete.png": {
+			"sha1": "ab6fea67d4b66ce6a4cd648a9a6148261b3c2a92",
+			"size": 172,
+			"offset": 12282600,
+			"compressed": 170
+		},
+		"textures/block/black_concrete_powder.png": {
+			"sha1": "83d2800c8a359e852cfd187a865750cbb4307fcb",
+			"size": 476,
+			"offset": 12282873,
+			"compressed": 481
+		},
+		"textures/block/black_glazed_terracotta.png": {
+			"sha1": "5ca5ede1dc895ffd12376c5b2a5101dc7bdeb67b",
+			"size": 284,
+			"offset": 12283459,
+			"compressed": 285
+		},
+		"textures/block/black_shulker_box.png": {
+			"sha1": "ff27448071a53afb5ee58670d77fde9258f46bc2",
+			"size": 252,
+			"offset": 12283843,
+			"compressed": 251
+		},
+		"textures/block/blast_furnace_front.png": {
+			"sha1": "c0a70b459303076870bc1ef1009e8fa49852dd3f",
+			"size": 248,
+			"offset": 12286047,
+			"compressed": 250
+		},
+		"textures/block/blast_furnace_front_on.png": {
+			"sha1": "7eebb9b2f5a9914650c6d75dd8521934e74de7f1",
+			"size": 283,
+			"offset": 12286401,
+			"compressed": 288
+		},
+		"textures/block/blast_furnace_side.png": {
+			"sha1": "40d70176b10b43df205eab01252e7411588d38d7",
+			"size": 238,
+			"offset": 12286961,
+			"compressed": 239
+		},
+		"textures/block/blast_furnace_top.png": {
+			"sha1": "7f5327534e48a3b1c726b3ea678c128f1f980d56",
+			"size": 187,
+			"offset": 12287299,
+			"compressed": 186
+		},
+		"textures/block/blue_concrete.png": {
+			"sha1": "6efb8ad4c496aff60eed0517c99b3fbc17f36a6d",
+			"size": 171,
+			"offset": 12290040,
+			"compressed": 168
+		},
+		"textures/block/blue_concrete_powder.png": {
+			"sha1": "614231cf04ead37b9717b3d6fb8fc2104e6f41b2",
+			"size": 605,
+			"offset": 12290310,
+			"compressed": 610
+		},
+		"textures/block/blue_glazed_terracotta.png": {
+			"sha1": "4266c4e9cdb27b7925a3ff67e4a346fa938b689d",
+			"size": 198,
+			"offset": 12291024,
+			"compressed": 199
+		},
+		"textures/block/blue_shulker_box.png": {
+			"sha1": "f227907975c368635f0fddff06d604f588046a7b",
+			"size": 272,
+			"offset": 12292015,
+			"compressed": 274
+		},
+		"textures/block/brown_concrete.png": {
+			"sha1": "f2f49c07c67e3e8f95f0dfe339098a18782d4090",
+			"size": 173,
+			"offset": 12300314,
+			"compressed": 170
+		},
+		"textures/block/brown_concrete_powder.png": {
+			"sha1": "72696e658b702ac282b44576339dd60cfca1ca1b",
+			"size": 609,
+			"offset": 12300587,
+			"compressed": 614
+		},
+		"textures/block/brown_glazed_terracotta.png": {
+			"sha1": "ad8235d7ff0ac91a33b855aca87c75cfbd853edd",
+			"size": 256,
+			"offset": 12301306,
+			"compressed": 259
+		},
+		"textures/block/brown_shulker_box.png": {
+			"sha1": "df2ed0d717380193d1caef8a84478aea73ff8ca3",
+			"size": 282,
+			"offset": 12302329,
+			"compressed": 284
+		},
+		"textures/block/budding_amethyst.png": {
+			"sha1": "66da8ff8f21b8666a85040a4ebd26dd9b9f6fe4a",
+			"size": 220,
+			"offset": 12304903,
+			"compressed": 222
+		},
+		"textures/block/campfire_fire.png": {
+			"sha1": "94943f9f9092d629d1758c710784a025ed6cd970",
+			"size": 611,
+			"offset": 12309967,
+			"compressed": 616
+		},
+		"textures/block/campfire_log.png": {
+			"sha1": "0b11d7b428f1aae799140aca6baa0feca580b2d1",
+			"size": 244,
+			"offset": 12310820,
+			"compressed": 243
+		},
+		"textures/block/campfire_log_lit.png": {
+			"sha1": "7d161ac09d2ec17e38f6d52bccf6a751c1ac22f8",
+			"size": 518,
+			"offset": 12311161,
+			"compressed": 523
+		},
+		"textures/block/cyan_concrete.png": {
+			"sha1": "501175d1327486281a4bb578b78149b4bf128bd6",
+			"size": 180,
+			"offset": 12364996,
+			"compressed": 178
+		},
+		"textures/block/cyan_concrete_powder.png": {
+			"sha1": "897b2fa1f04b771a75956c2b7ba6bfa7e709a561",
+			"size": 585,
+			"offset": 12365276,
+			"compressed": 590
+		},
+		"textures/block/cyan_glazed_terracotta.png": {
+			"sha1": "ba3022cdb603325aa2edcc19adac5598393bb167",
+			"size": 274,
+			"offset": 12365970,
+			"compressed": 279
+		},
+		"textures/block/cyan_shulker_box.png": {
+			"sha1": "84b26f195bae31493167ea9b48480ad118d5f7ee",
+			"size": 272,
+			"offset": 12366347,
+			"compressed": 274
+		},
+		"textures/block/gray_concrete.png": {
+			"sha1": "a268cf28fb92a383cb882771f7ab7e4eee8fa04a",
+			"size": 153,
+			"offset": 12440461,
+			"compressed": 151
+		},
+		"textures/block/gray_concrete_powder.png": {
+			"sha1": "a4513f3be7752c4447dd01861dacd92297e53826",
+			"size": 486,
+			"offset": 12440714,
+			"compressed": 491
+		},
+		"textures/block/gray_glazed_terracotta.png": {
+			"sha1": "c76dd51015d3780344de531f1911537b1d42db00",
+			"size": 251,
+			"offset": 12441309,
+			"compressed": 254
+		},
+		"textures/block/gray_shulker_box.png": {
+			"sha1": "ae3ccd95e6dfa119a0c463450c4a88c14daa0ac1",
+			"size": 271,
+			"offset": 12441661,
+			"compressed": 272
+		},
+		"textures/block/green_concrete.png": {
+			"sha1": "ac44da16c79c87f52eb141166edc5a45513b087c",
+			"size": 174,
+			"offset": 12445765,
+			"compressed": 173
+		},
+		"textures/block/green_concrete_powder.png": {
+			"sha1": "45b15d6e0f421c13ca2e7fb092bca96ae0f70e63",
+			"size": 613,
+			"offset": 12446041,
+			"compressed": 618
+		},
+		"textures/block/green_glazed_terracotta.png": {
+			"sha1": "404323f21442400359a61258b1c8cbad13012e9d",
+			"size": 271,
+			"offset": 12446764,
+			"compressed": 274
+		},
+		"textures/block/green_shulker_box.png": {
+			"sha1": "fe7ed80aae7dac58b15c5b3c1654f33b8cbeffa4",
+			"size": 277,
+			"offset": 12447137,
+			"compressed": 280
 		},
 		"textures/block/grindstone_pivot.png": {
 			"sha1": "30ad6df50039c4b0d49ad9066d9b7be8256e446e",
@@ -360,11 +2022,281 @@
 			"offset": 12449365,
 			"compressed": 165
 		},
+		"textures/block/heavy_core.png": {
+			"sha1": "6067423143147ffae8d9827ea7310ae59f84fb33",
+			"size": 207,
+			"offset": 12450470,
+			"compressed": 205
+		},
+		"textures/block/large_amethyst_bud.png": {
+			"sha1": "ee6d0e9eed61e4ffa7bdd8dd7914273786b736f3",
+			"size": 177,
+			"offset": 12468224,
+			"compressed": 172
+		},
+		"textures/block/light_blue_concrete.png": {
+			"sha1": "c8ce69874421047553420da7c844b457452230cc",
+			"size": 219,
+			"offset": 12481685,
+			"compressed": 218
+		},
+		"textures/block/light_blue_concrete_powder.png": {
+			"sha1": "e89588e01b6bde30e40ce0eca1b594a0341aa330",
+			"size": 692,
+			"offset": 12482011,
+			"compressed": 697
+		},
+		"textures/block/light_blue_glazed_terracotta.png": {
+			"sha1": "96ced5bc542fd3532d17abb72a5a372f661c7dbb",
+			"size": 245,
+			"offset": 12482818,
+			"compressed": 250
+		},
+		"textures/block/light_blue_shulker_box.png": {
+			"sha1": "b3568c6d61c33b935b7167b06995d8777700f2b7",
+			"size": 268,
+			"offset": 12483172,
+			"compressed": 273
+		},
+		"textures/block/light_gray_concrete.png": {
+			"sha1": "5c127ef848e8a6b54c1550f98b9eef7b51f882cc",
+			"size": 167,
+			"offset": 12487479,
+			"compressed": 164
+		},
+		"textures/block/light_gray_concrete_powder.png": {
+			"sha1": "6b2d9146da61fb3980976f41123284229ef593b6",
+			"size": 563,
+			"offset": 12487751,
+			"compressed": 568
+		},
+		"textures/block/light_gray_glazed_terracotta.png": {
+			"sha1": "278d31fbb52cd221b20a4793ccd9d8361a45045f",
+			"size": 264,
+			"offset": 12488429,
+			"compressed": 269
+		},
+		"textures/block/light_gray_shulker_box.png": {
+			"sha1": "1378f860add73903d4d50259b5ee9ac53fe4fda3",
+			"size": 268,
+			"offset": 12488802,
+			"compressed": 270
+		},
+		"textures/block/lime_concrete.png": {
+			"sha1": "1f4ab785a2305745a9838b589ac9bec6259d6e6d",
+			"size": 222,
+			"offset": 12494697,
+			"compressed": 218
+		},
+		"textures/block/lime_concrete_powder.png": {
+			"sha1": "c88dfb6c0f2be0f310740470a8f8ea00adfc7c33",
+			"size": 633,
+			"offset": 12495017,
+			"compressed": 638
+		},
+		"textures/block/lime_glazed_terracotta.png": {
+			"sha1": "aa3e21780a3d238fc313611e6c0348e4c4085aab",
+			"size": 237,
+			"offset": 12495759,
+			"compressed": 240
+		},
+		"textures/block/lime_shulker_box.png": {
+			"sha1": "4737fd16aabee7be7a631e95716f174f2d40467c",
+			"size": 282,
+			"offset": 12496097,
+			"compressed": 287
+		},
+		"textures/block/magenta_concrete.png": {
+			"sha1": "814c054601906cef8961b307f4f8b4f8f75cc72d",
+			"size": 196,
+			"offset": 12502029,
+			"compressed": 194
+		},
+		"textures/block/magenta_concrete_powder.png": {
+			"sha1": "d6e33d0325fa248bf8632de19101d8e0bbe0ee29",
+			"size": 683,
+			"offset": 12502328,
+			"compressed": 688
+		},
+		"textures/block/magenta_glazed_terracotta.png": {
+			"sha1": "4255219d36bdffc7a2bfc34a9c558f2fd21f9edd",
+			"size": 218,
+			"offset": 12503123,
+			"compressed": 221
+		},
+		"textures/block/magenta_shulker_box.png": {
+			"sha1": "e558f4371e6fe15f9382543c369f9cb87569ce19",
+			"size": 282,
+			"offset": 12503445,
+			"compressed": 287
+		},
+		"textures/block/medium_amethyst_bud.png": {
+			"sha1": "9165d51f8bb8250e3c99708540089dd26e54e703",
+			"size": 145,
+			"offset": 12511330,
+			"compressed": 144
+		},
 		"textures/block/netherite_block.png": {
 			"sha1": "22515e36cf6c1b7068284c8feef0c3027eb87f1a",
 			"size": 217,
 			"offset": 12527325,
 			"compressed": 216
+		},
+		"textures/block/observer_back.png": {
+			"sha1": "8b24ffd3ed983ed116870feb7088d66875d267ff",
+			"size": 241,
+			"offset": 12532396,
+			"compressed": 241
+		},
+		"textures/block/observer_back_on.png": {
+			"sha1": "b0f8040f199f3120d2fbf31a52e93b917df71a29",
+			"size": 270,
+			"offset": 12532735,
+			"compressed": 272
+		},
+		"textures/block/observer_front.png": {
+			"sha1": "b83c99684315c833ede5bd7fc959729395fa53e3",
+			"size": 252,
+			"offset": 12533103,
+			"compressed": 252
+		},
+		"textures/block/observer_side.png": {
+			"sha1": "ff499843f41c1243abf90175e390148c8f4200f3",
+			"size": 214,
+			"offset": 12533450,
+			"compressed": 213
+		},
+		"textures/block/observer_top.png": {
+			"sha1": "adb63b604be6518e51b6126ed5002871ebb18e98",
+			"size": 286,
+			"offset": 12533757,
+			"compressed": 291
+		},
+		"textures/block/orange_concrete.png": {
+			"sha1": "4d081160734037bf6a123c7447f9c201cb7e7004",
+			"size": 222,
+			"offset": 12538070,
+			"compressed": 221
+		},
+		"textures/block/orange_concrete_powder.png": {
+			"sha1": "b3f445ab63dfd32cb648c7688c44425d7ea50e88",
+			"size": 668,
+			"offset": 12538395,
+			"compressed": 673
+		},
+		"textures/block/orange_glazed_terracotta.png": {
+			"sha1": "10ff3d1f642b9c23742dbd82dfea426c7ca070c7",
+			"size": 264,
+			"offset": 12539174,
+			"compressed": 269
+		},
+		"textures/block/orange_shulker_box.png": {
+			"sha1": "3988b3b1f173ce163c993625c1c791f94d5ff08c",
+			"size": 282,
+			"offset": 12540011,
+			"compressed": 287
+		},
+		"textures/block/pink_concrete.png": {
+			"sha1": "28ce4af75e2f042b9c96ef8400e2a77a1b40cfa2",
+			"size": 212,
+			"offset": 12557952,
+			"compressed": 208
+		},
+		"textures/block/pink_concrete_powder.png": {
+			"sha1": "0832e48b09b8849f03ef9ad444f54c659c578271",
+			"size": 714,
+			"offset": 12558262,
+			"compressed": 719
+		},
+		"textures/block/pink_glazed_terracotta.png": {
+			"sha1": "8c9b1775c64144f96748fe7a6ebf49ab6fd63b96",
+			"size": 186,
+			"offset": 12559085,
+			"compressed": 185
+		},
+		"textures/block/pink_shulker_box.png": {
+			"sha1": "3647dfa7b82145e8cbce2b83bdda79b14d6a478c",
+			"size": 282,
+			"offset": 12559849,
+			"compressed": 287
+		},
+		"textures/block/purple_concrete.png": {
+			"sha1": "b0b01a7d53a7ab3b42bfedc88cdc575b66097149",
+			"size": 181,
+			"offset": 12586526,
+			"compressed": 179
+		},
+		"textures/block/purple_concrete_powder.png": {
+			"sha1": "d9ddc9edd4078b1ee8f641019c95d1570392b5c0",
+			"size": 618,
+			"offset": 12586809,
+			"compressed": 623
+		},
+		"textures/block/purple_glazed_terracotta.png": {
+			"sha1": "71be84866042397c4108584d86b9dc41d09f70d7",
+			"size": 225,
+			"offset": 12587538,
+			"compressed": 227
+		},
+		"textures/block/purple_shulker_box.png": {
+			"sha1": "773732845170d61a986e6505ead70f5a13c53393",
+			"size": 277,
+			"offset": 12587865,
+			"compressed": 280
+		},
+		"textures/block/raw_copper_block.png": {
+			"sha1": "0636ad82e9c91d683d02a52be07797e5179882e3",
+			"size": 265,
+			"offset": 12592705,
+			"compressed": 270
+		},
+		"textures/block/raw_gold_block.png": {
+			"sha1": "41d17c154c82a3d7371bd26600ba1f63773aca1f",
+			"size": 203,
+			"offset": 12593071,
+			"compressed": 203
+		},
+		"textures/block/raw_iron_block.png": {
+			"sha1": "ace8d55b228cb2c50016d2502e072300eb97f202",
+			"size": 212,
+			"offset": 12593370,
+			"compressed": 213
+		},
+		"textures/block/red_concrete.png": {
+			"sha1": "42f2cf190399b94a26aaf070df479570dea360cd",
+			"size": 195,
+			"offset": 12596145,
+			"compressed": 193
+		},
+		"textures/block/red_concrete_powder.png": {
+			"sha1": "7815b49cfcb1c365660214863f2e843e3779c856",
+			"size": 564,
+			"offset": 12596439,
+			"compressed": 569
+		},
+		"textures/block/red_glazed_terracotta.png": {
+			"sha1": "fd1f11e14a2083c4b492a5505489e75ed5cb2599",
+			"size": 222,
+			"offset": 12597111,
+			"compressed": 221
+		},
+		"textures/block/red_shulker_box.png": {
+			"sha1": "e4ec9f7d070d83a6e7303c94a7fb5e79f1f40814",
+			"size": 282,
+			"offset": 12600296,
+			"compressed": 285
+		},
+		"textures/block/shulker_box.png": {
+			"sha1": "2361adb405537d12c06db6938874bb58986473ca",
+			"size": 327,
+			"offset": 12636010,
+			"compressed": 332
+		},
+		"textures/block/small_amethyst_bud.png": {
+			"sha1": "cb5ced6d7077adddfdbdde4d8c23769e41c7a0ca",
+			"size": 125,
+			"offset": 12636726,
+			"compressed": 124
 		},
 		"textures/block/smithing_table_bottom.png": {
 			"sha1": "401a40821fdf2364844685cc3ab38b37f070c9f4",
@@ -390,11 +2322,137 @@
 			"offset": 12639000,
 			"compressed": 184
 		},
+		"textures/block/smoker_bottom.png": {
+			"sha1": "c86f443f151eb31978cadaf3f89a9e0e3cc75c2c",
+			"size": 211,
+			"offset": 12639279,
+			"compressed": 210
+		},
+		"textures/block/smoker_front.png": {
+			"sha1": "8f1e5e8cb2ac870871c2f1f61ea5d276f4a43de8",
+			"size": 256,
+			"offset": 12639583,
+			"compressed": 256
+		},
+		"textures/block/smoker_front_on.png": {
+			"sha1": "ccc5f3350e7ce356c2333fa4257443ac9c923cbb",
+			"size": 380,
+			"offset": 12639936,
+			"compressed": 385
+		},
+		"textures/block/smoker_side.png": {
+			"sha1": "1b97b2e3f00273747c9bf2abbdc8bd75b56bea72",
+			"size": 234,
+			"offset": 12640579,
+			"compressed": 233
+		},
+		"textures/block/smoker_top.png": {
+			"sha1": "6194706d70abf0e34f0caabd461afdef1766f495",
+			"size": 216,
+			"offset": 12640904,
+			"compressed": 216
+		},
+		"textures/block/stonecutter_bottom.png": {
+			"sha1": "10404e6bf4599e31eb11e264fce89b9ebcb57fec",
+			"size": 166,
+			"offset": 12673290,
+			"compressed": 163
+		},
+		"textures/block/stonecutter_saw.png": {
+			"sha1": "e96cf64f4cb6edb8c3f9c2fae43a9c9c15a2ad9d",
+			"size": 187,
+			"offset": 12673550,
+			"compressed": 187
+		},
+		"textures/block/stonecutter_side.png": {
+			"sha1": "fd3fd861bfb0a09f3c0a0987aa9973b2384a0688",
+			"size": 193,
+			"offset": 12674000,
+			"compressed": 189
+		},
+		"textures/block/stonecutter_top.png": {
+			"sha1": "70ebbabb8c45d592151e7f17c4cc5f5c43b503af",
+			"size": 205,
+			"offset": 12674286,
+			"compressed": 205
+		},
+		"textures/block/tinted_glass.png": {
+			"sha1": "f55c12036a591abed7fdccd47586ed933a1d0a48",
+			"size": 167,
+			"offset": 12699808,
+			"compressed": 163
+		},
+		"textures/block/white_concrete.png": {
+			"sha1": "fe6d7a6b754ed41f5543d47d29e2d436ac8ba705",
+			"size": 177,
+			"offset": 12736870,
+			"compressed": 178
+		},
+		"textures/block/white_concrete_powder.png": {
+			"sha1": "8c65613a0387edd1b5f588e269aadc581bdeceab",
+			"size": 550,
+			"offset": 12737151,
+			"compressed": 555
+		},
+		"textures/block/white_glazed_terracotta.png": {
+			"sha1": "97243dfc0bf5777cfb99e96eadd1a03b2487acc9",
+			"size": 231,
+			"offset": 12737811,
+			"compressed": 236
+		},
+		"textures/block/white_shulker_box.png": {
+			"sha1": "dac77e3efda54d41cc131db2a39f99e44f351677",
+			"size": 272,
+			"offset": 12738146,
+			"compressed": 277
+		},
+		"textures/block/yellow_concrete.png": {
+			"sha1": "518ac9c9c76cf66125aa9dd57791e0e47f4669eb",
+			"size": 227,
+			"offset": 12743708,
+			"compressed": 230
+		},
+		"textures/block/yellow_concrete_powder.png": {
+			"sha1": "500fe36810776f03492539f227a35a8c78595bc9",
+			"size": 657,
+			"offset": 12744042,
+			"compressed": 662
+		},
+		"textures/block/yellow_glazed_terracotta.png": {
+			"sha1": "206f3b9d1eaecd2080a4dcb69edeb812f95ccb8f",
+			"size": 245,
+			"offset": 12744810,
+			"compressed": 250
+		},
+		"textures/block/yellow_shulker_box.png": {
+			"sha1": "1515a6ffcbbf4915a7da659282afdaf4dfdd144f",
+			"size": 282,
+			"offset": 12745629,
+			"compressed": 287
+		},
+		"textures/entity/equipment/humanoid/copper.png": {
+			"sha1": "c5bf46414180876f5f6d18a5a9e8a527b75b859d",
+			"size": 423,
+			"offset": 13009695,
+			"compressed": 428
+		},
 		"textures/entity/equipment/humanoid/netherite.png": {
 			"sha1": "2847f110319ef038bf67f0fbec20d11994e3936b",
 			"size": 467,
 			"offset": 13012675,
 			"compressed": 472
+		},
+		"textures/entity/equipment/humanoid/turtle_scute.png": {
+			"sha1": "2337cd582471724c9899bf0a1b822e205932f791",
+			"size": 253,
+			"offset": 13013261,
+			"compressed": 254
+		},
+		"textures/entity/equipment/humanoid_leggings/copper.png": {
+			"sha1": "ac7f5cff7db8f6baf2f1b0e0cbcee5206c05f9ca",
+			"size": 258,
+			"offset": 13018338,
+			"compressed": 259
 		},
 		"textures/entity/equipment/humanoid_leggings/netherite.png": {
 			"sha1": "3f7433437f72aa76811966e40931fe6c034bb413",
@@ -407,6 +2465,18 @@
 			"size": 269,
 			"offset": 13039000,
 			"compressed": 271
+		},
+		"textures/entity/projectiles/arrow_spectral.png": {
+			"sha1": "d58e584236def9fe6ca46cb1c01075507d39cbd4",
+			"size": 169,
+			"offset": 13163377,
+			"compressed": 160
+		},
+		"textures/entity/projectiles/wind_charge.png": {
+			"sha1": "b8b8ee5dc7eba8a05405e4810deb03196c81b029",
+			"size": 205,
+			"offset": 13163930,
+			"compressed": 203
 		},
 		"textures/entity/shield/base.png": {
 			"sha1": "01e9b8045cb1c58d0200702dff7d1c56942fae37",
@@ -654,6 +2724,120 @@
 			"offset": 13186129,
 			"compressed": 123
 		},
+		"textures/entity/shulker/shulker.png": {
+			"sha1": "f5ec2c61bc5cc097a25922271bba7691cad9730b",
+			"size": 1414,
+			"offset": 13186439,
+			"compressed": 1419
+		},
+		"textures/entity/shulker/shulker_black.png": {
+			"sha1": "b96cbc1af8cc6be9f318dba6db9018085c2da25d",
+			"size": 977,
+			"offset": 13187962,
+			"compressed": 982
+		},
+		"textures/entity/shulker/shulker_blue.png": {
+			"sha1": "025dd6aca8fbaed372e69d105097f7a25527eca9",
+			"size": 1065,
+			"offset": 13189047,
+			"compressed": 1070
+		},
+		"textures/entity/shulker/shulker_brown.png": {
+			"sha1": "f4665ae31d2ebb4403f14d83c7d6ea3c173b2fb6",
+			"size": 1093,
+			"offset": 13190221,
+			"compressed": 1098
+		},
+		"textures/entity/shulker/shulker_cyan.png": {
+			"sha1": "fc1130fa54fd28758a57e6ae0653d2c63b961a2f",
+			"size": 1062,
+			"offset": 13191422,
+			"compressed": 1067
+		},
+		"textures/entity/shulker/shulker_gray.png": {
+			"sha1": "e071a6c319d33c514a378abf5c334c78c02464db",
+			"size": 1046,
+			"offset": 13192592,
+			"compressed": 1051
+		},
+		"textures/entity/shulker/shulker_green.png": {
+			"sha1": "fa04af967ad8e6686e4528b06d8743494280f3f5",
+			"size": 1052,
+			"offset": 13193747,
+			"compressed": 1057
+		},
+		"textures/entity/shulker/shulker_light_blue.png": {
+			"sha1": "cd8e143fa79d76f55abb9686c2e609351f92093c",
+			"size": 1060,
+			"offset": 13194913,
+			"compressed": 1065
+		},
+		"textures/entity/shulker/shulker_light_gray.png": {
+			"sha1": "e7ac3b67ae33f9d19084f7efaf64e95db2ab6749",
+			"size": 1054,
+			"offset": 13196087,
+			"compressed": 1059
+		},
+		"textures/entity/shulker/shulker_lime.png": {
+			"sha1": "bc3b900dadd8579eb1e98bdb24d430222e554e55",
+			"size": 1107,
+			"offset": 13197249,
+			"compressed": 1112
+		},
+		"textures/entity/shulker/shulker_magenta.png": {
+			"sha1": "82fc069556d2d24e54d7326dbcf16b1770f6fd4b",
+			"size": 1094,
+			"offset": 13198467,
+			"compressed": 1099
+		},
+		"textures/entity/shulker/shulker_orange.png": {
+			"sha1": "57e7cb6e87204751c2e7e6d16b7f37225e3c4aea",
+			"size": 1126,
+			"offset": 13199671,
+			"compressed": 1131
+		},
+		"textures/entity/shulker/shulker_pink.png": {
+			"sha1": "df46f922da5b55ff8dda32036259ef62ee4570b1",
+			"size": 1108,
+			"offset": 13200905,
+			"compressed": 1113
+		},
+		"textures/entity/shulker/shulker_purple.png": {
+			"sha1": "2bb837e611534f00680e2ca281e724c49282cc3c",
+			"size": 1056,
+			"offset": 13202123,
+			"compressed": 1061
+		},
+		"textures/entity/shulker/shulker_red.png": {
+			"sha1": "ce8685e420759f7044da15dea58974e2e48cb1a2",
+			"size": 1099,
+			"offset": 13203286,
+			"compressed": 1104
+		},
+		"textures/entity/shulker/shulker_white.png": {
+			"sha1": "5d4a60d2ddb6e425592257767e55deb2a4c9bb88",
+			"size": 1085,
+			"offset": 13204494,
+			"compressed": 1090
+		},
+		"textures/entity/shulker/shulker_yellow.png": {
+			"sha1": "b2a7f20f1e0d05661a60e73c7882982e4aed552d",
+			"size": 1121,
+			"offset": 13205689,
+			"compressed": 1126
+		},
+		"textures/entity/trident/trident.png": {
+			"sha1": "e93be9102973f9c914e7f39340f065b40e7ff05d",
+			"size": 258,
+			"offset": 13231465,
+			"compressed": 258
+		},
+		"textures/entity/trident/trident_riptide.png": {
+			"sha1": "3f77ff4e2a51ae2033783958f0045335438b2655",
+			"size": 182,
+			"offset": 13231829,
+			"compressed": 179
+		},
 		"textures/gui/container/grindstone.png": {
 			"sha1": "d641150c8fac8964fed9fb97d43b743683710872",
 			"size": 481,
@@ -665,6 +2849,48 @@
 			"size": 611,
 			"offset": 13391669,
 			"compressed": 503
+		},
+		"textures/gui/container/stonecutter.png": {
+			"sha1": "1ef625a4abc351c9418e46c3d3baa7f7fa35b023",
+			"size": 393,
+			"offset": 13392784,
+			"compressed": 348
+		},
+		"textures/gui/sprites/container/bundle/bundle_progressbar_border.png": {
+			"sha1": "f768a61da6855fe572c7924183e4110ae31783b0",
+			"size": 89,
+			"offset": 14102408,
+			"compressed": 84
+		},
+		"textures/gui/sprites/container/bundle/bundle_progressbar_fill.png": {
+			"sha1": "3ed3dc151080bb409a6e3b002de255d6b72841ab",
+			"size": 81,
+			"offset": 14102842,
+			"compressed": 76
+		},
+		"textures/gui/sprites/container/bundle/bundle_progressbar_full.png": {
+			"sha1": "de885e8a75ecdebea523b9f555f6f68a8d083929",
+			"size": 81,
+			"offset": 14103265,
+			"compressed": 76
+		},
+		"textures/gui/sprites/container/bundle/slot_background.png": {
+			"sha1": "f26acf3d7989004012d1aedde0be1dc63012dbc4",
+			"size": 101,
+			"offset": 14103680,
+			"compressed": 97
+		},
+		"textures/gui/sprites/container/bundle/slot_highlight_back.png": {
+			"sha1": "a1f9d103cc0fd6e8f1f8fb8677b4fccd8530b493",
+			"size": 88,
+			"offset": 14104113,
+			"compressed": 84
+		},
+		"textures/gui/sprites/container/bundle/slot_highlight_front.png": {
+			"sha1": "85473e4c8ba76b99f9a0836c68bf545fdc75b037",
+			"size": 88,
+			"offset": 14104538,
+			"compressed": 84
 		},
 		"textures/gui/sprites/container/grindstone/error.png": {
 			"sha1": "d7a8450f43049f6c58c37aad4881d5a0c3f1fcdc",
@@ -786,11 +3012,71 @@
 			"offset": 14128535,
 			"compressed": 156
 		},
+		"textures/gui/sprites/container/stonecutter/recipe.png": {
+			"sha1": "932097ce4e6deb1ee2f3dabdd84e91aab201417b",
+			"size": 92,
+			"offset": 14129541,
+			"compressed": 89
+		},
+		"textures/gui/sprites/container/stonecutter/recipe_highlighted.png": {
+			"sha1": "a74366eaab2c9d04290f4b4f842fc452b30254b8",
+			"size": 92,
+			"offset": 14129758,
+			"compressed": 89
+		},
+		"textures/gui/sprites/container/stonecutter/recipe_selected.png": {
+			"sha1": "3c1b008d32882bacfd60e4c05fb0cc8e61218c51",
+			"size": 92,
+			"offset": 14129972,
+			"compressed": 89
+		},
+		"textures/gui/sprites/container/stonecutter/scroller_disabled.png": {
+			"sha1": "439d2fafc206be076294ee9f5789aa66c7fe515d",
+			"size": 87,
+			"offset": 14130389,
+			"compressed": 83
+		},
 		"textures/item/amethyst_shard.png": {
 			"sha1": "b0ec0f97d7372db539418f07628a8f419f350df1",
 			"size": 183,
 			"offset": 14360344,
 			"compressed": 179
+		},
+		"textures/item/black_bundle.png": {
+			"sha1": "c34086d0cda04a02f07c235d4bde10d98a5f2189",
+			"size": 203,
+			"offset": 14369464,
+			"compressed": 200
+		},
+		"textures/item/black_bundle_open_back.png": {
+			"sha1": "6d1b5e0069e740b82725c9a7397e16f590ecad67",
+			"size": 138,
+			"offset": 14369767,
+			"compressed": 135
+		},
+		"textures/item/black_bundle_open_front.png": {
+			"sha1": "34855e739d6fda4d403cd67f9ed4990c30e1ac75",
+			"size": 190,
+			"offset": 14370006,
+			"compressed": 185
+		},
+		"textures/item/blue_bundle.png": {
+			"sha1": "ff94a6cffaf35d87d4dafca016ef7e142f861a21",
+			"size": 203,
+			"offset": 14372670,
+			"compressed": 201
+		},
+		"textures/item/blue_bundle_open_back.png": {
+			"sha1": "e3602f8aeb77a8f21868b53f906650c1de3c81fa",
+			"size": 139,
+			"offset": 14372973,
+			"compressed": 137
+		},
+		"textures/item/blue_bundle_open_front.png": {
+			"sha1": "911a9ae7de607bedbb5800a2f1974a0f4995c266",
+			"size": 190,
+			"offset": 14373213,
+			"compressed": 186
 		},
 		"textures/item/bolt_armor_trim_smithing_template.png": {
 			"sha1": "368e38fb142c2fe8b15eecb0a043abb504db1523",
@@ -798,17 +3084,215 @@
 			"offset": 14375289,
 			"compressed": 222
 		},
+		"textures/item/breeze_rod.png": {
+			"sha1": "45fccccfc7a6b152dbd1feb8b1fd097adcdcf02a",
+			"size": 145,
+			"offset": 14378338,
+			"compressed": 144
+		},
+		"textures/item/brown_bundle.png": {
+			"sha1": "c8487afc45f6b1ddef9c59769c94bb3b2143eaf7",
+			"size": 203,
+			"offset": 14379756,
+			"compressed": 199
+		},
+		"textures/item/brown_bundle_open_back.png": {
+			"sha1": "bf34b75578c1a757431291deffb7df4d1ccc407f",
+			"size": 139,
+			"offset": 14380058,
+			"compressed": 137
+		},
+		"textures/item/brown_bundle_open_front.png": {
+			"sha1": "943bd3710104c1be68fc75b76468dbb5c4b45a19",
+			"size": 189,
+			"offset": 14380299,
+			"compressed": 186
+		},
+		"textures/item/bundle.png": {
+			"sha1": "058c1820201d0462c66d769af5b672a884dffe39",
+			"size": 203,
+			"offset": 14382552,
+			"compressed": 199
+		},
+		"textures/item/bundle_open_back.png": {
+			"sha1": "01ae24df5c2c9ef9bcbc36be10092856c621e0f2",
+			"size": 138,
+			"offset": 14382848,
+			"compressed": 137
+		},
+		"textures/item/bundle_open_front.png": {
+			"sha1": "8b7d4acb40ce181df71261995eccb1548abed54a",
+			"size": 190,
+			"offset": 14383083,
+			"compressed": 186
+		},
+		"textures/item/campfire.png": {
+			"sha1": "0b55b677b697d5c8bfcea8b608e5ca03cc2d4947",
+			"size": 231,
+			"offset": 14386048,
+			"compressed": 230
+		},
 		"textures/item/coast_armor_trim_smithing_template.png": {
 			"sha1": "b3151dc142e8b95086c3569385451682e42b1c25",
 			"size": 267,
 			"offset": 14413637,
 			"compressed": 267
 		},
+		"textures/item/copper_axe.png": {
+			"sha1": "6138bb70c491bd1c7142f1ad3f814085f3df9325",
+			"size": 178,
+			"offset": 14427566,
+			"compressed": 172
+		},
+		"textures/item/copper_boots.png": {
+			"sha1": "e801221714d64e5654f68dccefd7989049db24d2",
+			"size": 171,
+			"offset": 14427831,
+			"compressed": 172
+		},
+		"textures/item/copper_chestplate.png": {
+			"sha1": "377dc733fdd2baf87c3444aa59d9a449c70a04fa",
+			"size": 189,
+			"offset": 14428313,
+			"compressed": 184
+		},
+		"textures/item/copper_helmet.png": {
+			"sha1": "95dc21219f5cbd9b4871a9524b1c8136a69470a5",
+			"size": 160,
+			"offset": 14429130,
+			"compressed": 159
+		},
+		"textures/item/copper_hoe.png": {
+			"sha1": "f8bcc7f7c5cfc0798edc6161d0fa366a8e1fa3c3",
+			"size": 157,
+			"offset": 14429380,
+			"compressed": 157
+		},
+		"textures/item/copper_horse_armor.png": {
+			"sha1": "a736e012f70c60e5c1183cd103097141d59ef0f2",
+			"size": 184,
+			"offset": 14429636,
+			"compressed": 178
+		},
 		"textures/item/copper_ingot.png": {
 			"sha1": "d7379aca7f8c9d607942c74ecd6e1481127c8170",
 			"size": 196,
 			"offset": 14429907,
 			"compressed": 192
+		},
+		"textures/item/copper_leggings.png": {
+			"sha1": "0ff5124f3b652d3578aa8348ad58a5b87f9f632d",
+			"size": 177,
+			"offset": 14430458,
+			"compressed": 177
+		},
+		"textures/item/copper_nugget.png": {
+			"sha1": "cc34a59f5137206646913714c9974814152772f6",
+			"size": 138,
+			"offset": 14431021,
+			"compressed": 137
+		},
+		"textures/item/copper_pickaxe.png": {
+			"sha1": "e69b7bd313c7004b89fbc5ae88ee196f6a29f28c",
+			"size": 180,
+			"offset": 14431253,
+			"compressed": 174
+		},
+		"textures/item/copper_shovel.png": {
+			"sha1": "892926642a0bcb0a006a052eb04fed01078733d2",
+			"size": 158,
+			"offset": 14431521,
+			"compressed": 157
+		},
+		"textures/item/copper_spear.png": {
+			"sha1": "e74c876ea094b4f0355f78fc3d054b39d8b71e32",
+			"size": 204,
+			"offset": 14431771,
+			"compressed": 201
+		},
+		"textures/item/copper_spear_in_hand.png": {
+			"sha1": "5a4e36c78718114dcdee30b6f4a2c6a4bae16df0",
+			"size": 230,
+			"offset": 14432073,
+			"compressed": 227
+		},
+		"textures/item/copper_sword.png": {
+			"sha1": "30d0885bd34085f85ef97bf52871ddf98e22c17f",
+			"size": 194,
+			"offset": 14432393,
+			"compressed": 190
+		},
+		"textures/item/crossbow_arrow.png": {
+			"sha1": "11042500452a26038faf22946c1e7888c5751cde",
+			"size": 251,
+			"offset": 14434816,
+			"compressed": 249
+		},
+		"textures/item/crossbow_firework.png": {
+			"sha1": "79abe3418aeaa6a66f4b570a7b42056a96e8906c",
+			"size": 282,
+			"offset": 14435163,
+			"compressed": 282
+		},
+		"textures/item/crossbow_pulling_0.png": {
+			"sha1": "fc440a15d93e42faee47ab16aa2425a7cc5d9d83",
+			"size": 229,
+			"offset": 14435544,
+			"compressed": 226
+		},
+		"textures/item/crossbow_pulling_1.png": {
+			"sha1": "4b67824656c8fcf5c83951545fb26aebbb7f8d3f",
+			"size": 230,
+			"offset": 14435869,
+			"compressed": 227
+		},
+		"textures/item/crossbow_pulling_2.png": {
+			"sha1": "58541fb43d53d993b8229fe30c1b1486ab2a447f",
+			"size": 227,
+			"offset": 14436195,
+			"compressed": 225
+		},
+		"textures/item/crossbow_standby.png": {
+			"sha1": "73e8b6880b5c157699c01b6bd2edeb89e0f192e3",
+			"size": 228,
+			"offset": 14436517,
+			"compressed": 227
+		},
+		"textures/item/cyan_bundle.png": {
+			"sha1": "4be6ec68efc3c2cc43d73b62ed80b4d0ed3b2fd5",
+			"size": 203,
+			"offset": 14436836,
+			"compressed": 201
+		},
+		"textures/item/cyan_bundle_open_back.png": {
+			"sha1": "1520cb45a03d4c8b95b5baa9be6fd53073d764f3",
+			"size": 138,
+			"offset": 14437139,
+			"compressed": 135
+		},
+		"textures/item/cyan_bundle_open_front.png": {
+			"sha1": "0f8da2b89a48cdeb9ae6a61ada3b9d3945497f41",
+			"size": 191,
+			"offset": 14437377,
+			"compressed": 188
+		},
+		"textures/item/diamond_spear.png": {
+			"sha1": "f19c43bec58eaded30cb506b65261c9785546e30",
+			"size": 201,
+			"offset": 14444314,
+			"compressed": 197
+		},
+		"textures/item/diamond_spear_in_hand.png": {
+			"sha1": "e88fd950dd3e0cd6219d7c2642ce67a7fd3ecfc3",
+			"size": 227,
+			"offset": 14444613,
+			"compressed": 224
+		},
+		"textures/item/disc_fragment_5.png": {
+			"sha1": "23ce1c9f972216a4e44e5c39a0a5f66b98368279",
+			"size": 140,
+			"offset": 14445217,
+			"compressed": 137
 		},
 		"textures/item/dragon_breath.png": {
 			"sha1": "b040d3ec03e29d14934885274a1c37c6290a6152",
@@ -846,11 +3330,215 @@
 			"offset": 14456993,
 			"compressed": 208
 		},
+		"textures/item/golden_spear.png": {
+			"sha1": "1dfb50c69e8daafa29f5393b55099c6526ce4bbf",
+			"size": 201,
+			"offset": 14467421,
+			"compressed": 197
+		},
+		"textures/item/golden_spear_in_hand.png": {
+			"sha1": "a366acc66a787218771bdc3d1d9090fc2a59c347",
+			"size": 227,
+			"offset": 14467719,
+			"compressed": 225
+		},
+		"textures/item/gray_bundle.png": {
+			"sha1": "ddab27a3f6402bdb020e5d9cab6d1df375499d33",
+			"size": 203,
+			"offset": 14468320,
+			"compressed": 201
+		},
+		"textures/item/gray_bundle_open_back.png": {
+			"sha1": "d38c94aa17f703b6ddaea8193b5b48ed0e942a48",
+			"size": 138,
+			"offset": 14468623,
+			"compressed": 136
+		},
+		"textures/item/gray_bundle_open_front.png": {
+			"sha1": "476609e160efe71121cb7bbdba59533b2cfffd86",
+			"size": 190,
+			"offset": 14468862,
+			"compressed": 186
+		},
+		"textures/item/green_bundle.png": {
+			"sha1": "74f0258df9eeed7db0d56836ff2725bd774cbcfc",
+			"size": 203,
+			"offset": 14470307,
+			"compressed": 201
+		},
+		"textures/item/green_bundle_open_back.png": {
+			"sha1": "ed6a3e157d2e08d3f9cdc8aeea1e9826057e04f1",
+			"size": 138,
+			"offset": 14470611,
+			"compressed": 136
+		},
+		"textures/item/green_bundle_open_front.png": {
+			"sha1": "8b023177a2abbd4c147af639c0316681a9d51300",
+			"size": 191,
+			"offset": 14470851,
+			"compressed": 187
+		},
 		"textures/item/host_armor_trim_smithing_template.png": {
 			"sha1": "c76344721f556937f7648dc10b5d90cd1215f1ba",
 			"size": 203,
 			"offset": 14476593,
 			"compressed": 200
+		},
+		"textures/item/iron_spear.png": {
+			"sha1": "27e335486a78caee3c3ec1a074b95724bd3dfe95",
+			"size": 204,
+			"offset": 14482414,
+			"compressed": 201
+		},
+		"textures/item/iron_spear_in_hand.png": {
+			"sha1": "190d293e5ac2b2895685bddc3ab850aeb4dfc2b6",
+			"size": 230,
+			"offset": 14482714,
+			"compressed": 226
+		},
+		"textures/item/light_blue_bundle.png": {
+			"sha1": "d40ec3534342b1bba709c405c6046224d4a0c2eb",
+			"size": 203,
+			"offset": 14494709,
+			"compressed": 201
+		},
+		"textures/item/light_blue_bundle_open_back.png": {
+			"sha1": "05c38714c159acd1be815df47f6a757b8dbb4a80",
+			"size": 139,
+			"offset": 14495018,
+			"compressed": 137
+		},
+		"textures/item/light_blue_bundle_open_front.png": {
+			"sha1": "21f283aca84d7a0af0283c1b823ef012d810f247",
+			"size": 189,
+			"offset": 14495264,
+			"compressed": 186
+		},
+		"textures/item/light_gray_bundle.png": {
+			"sha1": "b84dbaa44677904df9be4ccec8ef848fd0c72083",
+			"size": 203,
+			"offset": 14496746,
+			"compressed": 202
+		},
+		"textures/item/light_gray_bundle_open_back.png": {
+			"sha1": "85aca76102800dba3b9cae36b498c8375650c3ad",
+			"size": 139,
+			"offset": 14497056,
+			"compressed": 137
+		},
+		"textures/item/light_gray_bundle_open_front.png": {
+			"sha1": "c617209286145f9d4279cfa8c12dbf47367e25cc",
+			"size": 187,
+			"offset": 14497302,
+			"compressed": 184
+		},
+		"textures/item/lime_bundle.png": {
+			"sha1": "0325ad9fa0bf413c7d077af5108f6400edb5bd0a",
+			"size": 203,
+			"offset": 14498757,
+			"compressed": 202
+		},
+		"textures/item/lime_bundle_open_back.png": {
+			"sha1": "f463a2df7e92a21143927b68cc95610b31fc86c1",
+			"size": 139,
+			"offset": 14499061,
+			"compressed": 136
+		},
+		"textures/item/lime_bundle_open_front.png": {
+			"sha1": "464ac2ddf1c9f1ab38e16dacc0a544405552c3f7",
+			"size": 189,
+			"offset": 14499300,
+			"compressed": 185
+		},
+		"textures/item/mace.png": {
+			"sha1": "57efb952565d65c8935ed68ed8839b20f6f93704",
+			"size": 200,
+			"offset": 14501265,
+			"compressed": 195
+		},
+		"textures/item/magenta_bundle.png": {
+			"sha1": "50fbfea7fb23bbbf19c1c81f015d6849a9c464c9",
+			"size": 203,
+			"offset": 14501555,
+			"compressed": 202
+		},
+		"textures/item/magenta_bundle_open_back.png": {
+			"sha1": "2667806eeb9fa1a39d865477bf1710bb0bd142b3",
+			"size": 139,
+			"offset": 14501862,
+			"compressed": 137
+		},
+		"textures/item/magenta_bundle_open_front.png": {
+			"sha1": "5cd38682a116f3d8283ed7d905218a714ae3c9c1",
+			"size": 190,
+			"offset": 14502105,
+			"compressed": 189
+		},
+		"textures/item/music_disc_5.png": {
+			"sha1": "e50e49b08eacbad1ceb3d26d85b22d8ba065831a",
+			"size": 204,
+			"offset": 14509828,
+			"compressed": 200
+		},
+		"textures/item/music_disc_bounce.png": {
+			"sha1": "5c2d5058a5c04205322e700657be69233d71ffc5",
+			"size": 218,
+			"offset": 14510395,
+			"compressed": 217
+		},
+		"textures/item/music_disc_creator.png": {
+			"sha1": "93457ad1ddb10b7e61767ab4c2b8119445d17222",
+			"size": 208,
+			"offset": 14511263,
+			"compressed": 207
+		},
+		"textures/item/music_disc_creator_music_box.png": {
+			"sha1": "b7256707f69f6f1a472fbbb1da9bf836c884f9e1",
+			"size": 200,
+			"offset": 14511579,
+			"compressed": 197
+		},
+		"textures/item/music_disc_flurry.png": {
+			"sha1": "f85ec89bcd0512b7b61d109a3937be1b58979411",
+			"size": 210,
+			"offset": 14512143,
+			"compressed": 207
+		},
+		"textures/item/music_disc_lava_chicken.png": {
+			"sha1": "98a64ba702e9dec323e2868c0319b19a4de16ade",
+			"size": 195,
+			"offset": 14512454,
+			"compressed": 192
+		},
+		"textures/item/music_disc_otherside.png": {
+			"sha1": "44983ebd8b59412f2fba26d5f752b0c78c27a197",
+			"size": 200,
+			"offset": 14513290,
+			"compressed": 200
+		},
+		"textures/item/music_disc_pigstep.png": {
+			"sha1": "9e5a3be1623a02b9356c089095e1aace7d4369e3",
+			"size": 197,
+			"offset": 14513589,
+			"compressed": 194
+		},
+		"textures/item/music_disc_precipice.png": {
+			"sha1": "45cc172067cd7c71f3bf37a8f19a9a55c2a9ec43",
+			"size": 232,
+			"offset": 14513884,
+			"compressed": 231
+		},
+		"textures/item/music_disc_relic.png": {
+			"sha1": "1b3753b220b6470ba80004ba270de6d7db8374a3",
+			"size": 210,
+			"offset": 14514212,
+			"compressed": 208
+		},
+		"textures/item/music_disc_tears.png": {
+			"sha1": "638857b3ac3782055e0c429760486cc22c944ba7",
+			"size": 185,
+			"offset": 14515003,
+			"compressed": 180
 		},
 		"textures/item/netherite_axe.png": {
 			"sha1": "cc56ee8429f70b2c189308d0854a6c20a8700409",
@@ -918,6 +3606,18 @@
 			"offset": 14521168,
 			"compressed": 160
 		},
+		"textures/item/netherite_spear.png": {
+			"sha1": "06085963791bbdef88ec831cc2ee4cdfa313c5da",
+			"size": 190,
+			"offset": 14521424,
+			"compressed": 185
+		},
+		"textures/item/netherite_spear_in_hand.png": {
+			"sha1": "4c10327ef81fe866e29c63000128f3f3d5028cdd",
+			"size": 215,
+			"offset": 14521713,
+			"compressed": 210
+		},
 		"textures/item/netherite_sword.png": {
 			"sha1": "0dae0f47ec0d7fc58ff71206b803d375ec7af326",
 			"size": 203,
@@ -930,11 +3630,101 @@
 			"offset": 14522334,
 			"compressed": 193
 		},
+		"textures/item/orange_bundle.png": {
+			"sha1": "cb0de02190fd3f1f4d43902111b22ec651a1fe95",
+			"size": 203,
+			"offset": 14525360,
+			"compressed": 202
+		},
+		"textures/item/orange_bundle_open_back.png": {
+			"sha1": "13db0c66df3c93ef8f02fcadd862b3a11b14a0b0",
+			"size": 139,
+			"offset": 14525666,
+			"compressed": 137
+		},
+		"textures/item/orange_bundle_open_front.png": {
+			"sha1": "47a4271115310b3e80af729f95a31bdabaa8ed5a",
+			"size": 187,
+			"offset": 14525908,
+			"compressed": 184
+		},
+		"textures/item/pink_bundle.png": {
+			"sha1": "ed0f31ea7c53a7150904d3cb3f711cb003f8755f",
+			"size": 203,
+			"offset": 14533535,
+			"compressed": 201
+		},
+		"textures/item/pink_bundle_open_back.png": {
+			"sha1": "60e6f3d2cc60d3ed3211f41f4a3402f3fcd4ea6b",
+			"size": 139,
+			"offset": 14533838,
+			"compressed": 138
+		},
+		"textures/item/pink_bundle_open_front.png": {
+			"sha1": "02d4d67b8fdf9681474b505c62037951b2279c83",
+			"size": 187,
+			"offset": 14534079,
+			"compressed": 185
+		},
+		"textures/item/purple_bundle.png": {
+			"sha1": "3999187781f2b9ec6d07cef847219396c97af46d",
+			"size": 203,
+			"offset": 14543521,
+			"compressed": 201
+		},
+		"textures/item/purple_bundle_open_back.png": {
+			"sha1": "129b31e8a74c79d3338dcb5b75f6f3273be16675",
+			"size": 139,
+			"offset": 14543826,
+			"compressed": 137
+		},
+		"textures/item/purple_bundle_open_front.png": {
+			"sha1": "6b53fcd8945349102222e1b667d87d874878327c",
+			"size": 191,
+			"offset": 14544068,
+			"compressed": 191
+		},
 		"textures/item/raiser_armor_trim_smithing_template.png": {
 			"sha1": "4f6bdd84705d0908ff09f12488c8db2cac57d13c",
 			"size": 215,
 			"offset": 14547271,
 			"compressed": 213
+		},
+		"textures/item/raw_copper.png": {
+			"sha1": "60a7e90680656b3b922ea45cee9400ed7abae1fc",
+			"size": 257,
+			"offset": 14547926,
+			"compressed": 257
+		},
+		"textures/item/raw_gold.png": {
+			"sha1": "d2dec7e0fc3628f925ddfda49417234f9f41e187",
+			"size": 203,
+			"offset": 14548272,
+			"compressed": 201
+		},
+		"textures/item/raw_iron.png": {
+			"sha1": "3b0c0323f5e6629ddc01759b94a3935b32cf68b2",
+			"size": 210,
+			"offset": 14548562,
+			"compressed": 208
+		},
+		"textures/item/red_bundle.png": {
+			"sha1": "d006e0c2ddb2889e2e3054ea7065d5142ce4236f",
+			"size": 203,
+			"offset": 14559672,
+			"compressed": 199
+		},
+		"textures/item/red_bundle_open_back.png": {
+			"sha1": "cb1f7fd4ead4b0f75ee54cf8b86ee27ac1ac2b64",
+			"size": 139,
+			"offset": 14559972,
+			"compressed": 136
+		},
+		"textures/item/red_bundle_open_front.png": {
+			"sha1": "62b5aeaedeb2d2568a0b79bca05a21e61341e09e",
+			"size": 191,
+			"offset": 14560210,
+			"compressed": 187
 		},
 		"textures/item/resin_brick.png": {
 			"sha1": "2f3dcd13d1c4cfc5fa60c6d176204b24a9199d1e",
@@ -960,6 +3750,12 @@
 			"offset": 14566190,
 			"compressed": 205
 		},
+		"textures/item/shulker_shell.png": {
+			"sha1": "7f33831fe2f2c982d9f7d1c46755986db46dcc7a",
+			"size": 188,
+			"offset": 14567680,
+			"compressed": 183
+		},
 		"textures/item/silence_armor_trim_smithing_template.png": {
 			"sha1": "6acdbf9ad76d655cc6d7ee99775aaba0652ad8e8",
 			"size": 254,
@@ -972,11 +3768,41 @@
 			"offset": 14571759,
 			"compressed": 205
 		},
+		"textures/item/spectral_arrow.png": {
+			"sha1": "3038610387d218276cf0135271e4982a1cf2ee72",
+			"size": 140,
+			"offset": 14573616,
+			"compressed": 138
+		},
 		"textures/item/spire_armor_trim_smithing_template.png": {
 			"sha1": "a307fe95b8a36d9f1926e8d7461c511a7efb8f39",
 			"size": 209,
 			"offset": 14574435,
 			"compressed": 207
+		},
+		"textures/item/spyglass.png": {
+			"sha1": "f5fa0ef1e0b2d101fb69968014d38905adc3d0b8",
+			"size": 206,
+			"offset": 14576460,
+			"compressed": 203
+		},
+		"textures/item/spyglass_model.png": {
+			"sha1": "69aa4e8255ff1acd7816f64e65507d4091d4f94e",
+			"size": 146,
+			"offset": 14576758,
+			"compressed": 145
+		},
+		"textures/item/stone_spear.png": {
+			"sha1": "914a47008e65c745b8c17b69d39a8a77a6c831c7",
+			"size": 195,
+			"offset": 14578531,
+			"compressed": 191
+		},
+		"textures/item/stone_spear_in_hand.png": {
+			"sha1": "071a72908e3c6f5529df353f27f5d4e4da41d24b",
+			"size": 223,
+			"offset": 14578822,
+			"compressed": 220
 		},
 		"textures/item/tide_armor_trim_smithing_template.png": {
 			"sha1": "9228554e29ee4ad1ecf4d8b625f8500eb85672aa",
@@ -989,6 +3815,24 @@
 			"size": 205,
 			"offset": 14585358,
 			"compressed": 203
+		},
+		"textures/item/trident.png": {
+			"sha1": "0c98364ccb7afabf1cbe83da599e6802357c26ec",
+			"size": 166,
+			"offset": 14586308,
+			"compressed": 166
+		},
+		"textures/item/turtle_helmet.png": {
+			"sha1": "6ca2d64732cdb29cc40ff9d19fd43fb5270cc966",
+			"size": 152,
+			"offset": 14587859,
+			"compressed": 151
+		},
+		"textures/item/turtle_scute.png": {
+			"sha1": "aaff6e5f7000cc29e524fbcd6c239252af2d7b87",
+			"size": 135,
+			"offset": 14588103,
+			"compressed": 134
 		},
 		"textures/item/vex_armor_trim_smithing_template.png": {
 			"sha1": "dd43b87e2776048ef4d74417b28290f4336cb82c",
@@ -1008,11 +3852,95 @@
 			"offset": 14592961,
 			"compressed": 214
 		},
+		"textures/item/white_bundle.png": {
+			"sha1": "e34f5fc17ea77f6065cc7841cd20f6d0bf1534af",
+			"size": 203,
+			"offset": 14594556,
+			"compressed": 199
+		},
+		"textures/item/white_bundle_open_back.png": {
+			"sha1": "1b09a9eab741931e6a28647bc4e2404786f7d3d5",
+			"size": 140,
+			"offset": 14594858,
+			"compressed": 139
+		},
+		"textures/item/white_bundle_open_front.png": {
+			"sha1": "9989262f65640c7fd61550b1992549365bea8be2",
+			"size": 186,
+			"offset": 14595101,
+			"compressed": 184
+		},
 		"textures/item/wild_armor_trim_smithing_template.png": {
 			"sha1": "b5233ada41bdcbb2304070c97176868261939309",
 			"size": 252,
 			"offset": 14596540,
 			"compressed": 251
+		},
+		"textures/item/wind_charge.png": {
+			"sha1": "7b7fbc1a37cb0a29df84a081eabc4c2b2d9c1d17",
+			"size": 191,
+			"offset": 14597163,
+			"compressed": 188
+		},
+		"textures/item/wooden_spear.png": {
+			"sha1": "f875cb8ce338c3ede8ddf2a79fee1b71d19d5f5b",
+			"size": 191,
+			"offset": 14600273,
+			"compressed": 187
+		},
+		"textures/item/wooden_spear_in_hand.png": {
+			"sha1": "78d9fcc1b87dfbff00e2bf46d4769def86a9651d",
+			"size": 215,
+			"offset": 14600561,
+			"compressed": 211
+		},
+		"textures/item/yellow_bundle.png": {
+			"sha1": "76833b260736ebf7d34f96650c4f67a9ece6575f",
+			"size": 203,
+			"offset": 14602129,
+			"compressed": 201
+		},
+		"textures/item/yellow_bundle_open_back.png": {
+			"sha1": "1dcbbb4164eaa78faf74fad6519e6a73cc363928",
+			"size": 139,
+			"offset": 14602434,
+			"compressed": 137
+		},
+		"textures/item/yellow_bundle_open_front.png": {
+			"sha1": "86b1653cc33fa06e7923833e3e04231248c450e3",
+			"size": 187,
+			"offset": 14602676,
+			"compressed": 185
+		},
+		"textures/misc/spyglass_scope.png": {
+			"sha1": "e9a47279b0afd4f497764abb45177c6b3a9646d8",
+			"size": 583,
+			"offset": 14664981,
+			"compressed": 359
+		},
+		"textures/mob_effect/infested.png": {
+			"sha1": "ac7ba9df502de6e317de814058829b645da2b469",
+			"size": 246,
+			"offset": 14693752,
+			"compressed": 244
+		},
+		"textures/mob_effect/oozing.png": {
+			"sha1": "fc4cfb0c66a0ae911192d38d2040de136659ac51",
+			"size": 194,
+			"offset": 14696574,
+			"compressed": 191
+		},
+		"textures/mob_effect/weaving.png": {
+			"sha1": "e99ce5d95bd7e048c9c5d885b6d9e32b46d1bd5b",
+			"size": 237,
+			"offset": 14700798,
+			"compressed": 235
+		},
+		"textures/mob_effect/wind_charged.png": {
+			"sha1": "ddee81111f1ffb0afb1c24aa713a809fd1c8cf13",
+			"size": 215,
+			"offset": 14701132,
+			"compressed": 211
 		},
 		"textures/palettes/trim/amethyst.png": {
 			"sha1": "10796396fafa3feac23f807c5183d23a705f4f2e",
@@ -1115,6 +4043,150 @@
 			"size": 68,
 			"offset": 14867871,
 			"compressed": 62
+		},
+		"textures/particle/big_smoke_0.png": {
+			"sha1": "3f9dc620d582a583e95cd4ed3fd4ddfefe7072b1",
+			"size": 113,
+			"offset": 14871401,
+			"compressed": 109
+		},
+		"textures/particle/big_smoke_1.png": {
+			"sha1": "7b0d55ee7124703d63305d5044b7ef48f28d495b",
+			"size": 121,
+			"offset": 14871606,
+			"compressed": 119
+		},
+		"textures/particle/big_smoke_10.png": {
+			"sha1": "19226de85a4074e52fdbc86a217b15fbc8591d4e",
+			"size": 108,
+			"offset": 14871822,
+			"compressed": 106
+		},
+		"textures/particle/big_smoke_11.png": {
+			"sha1": "926607891742a8578d317a3fc9cdba0cbcf7bb2a",
+			"size": 84,
+			"offset": 14872025,
+			"compressed": 80
+		},
+		"textures/particle/big_smoke_2.png": {
+			"sha1": "cba60c82f6c748312cb39ea9517292f0a1000ad1",
+			"size": 151,
+			"offset": 14872201,
+			"compressed": 145
+		},
+		"textures/particle/big_smoke_3.png": {
+			"sha1": "a776bc32160588411125d8c5f7b7bf7f9a84ad71",
+			"size": 151,
+			"offset": 14872442,
+			"compressed": 145
+		},
+		"textures/particle/big_smoke_4.png": {
+			"sha1": "deda49c80d039ecb49baa0a3d5165ac471f670d0",
+			"size": 160,
+			"offset": 14872683,
+			"compressed": 153
+		},
+		"textures/particle/big_smoke_5.png": {
+			"sha1": "bcb78352c3c5267d57638e7d223ef23e46765949",
+			"size": 141,
+			"offset": 14872932,
+			"compressed": 140
+		},
+		"textures/particle/big_smoke_6.png": {
+			"sha1": "4c6f6d46ddbfc1abbfad915994c705f1bf49c71e",
+			"size": 145,
+			"offset": 14873168,
+			"compressed": 138
+		},
+		"textures/particle/big_smoke_7.png": {
+			"sha1": "ba2c9d850ef3570db0f9b8e8329a1560cbb1c992",
+			"size": 134,
+			"offset": 14873402,
+			"compressed": 131
+		},
+		"textures/particle/big_smoke_8.png": {
+			"sha1": "c9557ea8a91a8250246c82e4ddeea7055142ce39",
+			"size": 123,
+			"offset": 14873629,
+			"compressed": 120
+		},
+		"textures/particle/big_smoke_9.png": {
+			"sha1": "8c137a909701df5a51704da526f68294fd0ea8b1",
+			"size": 112,
+			"offset": 14873845,
+			"compressed": 110
+		},
+		"textures/particle/gust_0.png": {
+			"sha1": "334bd41edeee06a7c3566b29ea4fc2767b654be9",
+			"size": 99,
+			"offset": 14895198,
+			"compressed": 92
+		},
+		"textures/particle/gust_1.png": {
+			"sha1": "7fe4e4b5cce1f89ab3758976208ab45228c5c82e",
+			"size": 144,
+			"offset": 14895381,
+			"compressed": 141
+		},
+		"textures/particle/gust_10.png": {
+			"sha1": "0ec15142b0e48f7f8dc62426f74de35d4003dd52",
+			"size": 117,
+			"offset": 14895614,
+			"compressed": 114
+		},
+		"textures/particle/gust_11.png": {
+			"sha1": "88b93ec343141bb1b4b2441289b10933a8c05ee7",
+			"size": 88,
+			"offset": 14895820,
+			"compressed": 83
+		},
+		"textures/particle/gust_2.png": {
+			"sha1": "b3812ef2b53cd086028d25330316c487e4f8ec41",
+			"size": 161,
+			"offset": 14895994,
+			"compressed": 158
+		},
+		"textures/particle/gust_3.png": {
+			"sha1": "2593db90c2ada113aacd616903946ff634db513b",
+			"size": 157,
+			"offset": 14896243,
+			"compressed": 156
+		},
+		"textures/particle/gust_4.png": {
+			"sha1": "ac0849fe9be5776987553e9411287d1afc83835d",
+			"size": 110,
+			"offset": 14896490,
+			"compressed": 106
+		},
+		"textures/particle/gust_5.png": {
+			"sha1": "557b9dcf4b94271adb3d2c76d8e4d8d428cc6ec3",
+			"size": 126,
+			"offset": 14896687,
+			"compressed": 124
+		},
+		"textures/particle/gust_6.png": {
+			"sha1": "3f3e18658e0a4c77509e970168aec24a0fd9e5b5",
+			"size": 157,
+			"offset": 14896902,
+			"compressed": 153
+		},
+		"textures/particle/gust_7.png": {
+			"sha1": "9e1a1fb319f6df1219bb39718d1ecaec8ec186c6",
+			"size": 172,
+			"offset": 14897146,
+			"compressed": 170
+		},
+		"textures/particle/gust_8.png": {
+			"sha1": "b684d75e7dc025a4a375573a97844534e51e5055",
+			"size": 181,
+			"offset": 14897407,
+			"compressed": 180
+		},
+		"textures/particle/gust_9.png": {
+			"sha1": "e4bd8247cd184deaf89f2ed156720d85c41ffea0",
+			"size": 164,
+			"offset": 14897678,
+			"compressed": 162
 		},
 		"textures/trims/entity/humanoid/bolt.png": {
 			"sha1": "4169ac0f15f8b592c610cad238147c4ecba87d1d",
@@ -1355,6 +4427,52 @@
 			"size": 90,
 			"offset": 14950014,
 			"compressed": 86
+		}
+	},
+	"music": {
+		"5": {
+			"sha1": "584ac8cfca1f68b5e1eb6d0c3554dd52f31bbec5",
+			"size": 1599985
+		},
+		"bounce": {
+			"sha1": "e107e8f61f480575f3e8c18ffb3d42bf0f0ed7e5",
+			"size": 1981684
+		},
+		"creator": {
+			"sha1": "1b62b6e66e47b1cf034ec3ac54bb7c6baff74780",
+			"size": 1641114
+		},
+		"creator_music_box": {
+			"sha1": "e1b4726cf75e5d6db25fc22204ceb83279f69498",
+			"size": 603797
+		},
+		"flurry": {
+			"sha1": "72de8fe781ed5367dd66d9253ac7e15cebe30f98",
+			"size": 1638080
+		},
+		"lava_chicken": {
+			"sha1": "3fad13f1e9f4fa6eedcab98ca691c6c112087b07",
+			"size": 1395430
+		},
+		"otherside": {
+			"sha1": "60f3cb6da0dedefb50015b883c98e32357134231",
+			"size": 1821594
+		},
+		"pigstep": {
+			"sha1": "12174a8a8332a4156d57d57f370932ad28789df0",
+			"size": 1457471
+		},
+		"precipice": {
+			"sha1": "043067183af1d374857b0210fc281535fcf64665",
+			"size": 2940492
+		},
+		"relic": {
+			"sha1": "180d3c12b20c806ad7da82a77c32238547f68214",
+			"size": 1970078
+		},
+		"tears": {
+			"sha1": "fcfacc37f008476785db7bd0b95d1e00836697c0",
+			"size": 1598285
 		}
 	}
 }

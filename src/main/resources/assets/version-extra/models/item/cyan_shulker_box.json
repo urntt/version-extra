@@ -1,0 +1,7 @@
+{
+	"parent": "version-extra:block/shulker_box_item",
+	"textures": {
+		"particle": "version-extra:block/cyan_shulker_box",
+		"box": "version-extra:entity/shulker/shulker_cyan"
+	}
+}

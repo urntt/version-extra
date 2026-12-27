@@ -2,6 +2,7 @@ package com.urntt.versionextra.shield;
 
 import com.google.common.collect.ImmutableSet;
 import com.urntt.versionextra.cooldown.Cooldowns;
+import com.urntt.versionextra.crossbow.CrossbowArrow;
 import com.urntt.versionextra.hand.Hands;
 import com.urntt.versionextra.hand.ItemUse;
 import com.urntt.versionextra.item.ExtraItems;
@@ -79,7 +80,7 @@ public final class ShieldBlocking {
 		blocked = false;
 		ItemStack shield = ItemUse.stack(player);
 		if (damage <= 0.0F || !isShield(shield) || shield.getMaxItemUseDuration() - ItemUse.remainingTicks(player) < DELAY_TICKS
-				|| source.isUnblockable() || UNBLOCKABLE.contains(source.damageType)) {
+				|| source.isUnblockable() || UNBLOCKABLE.contains(source.damageType) || goesThrough(source.getSourceOfDamage())) {
 			return Result.NOT_BLOCKED;
 		}
 		if (!isInFront(player, source)) {
@@ -96,6 +97,11 @@ public final class ShieldBlocking {
 			ExtraSounds.play(player, ExtraSounds.SHIELD_BREAK, BREAK_VOLUME, ExtraSounds.anyPitch(player));
 		}
 		return Result.BLOCKED;
+	}
+
+	/** Whether it is an arrow that goes through entities, which no shield stops. */
+	private static boolean goesThrough(final Entity attacker) {
+		return attacker instanceof CrossbowArrow && ((CrossbowArrow) attacker).versionextra$piercing() > 0;
 	}
 
 	private static boolean holdsAxe(final EntityLivingBase attacker) {

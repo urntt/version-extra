@@ -9,6 +9,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.urntt.versionextra.VersionExtraMod;
 import com.urntt.versionextra.block.ExtraBlockSounds;
+import com.urntt.versionextra.record.MusicDisc;
 import com.urntt.versionextra.sound.ExtraSounds;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -60,9 +61,11 @@ class NewerFilesTest {
 		}
 		Set<String> events = new TreeSet<>();
 		for (Map.Entry<String, JsonElement> event : own.entrySet()) {
+			if (event.getKey().startsWith("music_disc.")) {
+				continue;
+			}
 			events.add(event.getKey());
-			assertEquals(event.getKey().startsWith("block.") ? "block" : "player",
-					event.getValue().getAsJsonObject().get("category").getAsString(), event.getKey());
+			assertEquals(category(event.getKey()), event.getValue().getAsJsonObject().get("category").getAsString(), event.getKey());
 			for (JsonElement sound : event.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
 				assertTrue(sound.getAsJsonObject().get("name").getAsString().startsWith("minecraft:"), event.getKey());
 			}
@@ -74,11 +77,42 @@ class NewerFilesTest {
 			if (sound instanceof ExtraBlockSounds) {
 				played.add(((ExtraBlockSounds) sound).getBreakSound());
 				played.add(((ExtraBlockSounds) sound).getStepSound());
+				played.add(((ExtraBlockSounds) sound).getPlaceSound());
 			} else {
 				played.add((String) sound);
 			}
 		}
 		assertEquals(events.stream().map(event -> VersionExtraMod.MOD_ID + ":" + event).collect(Collectors.toSet()), played);
+	}
+
+	/** Jukeboxes play exactly the music that the mod can get, without having it all in memory. */
+	@Test
+	void everyDiscHasItsMusic() throws IOException {
+		JsonObject own;
+		try (Reader reader = new InputStreamReader(NewerFilesTest.class.getResourceAsStream("/assets/version-extra/sounds.json"),
+				StandardCharsets.UTF_8)) {
+			own = new JsonParser().parse(reader).getAsJsonObject();
+		}
+		Set<String> songs = new TreeSet<>();
+		for (MusicDisc disc : MusicDisc.values()) {
+			songs.add(disc.song());
+			NewerFile music = this.files.music(disc.song());
+			assertTrue(music.path().equals("sounds/records/" + disc.song() + ".ogg") && music.size() < 3_000_000 && !music.isInJar(), music.path());
+			assertEquals("{\"category\":\"record\",\"sounds\":[{\"name\":\"version-extra:records/" + disc.song() + "\",\"stream\":true}]}",
+					own.get(disc.sound()).toString());
+		}
+		assertEquals(songs, new TreeSet<>(this.files.songs()));
+	}
+
+	/** The volume slider that the newer game's code chooses for {@code event}. */
+	private static String category(final String event) {
+		if (event.equals("ui.stonecutter.select_recipe")) {
+			return "master";
+		}
+		if (event.equals("entity.wind_charge.throw")) {
+			return "neutral";
+		}
+		return event.startsWith("block.") || event.startsWith("ui.") || event.endsWith(".wind_burst") ? "block" : "player";
 	}
 
 	/** The patterns on shields are made from those on 1.8.9's banners. */

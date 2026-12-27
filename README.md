@@ -26,7 +26,32 @@ Everything works as in Minecraft 26.4.1 unless noted. World generation stays 1.8
 | Netherite horse armor | Diamond horse armor, upgraded in the same way | Protects a horse better than diamond |
 | Armor trims | Armor with a template and a material, in a smithing table | 18 patterns in 11 colors, on the armor that you wear and on its icon |
 | Smithing templates | Creative mode and commands only. Seven diamonds and a block copy most of them | Needed for each upgrade and each trim |
-| Ancient debris, amethyst shard, copper ingot, resin brick | Creative mode and commands only | Debris becomes scrap, the others are colors for trims |
+| Copper nugget, tools, armor, and horse armor | Like those of iron, with copper ingots. The horse armor only in creative mode and with commands | Between stone and iron. Armor can have trims |
+| Raw iron and gold, and blocks of them | Iron and gold ore drop them, more with Fortune; the ores themselves only with Silk Touch. Nine make a block | Smelt them like the ores. Raw copper is only there in creative mode and with commands |
+| Concrete | Four sand, four gravel, and a dye make eight blocks of powder, which water turns into concrete | Colorful blocks in 16 colors |
+| Glazed terracotta | Smelt stained clay | Patterns in 16 colors that turn with you when you place them. Pistons only push it |
+| Block of amethyst, buds, and clusters | A block from four shards. Budding amethyst only in creative mode and with commands | Budding amethyst grows clusters, which drop four shards each. Amethyst chimes under steps and arrows |
+| Tinted glass | Four amethyst shards around glass make two | You see through it, but it lets no light pass |
+| Barrel | Six planks and two wooden slabs | Holds as much as a chest and opens below other blocks |
+| Observer | Six cobblestone, two redstone, and nether quartz | Gives a redstone signal when the block before it changes |
+| Blast furnace and smoker | A furnace with five iron ingots and three stone, or with four logs | Twice as fast as a furnace, the one for ores and metal, the other for food |
+| Campfire | Three sticks around coal above three logs | Cooks four pieces of food without fuel, and smokes. It hurts who stands on it |
+| Stonecutter | An iron ingot above three stone | Cuts stone into slabs, stairs, and walls without waste |
+| Bundle | String above leather. Dyes color it | Holds a stack's worth of different items in one slot. Click with it to pick things up, choose one with the wheel, use it to drop them |
+| Shulker box | Two shulker shells, which are only there in creative mode and with commands, and a chest. Dyes color it | Holds as much as a chest and keeps everything when it breaks |
+| Spyglass | An amethyst shard above two copper ingots | Hold right-click to look far away |
+| Turtle shell | Five turtle scutes, which are only there in creative mode and with commands | A helmet that gives you ten more seconds of air under water |
+| Potion of the turtle master | An awkward potion with a turtle shell. Redstone, glowstone dust, and gunpowder work as with others | You are slow, but well protected, for 20 seconds |
+| Spectral arrow | An arrow between four glowstone dust makes two | Hurts like other arrows. With version for 1.8.9, it makes the target glow for 10 seconds |
+| Music discs | Pigstep, otherside, 5, Relic, Creator, Creator (Music Box), Precipice, Tears, Lava Chicken, Bounce, and Flurry. A ghast killed with its own fireball drops Tears, a small zombie riding a chicken drops Lava Chicken, and nine disc fragments make 5. Fragments and the others are only there in creative mode and with commands | Play in a jukebox. The first time you play one, its music is fetched (see below) |
+| Wind charge | A breeze rod, which is only there in creative mode and with commands, makes four | Bursts where it hits and throws everyone around away, almost without hurting. Throw it at your feet to jump high. It also moves wooden doors, trapdoors, fence gates, levers, and buttons |
+| Potions of wind charging, weaving, oozing, and infestation | An awkward potion with a breeze rod, a cobweb, a slime block, or stone | Whoever dies leaves a burst of wind, cobwebs, or two slimes behind; the last lets silverfish out when you are hurt |
+| Spears | Two sticks and wood, cobblestone, copper, iron, gold, or diamond at an angle. The one of netherite in a smithing table. Copper is only there in creative mode and with commands | Left-click stabs everyone in a line, from 2 to 4.5 blocks away. Hold right-click to hold it out while you run or ride: the faster you are, the harder it hits, and it throws others off their mounts |
+| Crossbow | Three sticks, two strings, an iron ingot, and a tripwire hook | Hold right-click to load it, then click to shoot at any time. With version for 1.8.9, it also shoots firework rockets from the offhand |
+| Trident | Creative mode and commands only | Hits hard, and almost as hard from afar: hold right-click and let go to throw it, and pick it up again |
+| Mace | A heavy core above a breeze rod, which are both only there in creative mode and with commands | Slow, but hits the harder the deeper you fall, pushes everyone around away, and saves you from the fall |
+| Enchantments for them | Enchanting tables and books. Wind Burst only in creative mode and with commands | Lunge for spears; Quick Charge, Multishot, and Piercing for crossbows; Loyalty, Riptide, Channeling, and Impaling for tridents; Density, Breach, and Wind Burst for maces |
+| Ancient debris, amethyst shard, copper ingot, resin brick | Creative mode and commands only; shards also from clusters | Debris becomes scrap. Shards and copper make the things above, and all but debris are colors for trims |
 | Dragon's breath | Creative mode and commands only | With version for 1.8.9, it turns splash potions into lingering ones |
 
 1.8.9 has no offhand, so you block with a shield in the main hand. If you also install [version for 1.8.9](https://github.com/urntt/version-forge), its offhand holds shields and totems, and you glide with its poses and camera. Netherite then also has the damage, the toughness, and the sound of the newer game, as far as that mod is set to it.
@@ -44,8 +69,9 @@ Without this mod, such a world still opens in 1.8.9, but what is below 0 and abo
 The content uses sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
-2. Otherwise, the mod asks when the game starts whether it may download them from Mojang's servers. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the mod's entry in the mod list at any time.
-3. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod. Everything else works the same.
+2. Otherwise, the mod asks when the game starts whether it may download them from Mojang's servers. That is about two megabytes; the whole game is not downloaded. You are asked once, and you can open the same screen from the mod's entry in the mod list at any time.
+3. The music of the newer discs has up to three megabytes each. It is only copied or downloaded when a jukebox near you plays the disc for the first time, and never downloaded if you declined.
+4. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod. The newer discs are silent. Everything else works the same.
 
 The files are kept in `newer-assets` in the game's folder, which this mod shares with version for 1.8.9. Delete that folder to remove them and to be asked again. Servers do not need any of this.
 
@@ -120,7 +146,32 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 下界合金马铠 | 用同样的方法升级钻石马铠 | 比钻石马铠更能保护马 |
 | 盔甲纹饰 | 在锻造台里放上盔甲、模板和材料 | 18 种花纹，11 种颜色，穿在身上和物品图标上都看得到 |
 | 锻造模板 | 只能在创造模式里或用命令得到。大多数可以用七颗钻石和一个方块复制 | 每次升级和每次加纹饰都要用 |
-| 远古残骸、紫水晶碎片、铜锭、树脂砖 | 只能在创造模式里或用命令得到 | 残骸用来烧炼碎片，其余的是纹饰的颜色 |
+| 铜粒、铜工具、铜盔甲、铜马铠 | 用铜锭，形状和铁的一样。马铠只能在创造模式里或用命令得到 | 比石头好，比铁差。盔甲能加纹饰 |
+| 粗铁、粗金和它们的块 | 铁矿和金矿会掉落，时运能多掉，精准采集才掉矿石。九个合成一块 | 和矿石一样烧成锭。粗铜只能在创造模式里或用命令得到 |
+| 混凝土 | 四块沙子、四块沙砾和一份染料合成八块粉末，粉末碰到水变成混凝土 | 16 种颜色的鲜艳方块 |
+| 带釉陶瓦 | 烧炼染色陶瓦 | 16 种花纹，方向随你怎样放。活塞只能推，不能拉 |
+| 紫水晶块、紫晶芽、紫水晶簇 | 四个碎片合成一块。紫水晶母岩只能在创造模式里或用命令得到 | 母岩会长出紫水晶簇，每个掉落四个碎片。踩上去、被箭射中会叮当响 |
+| 遮光玻璃 | 玻璃周围放四个紫水晶碎片，合成两块 | 看得穿，但不透光 |
+| 木桶 | 六块木板和两个木台阶 | 和箱子装得一样多，上面压着方块也能打开 |
+| 侦测器 | 六块圆石、两份红石和一个下界石英 | 前面的方块一变，就发出红石信号 |
+| 高炉和烟熏炉 | 熔炉加五个铁锭和三块石头，或者加四块原木 | 比熔炉快一倍，一个烧矿石和金属，一个烤食物 |
+| 营火 | 三根木棍围着煤炭，下面三块原木 | 不用燃料就能烤四份食物，会冒烟。踩上去会受伤 |
+| 切石机 | 三块石头上面放一个铁锭 | 把石头切成台阶、楼梯和墙，不浪费 |
+| 收纳袋 | 皮革上面放一根线。能用染料染色 | 一格里装下一组杂物。拿着它点击就能装东西，用滚轮选一种，使用它会把东西倒出来 |
+| 潜影盒 | 两个潜影壳和一个箱子。潜影壳只能在创造模式里或用命令得到。能用染料染色 | 和箱子装得一样多，挖掉以后东西还在里面 |
+| 望远镜 | 两个铜锭上面放一个紫水晶碎片 | 按住右键看远处 |
+| 海龟壳 | 五个海龟鳞甲。鳞甲只能在创造模式里或用命令得到 | 戴在头上，在水下能多呼吸 10 秒 |
+| 神龟药水 | 粗制的药水加海龟壳。红石、荧石粉和火药的作用和别的药水一样 | 20 秒内走得很慢，但很耐打 |
+| 光灵箭 | 一支箭周围放四份荧石粉，合成两支 | 和普通的箭伤害一样。配合 1.8.9 版 version，会让目标发光 10 秒 |
+| 音乐唱片 | Pigstep、otherside、5、Relic、Creator、Creator（八音盒）、Precipice、Tears、Lava Chicken、Bounce 和 Flurry。用恶魂自己的火球打死它会掉落 Tears，骑着鸡的小僵尸会掉落 Lava Chicken，九个唱片残片合成 5。残片和其余的唱片只能在创造模式里或用命令得到 | 放进唱片机播放。第一次播放某一张时才去取它的音乐（见下文） |
+| 风弹 | 一根旋风棒做四个。旋风棒只能在创造模式里或用命令得到 | 打到哪里就在哪里炸开一阵风，把周围的人推飞，几乎不疼。朝脚下扔可以跳得很高。还能推动木门、活板门、栅栏门、拉杆和按钮 |
+| 蓄风、盘丝、渗浆和虫蚀药水 | 粗制的药水加旋风棒、蜘蛛网、黏液块或石头 | 死的时候留下一阵风、蜘蛛网或两只史莱姆；最后一种会在受伤时钻出蠹虫 |
+| 矛 | 两根木棍和木板、圆石、铜、铁、金或钻石，斜着放。下界合金矛在锻造台里升级。铜只能在创造模式里或用命令得到 | 左键刺中一条线上的所有人，距离 2 到 4.5 格。按住右键端着它跑或骑着冲：越快打得越狠，还能把别人撞下坐骑 |
+| 弩 | 三根木棍、两根线、一个铁锭和一个绊线钩 | 按住右键装填，之后随时点一下就射。配合 1.8.9 版 version，还能射出副手里的烟花火箭 |
+| 三叉戟 | 只能在创造模式里或用命令得到 | 近战很疼，扔出去差不多一样疼：按住右键再松开就扔出去，之后可以捡回来 |
+| 重锤 | 旋风棒上面放一个沉重核心，两样都只能在创造模式里或用命令得到 | 打得慢，但你落得越深打得越狠，会推开周围的人，而且你自己不会摔伤 |
+| 这些武器的附魔 | 附魔台和附魔书。风爆只能在创造模式里或用命令得到 | 矛有突进；弩有快速装填、多重射击和穿透；三叉戟有忠诚、激流、引雷和穿刺；重锤有致密、破甲和风爆 |
+| 远古残骸、紫水晶碎片、铜锭、树脂砖 | 只能在创造模式里或用命令得到，碎片也能从紫水晶簇得到 | 残骸用来烧炼碎片。碎片和铜用来做上面的东西，除残骸外都是纹饰的颜色 |
 | 龙息 | 只能在创造模式里或用命令得到 | 配合 1.8.9 版 version，把喷溅药水变成滞留药水 |
 
 1.8.9 没有副手，所以用主手里的盾牌格挡。如果同时安装 [1.8.9 版 version](https://github.com/urntt/version-forge)，它的副手可以拿盾牌和图腾，滑翔时也会用上它的姿态和视角。下界合金也会有新版本的伤害、韧性和音效，看那个模组怎样设置。
@@ -138,8 +189,9 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 这些内容用到了 1.8.9 没有的 26.4.1 音效和材质。它们属于 Mojang，所以本模组不包含它们，而是这样取得：
 
 1. 如果某个启动器已经在你的电脑上安装了 Minecraft 26.4.1，本模组会在游戏启动时从那里复制这些文件。官方启动器可以，其他把文件以同样方式放在游戏文件旁边的启动器也可以。
-2. 否则，本模组会在游戏启动时询问能不能从 Mojang 的服务器下载。总共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从模组列表里本模组的条目打开同一个界面。
-3. 没有这些文件时，你听到的是 1.8.9 里相近的音效，看到的是为本模组画的简单材质。其他一切都一样。
+2. 否则，本模组会在游戏启动时询问能不能从 Mojang 的服务器下载。总共约 2 MB，不会下载整个游戏。只会问一次，之后随时可以从模组列表里本模组的条目打开同一个界面。
+3. 新唱片的音乐每张最多 3 MB，只在你附近的唱片机第一次播放那张唱片时才复制或下载；如果你拒绝过下载，就不会下载。
+4. 没有这些文件时，你听到的是 1.8.9 里相近的音效，看到的是为本模组画的简单材质，新唱片没有声音。其他一切都一样。
 
 文件保存在游戏文件夹里的 `newer-assets`，和 1.8.9 版 version 共用。删除这个文件夹就能移除它们，并会重新询问。服务器不需要这些文件。
 

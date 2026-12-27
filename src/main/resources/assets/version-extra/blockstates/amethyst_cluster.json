@@ -1,0 +1,30 @@
+{
+	"variants": {
+		"facing=down": {
+			"model": "version-extra:amethyst_cluster",
+			"x": 180
+		},
+		"facing=up": {
+			"model": "version-extra:amethyst_cluster"
+		},
+		"facing=north": {
+			"model": "version-extra:amethyst_cluster",
+			"x": 90
+		},
+		"facing=south": {
+			"model": "version-extra:amethyst_cluster",
+			"x": 90,
+			"y": 180
+		},
+		"facing=west": {
+			"model": "version-extra:amethyst_cluster",
+			"x": 90,
+			"y": 270
+		},
+		"facing=east": {
+			"model": "version-extra:amethyst_cluster",
+			"x": 90,
+			"y": 90
+		}
+	}
+}

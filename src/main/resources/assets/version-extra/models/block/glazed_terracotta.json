@@ -1,0 +1,40 @@
+{
+	"textures": {
+		"particle": "#pattern"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"down": {
+					"texture": "#pattern",
+					"cullface": "down"
+				},
+				"up": {
+					"texture": "#pattern",
+					"cullface": "up"
+				},
+				"north": {
+					"texture": "#pattern",
+					"cullface": "north",
+					"rotation": 90
+				},
+				"south": {
+					"texture": "#pattern",
+					"cullface": "south",
+					"rotation": 270
+				},
+				"west": {
+					"texture": "#pattern",
+					"cullface": "west"
+				},
+				"east": {
+					"texture": "#pattern",
+					"cullface": "east",
+					"rotation": 180
+				}
+			}
+		}
+	]
+}

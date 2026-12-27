@@ -2,6 +2,7 @@ package com.urntt.versionextra.gametest;
 
 import static com.urntt.versionextra.gametest.ClientGameTestContext.LOGGER;
 import static com.urntt.versionextra.gametest.ClientGameTestContext.check;
+import static com.urntt.versionextra.gametest.Crafting.craft;
 import static com.urntt.versionextra.gametest.TestWorld.GROUND;
 import static com.urntt.versionextra.gametest.TestWorld.player;
 import static com.urntt.versionextra.gametest.TestWorld.world;
@@ -25,12 +26,9 @@ import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.entity.projectile.EntityWitherSkull;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemBanner;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.potion.Potion;
@@ -105,20 +103,6 @@ final class VersionExtraShieldGameTest implements ClientGameTest {
 		LOGGER.info("The tooltip of a shield: {}", tooltip);
 		check(tooltip.size() == 3 && tooltip.get(1).contains("White Pale") && tooltip.get(2).contains("White Lozenge"),
 				"the shield should list its patterns, but says " + tooltip);
-	}
-
-	/** What the items make in a crafting table that they fill from the top left, or {@code null}. */
-	static ItemStack craft(final MinecraftServer server, final ItemStack... stacks) {
-		InventoryCrafting grid = new InventoryCrafting(new Container() {
-			@Override
-			public boolean canInteractWith(final EntityPlayer player) {
-				return true;
-			}
-		}, 3, 3);
-		for (int slot = 0; slot < stacks.length; slot++) {
-			grid.setInventorySlotContents(slot, stacks[slot]);
-		}
-		return CraftingManager.getInstance().findMatchingRecipe(grid, world(server));
 	}
 
 	private static ItemStack banner(final EnumDyeColor color, final String pattern, final EnumDyeColor patternColor) {

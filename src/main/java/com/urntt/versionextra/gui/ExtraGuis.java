@@ -3,6 +3,7 @@ package com.urntt.versionextra.gui;
 import com.urntt.versionextra.VersionExtraMod;
 import com.urntt.versionextra.grindstone.ContainerGrindstone;
 import com.urntt.versionextra.smithing.ContainerSmithing;
+import com.urntt.versionextra.stonecutter.ContainerStonecutter;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.util.BlockPos;
@@ -13,6 +14,7 @@ import net.minecraftforge.fml.common.network.IGuiHandler;
 public final class ExtraGuis implements IGuiHandler {
 	public static final int GRINDSTONE = 0;
 	public static final int SMITHING_TABLE = 1;
+	public static final int STONECUTTER = 2;
 
 	public static void open(final EntityPlayer player, final int id, final BlockPos pos) {
 		player.openGui(VersionExtraMod.instance, id, player.worldObj, pos.getX(), pos.getY(), pos.getZ());
@@ -26,6 +28,8 @@ public final class ExtraGuis implements IGuiHandler {
 				return new ContainerGrindstone(player.inventory, pos);
 			case SMITHING_TABLE:
 				return new ContainerSmithing(player.inventory, pos);
+			case STONECUTTER:
+				return new ContainerStonecutter(player.inventory, pos);
 			default:
 				return null;
 		}

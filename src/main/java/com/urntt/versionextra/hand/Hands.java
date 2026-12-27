@@ -4,6 +4,8 @@ import com.urntt.versionextra.VersionExtraMod;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import org.apache.logging.log4j.LogManager;
 
 /** What is in the hands of players. Vanilla only has one hand; urntt/version-forge gives players who have both mods a second one. */
@@ -50,6 +52,16 @@ public class Hands {
 		return false;
 	}
 
+	/** Whether {@code player} swings the offhand, or swung it last. */
+	public boolean swingsOffhand(final EntityPlayer player) {
+		return false;
+	}
+
+	/** What is in the hand that {@code player} swings, or swung last. */
+	public ItemStack swung(final EntityPlayer player) {
+		return player.inventory.getCurrentItem();
+	}
+
 	/** What is in the hand with which {@code player} uses an item. */
 	public ItemStack used(final EntityPlayer player) {
 		return player.inventory.getCurrentItem();
@@ -65,9 +77,25 @@ public class Hands {
 		return false;
 	}
 
+	/** Whether that is the offhand of {@code player}. */
+	public final boolean drawsOffhand(final EntityPlayer player) {
+		return this.drawsLeft() != this.isLeftHanded(player);
+	}
+
 	/** How long {@code player} still uses the item in the hand that is being drawn. */
 	public int drawnUseCount(final EntityPlayer player) {
 		return ItemUse.remainingTicks(player);
+	}
+
+	/** How far the hand that is being drawn swings, from 0 to 1. */
+	@SideOnly(Side.CLIENT)
+	public float drawnSwing(final EntityPlayer player, final float partialTicks) {
+		return player.getSwingProgress(partialTicks);
+	}
+
+	/** Whether {@code player} swings the left hand. */
+	public final boolean swingsLeft(final EntityPlayer player) {
+		return this.swingsOffhand(player) != this.isLeftHanded(player);
 	}
 
 	/** Whether the item that {@code player} uses is in the left hand. */

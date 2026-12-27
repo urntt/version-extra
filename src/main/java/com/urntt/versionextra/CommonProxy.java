@@ -4,6 +4,8 @@ import com.urntt.versionextra.height.HeightRange;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.BlockPos;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 /** What only happens on one side: nothing on a dedicated server. */
@@ -33,6 +35,10 @@ public class CommonProxy {
 		return null;
 	}
 
+	/** Shows a puff of a campfire's smoke; {@code isGoingOut} if someone puts it out. */
+	public void showCampfireSmoke(final World world, final BlockPos pos, final boolean isSignal, final boolean isGoingOut) {
+	}
+
 	/** Called on a network thread when the server lets the player not use {@code item} for {@code ticks}. */
 	public void startCooldown(final Item item, final int ticks) {
 	}
@@ -43,5 +49,21 @@ public class CommonProxy {
 
 	/** Called on a network thread when a totem saved an entity. */
 	public void showTotem(final int entityId) {
+	}
+
+	/** Called on a network thread when wind burst at {@code center}. */
+	public void showGusts(final Vec3 center, final boolean areMany) {
+	}
+
+	/** Called on a network thread when a mace raised dust from the block at {@code ground}. */
+	public void showSmash(final BlockPos ground) {
+	}
+
+	/** Called on a network thread when the spear that an entity holds out hit something. */
+	public void showSpearHit(final int entityId) {
+	}
+
+	/** Called on a network thread when an explosion adds {@code push} to the player's motion. */
+	public void pushPlayer(final Vec3 push) {
 	}
 }

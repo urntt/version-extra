@@ -21,7 +21,12 @@ public final class ExtraNetwork {
 		CHANNEL.registerMessage(CooldownMessage.Handler.class, CooldownMessage.class, number++, Side.CLIENT);
 		CHANNEL.registerMessage(BrokenItemMessage.Handler.class, BrokenItemMessage.class, number++, Side.CLIENT);
 		CHANNEL.registerMessage(TotemMessage.Handler.class, TotemMessage.class, number++, Side.CLIENT);
+		CHANNEL.registerMessage(WindMessage.Handler.class, WindMessage.class, number++, Side.CLIENT);
+		CHANNEL.registerMessage(SmashMessage.Handler.class, SmashMessage.class, number++, Side.CLIENT);
 		CHANNEL.registerMessage(StartGlideMessage.Handler.class, StartGlideMessage.class, number++, Side.SERVER);
+		CHANNEL.registerMessage(ChooseInBundleMessage.Handler.class, ChooseInBundleMessage.class, number++, Side.SERVER);
+		CHANNEL.registerMessage(SpearHitMessage.Handler.class, SpearHitMessage.class, number++, Side.CLIENT);
+		CHANNEL.registerMessage(StabMessage.Handler.class, StabMessage.class, number++, Side.SERVER);
 	}
 
 	public static void send(final EntityPlayerMP player, final IMessage message) {

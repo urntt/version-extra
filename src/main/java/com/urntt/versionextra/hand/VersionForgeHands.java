@@ -7,6 +7,8 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 /**
  * The hands that urntt/version-forge gives players. This mod is built without it, so its methods are looked up by name;
@@ -25,10 +27,13 @@ final class VersionForgeHands extends Hands {
 	private final MethodHandle set;
 	private final MethodHandle inUse;
 	private final MethodHandle usesOffhand;
+	private final MethodHandle swingsOffhand;
+	private final MethodHandle swung;
 	/** Without a client, nobody asks. */
 	private final MethodHandle isLeftHanded;
 	private final MethodHandle isLeft;
 	private final MethodHandle useCount;
+	private final MethodHandle swing;
 
 	/** @throws ReflectiveOperationException if the other mod is an unknown version of it */
 	VersionForgeHands() throws ReflectiveOperationException {
@@ -39,11 +44,15 @@ final class VersionForgeHands extends Hands {
 		// A mixin of the other mod adds this one to players.
 		this.usesOffhand = MethodHandles.publicLookup().findVirtual(Class.forName(TWO_HANDED_PLAYER), "version$usesOffhand",
 				MethodType.methodType(boolean.class)).asType(ASKS_PLAYER);
+		this.swingsOffhand = MethodHandles.publicLookup().findVirtual(Class.forName(TWO_HANDED_PLAYER), "version$swingsOffhand",
+				MethodType.methodType(boolean.class)).asType(ASKS_PLAYER);
+		this.swung = find(OFFHAND, "swung", STACK_OF_PLAYER);
 		boolean isClient = FMLCommonHandler.instance().getSide().isClient();
 		this.isLeftHanded = isClient ? find(CLIENT_HANDS, "isLeftHanded", MethodType.methodType(boolean.class, EntityLivingBase.class))
 				.asType(ASKS_PLAYER) : null;
 		this.isLeft = isClient ? find(DRAWN_HAND, "isLeft", MethodType.methodType(boolean.class)) : null;
 		this.useCount = isClient ? find(DRAWN_HAND, "useCount", MethodType.methodType(int.class, EntityPlayer.class)) : null;
+		this.swing = isClient ? find(DRAWN_HAND, "swing", MethodType.methodType(float.class, EntityPlayer.class, float.class)) : null;
 	}
 
 	private static MethodHandle find(final String owner, final String name, final MethodType type) throws ReflectiveOperationException {
@@ -87,6 +96,24 @@ final class VersionForgeHands extends Hands {
 	}
 
 	@Override
+	public boolean swingsOffhand(final EntityPlayer player) {
+		try {
+			return (boolean) this.swingsOffhand.invokeExact(player);
+		} catch (Throwable e) {
+			throw failed(e);
+		}
+	}
+
+	@Override
+	public ItemStack swung(final EntityPlayer player) {
+		try {
+			return (ItemStack) this.swung.invokeExact(player);
+		} catch (Throwable e) {
+			throw failed(e);
+		}
+	}
+
+	@Override
 	public ItemStack used(final EntityPlayer player) {
 		try {
 			return (ItemStack) this.inUse.invokeExact(player);
@@ -117,6 +144,16 @@ final class VersionForgeHands extends Hands {
 	public int drawnUseCount(final EntityPlayer player) {
 		try {
 			return (int) this.useCount.invokeExact(player);
+		} catch (Throwable e) {
+			throw failed(e);
+		}
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public float drawnSwing(final EntityPlayer player, final float partialTicks) {
+		try {
+			return (float) this.swing.invokeExact(player, partialTicks);
 		} catch (Throwable e) {
 			throw failed(e);
 		}

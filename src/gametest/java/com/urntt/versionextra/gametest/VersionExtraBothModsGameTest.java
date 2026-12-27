@@ -86,20 +86,20 @@ final class VersionExtraBothModsGameTest implements ClientGameTest {
 		}
 	}
 
-	/** Shows the names of sounds, or not. */
-	private static void showSubtitles(final ClientGameTestContext context, final int value) {
+	/** Sets an option of the other mod. */
+	static void setOption(final ClientGameTestContext context, final String option, final int value) {
 		context.runOnClient(client -> {
 			try {
 				Class<?> options = Class.forName(PACKAGE + "client.option.NewerOption");
 				Object config = Class.forName(PACKAGE + "client.ClientProxy").getMethod("config").invoke(null);
-				config.getClass().getMethod("setOption", options, int.class).invoke(config, options.getField("SUBTITLES").get(null), value);
+				config.getClass().getMethod("setOption", options, int.class).invoke(config, options.getField(option).get(null), value);
 			} catch (ReflectiveOperationException e) {
 				throw new AssertionError(e);
 			}
 		});
 	}
 
-	private static void hold(final ClientGameTestContext context, final ItemStack main, final ItemStack offhand) {
+	static void hold(final ClientGameTestContext context, final ItemStack main, final ItemStack offhand) {
 		context.releaseKey(settings -> settings.keyBindUseItem);
 		TestWorld.waitForAnswer(context, 3);
 		context.runOnServer(server -> {
@@ -139,7 +139,7 @@ final class VersionExtraBothModsGameTest implements ClientGameTest {
 	}
 
 	private static void checkShield(final ClientGameTestContext context) {
-		showSubtitles(context, 1);
+		setOption(context, "SUBTITLES", 1);
 		hold(context, new ItemStack(Items.stick), new ItemStack(ExtraItems.SHIELD));
 		use(context);
 		context.runOnClient(client -> {
@@ -158,7 +158,7 @@ final class VersionExtraBothModsGameTest implements ClientGameTest {
 		check(worn == 1 + (int) HIT, "the shield should wear by " + (1 + (int) HIT) + ", not " + worn);
 		check(context.computeOnClient(client -> client.thePlayer.isUsingItem()), "and stay up");
 		context.takeScreenshot("version-extra-shield-offhand");
-		showSubtitles(context, 0);
+		setOption(context, "SUBTITLES", 0);
 	}
 
 	/** The main hand's item is used first, but a sword leaves blocking to a shield. */

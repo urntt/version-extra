@@ -3,6 +3,7 @@ package com.urntt.versionextra.client.shield;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.urntt.versionextra.VersionExtraMod;
+import com.urntt.versionextra.client.item.DrawnItem;
 import com.urntt.versionextra.client.item.ItemModels;
 import com.urntt.versionextra.hand.Hands;
 import com.urntt.versionextra.shield.ShieldDecoration;
@@ -39,21 +40,9 @@ public final class ShieldModels {
 	private static final int MOST_PATTERNS = 16;
 	private static final int MOST_MODELS = 256;
 
-	/** Whether the shield that is being drawn is held up. */
-	private static boolean isBlocking;
-
 	private final Map<EnumBannerPattern, TextureAtlasSprite> patterns = new EnumMap<>(EnumBannerPattern.class);
 	private final Cache<String, ShieldModel> models = CacheBuilder.newBuilder().maximumSize(MOST_MODELS).build();
 	private TextureMap textures;
-
-	/** Called before {@code holder}'s item is drawn. */
-	public static void startHolder(final EntityLivingBase holder) {
-		isBlocking = holder instanceof EntityPlayer && Hands.get().drawnUseCount((EntityPlayer) holder) > 0;
-	}
-
-	public static void endHolder() {
-		isBlocking = false;
-	}
 
 	/** What a glint is drawn on for an item that is drawn as {@code model}. */
 	public static IBakedModel glint(final IBakedModel model) {
@@ -85,7 +74,7 @@ public final class ShieldModels {
 	private ShieldModel of(final ItemStack stack) {
 		EnumDyeColor color = ShieldDecoration.color(stack);
 		NBTTagList layers = ShieldDecoration.patterns(stack);
-		boolean blocking = isBlocking;
+		boolean blocking = isBlocking(DrawnItem.holder());
 		String key = color + " " + blocking + " " + layers;
 		ShieldModel model = this.models.getIfPresent(key);
 		if (model == null) {
@@ -93,6 +82,11 @@ public final class ShieldModels {
 			this.models.put(key, model);
 		}
 		return model;
+	}
+
+	/** Whether {@code holder} holds up the shield that is being drawn. */
+	private static boolean isBlocking(final EntityLivingBase holder) {
+		return holder instanceof EntityPlayer && Hands.get().drawnUseCount((EntityPlayer) holder) > 0;
 	}
 
 	private ShieldModel make(final EnumDyeColor color, final NBTTagList layers, final boolean blocking) {

@@ -7,24 +7,18 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
 
 /** Covers items in the interface that the player cannot use yet, less and less from the top ({@code itemCooldown}). */
 public final class CooldownOverlay {
 	private static final int SIZE = 16;
 	private static final int COLOR = 0x7FFFFFFF;
 
-	private static float partialTicks;
-
-	@SubscribeEvent
-	public void onFrame(final TickEvent.RenderTickEvent event) {
-		partialTicks = event.renderTickTime;
+	private CooldownOverlay() {
 	}
 
 	public static void draw(final ItemStack stack, final int x, final int y) {
 		EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
-		float remaining = player == null || stack == null ? 0.0F : Cooldowns.remaining(player, stack.getItem(), partialTicks);
+		float remaining = player == null || stack == null ? 0.0F : Cooldowns.remaining(player, stack.getItem(), FrameTime.partialTicks());
 		if (remaining <= 0.0F) {
 			return;
 		}

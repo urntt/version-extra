@@ -1,6 +1,7 @@
 package com.urntt.versionextra.mixin.glide;
 
 import com.urntt.versionextra.glide.Gliding;
+import com.urntt.versionextra.trident.SpinAttack;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.play.client.C03PacketPlayer;
@@ -27,10 +28,10 @@ public abstract class GlideConnectionMixin {
 	@Shadow
 	private int floatingTickCount;
 
-	/** Nobody is kicked for gliding. */
+	/** Nobody is kicked for gliding, nor for being thrown by a trident. */
 	@Inject(method = "processPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;isFlightAllowed()Z"))
 	private void versionextra$mayGlide(final C03PacketPlayer packet, final CallbackInfo ci) {
-		if (Gliding.isGliding(this.playerEntity)) {
+		if (Gliding.isGliding(this.playerEntity) || SpinAttack.isActive(this.playerEntity)) {
 			this.floatingTickCount = 0;
 		}
 	}

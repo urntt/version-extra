@@ -90,6 +90,214 @@ Forge keeps no statistics of mods' items in 1.8.9, so how often the content was 
 - **Different.** Only vanilla's armor and netherite can have trims, since the patterns do not fit to other mods' shapes. Until 26.4.1's pictures are there, each pattern is a simple drawing.
 - **Measured.** The pictures of two trims pixel by pixel, their order on a player with four pieces of armor, enchanted and not, the icons with every material, and the lines of the tooltip with their colors.
 
+## Copper
+
+- **26.4.1** (`ToolMaterial.COPPER`, `ArmorMaterials.COPPER`, `Items`): tools last for 190 uses, dig with a speed of 5 whatever stone digs, and hurt as much as stone's. Armor has 2, 4, 3, and 1 points from the head down, lasts for 121 to 176 damage, and can have trims. Horse armor gives 4 points. Nine nuggets are an ingot, and a furnace makes a nugget of a tool, a piece of armor, or horse armor.
+- **Here.** `copper/Copper`, and `horse/HorseArmor` for what horses wear.
+- **Different.** The enchantability of 13 and 8 is 26.4.1's, but hoes cannot be enchanted in 1.8.9. The horse armor's texture is recolored from 1.8.9's diamond one, since 26.4.1's fits another model of a horse. The only block of copper is that of raw copper.
+- **Measured.** Every recipe, the numbers of the tools and the armor, what a pickaxe digs, the points of horse armor on a horse, and which textures are drawn.
+
+## Raw Ores
+
+- **26.4.1** (the loot tables of iron and gold ore): both ores drop one raw piece, up to four times as much with Fortune, as coal does, and themselves with Silk Touch. A furnace makes ingots of raw ores and of the ores. Nine raw pieces are a block, which needs the ore's pickaxe.
+- **Here.** `ore/RawOres` changes what the two ores drop when they break, also in explosions. This is always so and has no setting.
+- **Different.** 1.8.9's maps lack the color of raw iron, so its block has that of sand. Raw copper has no ore that drops it.
+- **Measured.** What mined ores drop with and without Silk Touch, 2.2 pieces on average in 3,000 tries with Fortune III, and what each pickaxe gets of the blocks.
+
+## Concrete and Glazed Terracotta
+
+- **26.4.1** (`ConcretePowderBlock`, `GlazedTerracottaBlock`): powder falls like sand, and becomes concrete when water touches it anywhere but from below, or when it falls into water. The pattern of glazed terracotta turns with the player who places it. Pistons push it but do not pull it, and slime blocks leave it where it is.
+- **Here.** `concrete` and `block/BlockGlazedTerracotta`; `mixin/piston/PushOnlyMixin` for the pistons.
+- **Different.** Concrete and powder are one block each, whose color is the metadata, like 1.8.9's wool. Resting powder does not let dust fall from it.
+- **Measured.** All recipes, water on every side, powder that falls 5 and 70 blocks deep into water and ends at its surface, the four directions, and what pistons with and without a slime block do.
+
+## Amethyst
+
+- **26.4.1** (`BuddingAmethystBlock`, `AmethystClusterBlock`, `AmethystBlock`, `Entity.walkingStepSound`):
+  - In every fifth random tick, budding amethyst makes something grow on one of its sides: from nothing to a small, a medium, and a large bud, and to a cluster. They shine with 1, 2, 4, and 5.
+  - A cluster drops four shards for a pickaxe, more with Fortune, and two otherwise. Buds only drop with Silk Touch, budding amethyst never.
+  - Everything that flies makes amethyst chime. So do steps, once a second at the most and louder the longer one walks.
+- **Here.** `amethyst`; `projectile/BlockHits` tells blocks what hit them, and `mixin/amethyst/StepChimeMixin` counts the steps.
+- **Different.** Buds only grow into air, not into water, which 1.8.9 cannot keep in a block with something else.
+- **Measured.** How long each stage takes on average, the shapes on all six sides as numbers from 26.4.1's own classes, the drops, 8.8 shards on average with Fortune III, each kind of projectile, and when a walking player hears chimes, and how loud.
+
+## Tinted Glass
+
+- **26.4.1** (`TintedGlassBlock`): one can look through it, no light passes, and it drops without Silk Touch.
+- **Here.** `block/BlockTintedGlass`.
+- **Measured.** The light below it, from the sky and from glowstone, next to that below glass; and a torch on it.
+
+## Barrel
+
+- **26.4.1** (`BarrelBlock`, `BarrelBlockEntity`): it holds as much as a chest, opens to the side of the player who places it, and also with a block above it. It looks open while someone looks into it, except for spectators.
+- **Here.** `barrel`; its window is a chest's.
+- **Measured.** The six directions, the window, when it opens and closes and what one hears then, someone who is gone without closing it, spectators, and what is left of it after saving and breaking.
+
+## Observer
+
+- **26.4.1** (`ObserverBlock`): when the block before it changes, it gives a signal for 2 ticks behind it, 2 ticks later. One that a piston has moved does as well.
+- **Here.** `observer/BlockObserver`. 1.8.9 only tells blocks of changes that matter to redstone and plants, so `Observers` tells observers about all others, called where a chunk changes a block (`mixin/observer`).
+- **Different.** 1.8.9 calculates some shapes when it draws them, such as where fences and wires connect, and keeps the notes of note blocks apart from the block. Observers do not see these.
+- **Measured.** The signal tick by tick for a plant that grows, one that grows twice at once, one that stays, and one that is gone; changes at the other five sides and further away; what is powered; chains; moved ones; and how redstone wire connects.
+
+## Blast Furnace and Smoker
+
+- **26.4.1** (`AbstractFurnaceBlockEntity`, `BlastFurnaceMenu`, `SmokerMenu`): they take 100 ticks for an item instead of 200, and fuel lasts half as long. The blast furnace takes ores and what is made of metal, the smoker food.
+- **Here.** `furnace/TileEntityFastFurnace`. What a furnace does with an item comes from 1.8.9's recipes, also those of other mods, and `FastFurnace` decides what each of the two takes: ores by their names in Forge's dictionary.
+- **Different.** The blast furnace is made with stone, because 1.8.9 lacks smooth stone. A burning one is the same block with another state, so nothing that is in it moves when the fire goes out.
+- **Measured.** Which of all items of the game each takes, the ticks for one and two items and what is left of the coal, how the progress falls without fuel, which slots hoppers reach, comparators, saving, shift-clicks, and smoke and sounds.
+
+## Campfire
+
+- **26.4.1** (`CampfireBlock`, `CampfireBlockEntity`): four pieces of food cook on it without fuel for 600 ticks each, and then fall down. They give no experience. It is lit when it is placed, goes out by water and shovels, and starts again with flint and steel, fire charges, and burning projectiles. It hurts who stands on it by 1, breaks into two charcoal, and its smoke rises for 80 to 129 ticks, or for 280 to 329 with hay below.
+- **Here.** `campfire` for both sides, `client/campfire` for the food and the smoke.
+- **Different.** It cannot stand in water, which 1.8.9 cannot keep in a block with something else: a water bucket puts it out and is empty then. Bees do not exist.
+- **Measured.** What lights it and puts it out, dispensers, burning and other arrows, the food tick by tick, the damage and that nobody burns, the drops, where the food is drawn, and how long the smoke lasts.
+
+## Stonecutter
+
+- **26.4.1** (`StonecutterBlock`, `StonecutterMenu`, `StonecutterScreen`): it makes one of several results out of one block, two in the case of slabs, and shows them as buttons.
+- **Here.** `stonecutter/Stonecutting` lists the recipes of 26.4.1 whose blocks 1.8.9 has, in the order in which 26.4.1 shows them.
+- **Measured.** Every block of the game with its results, the window with clicks beside and on the buttons, shift-clicks with a full inventory, and that both sides agree.
+
+## Bundle
+
+- **26.4.1** (`BundleItem`, `BundleContents`, `BundleMouseActions`, `ClientBundleTooltip`):
+  - A bundle holds what weighs as much as one stack. An item weighs as much as it takes of its own stack, and a bundle a sixteenth more than what is in it. Shulker boxes do not go in.
+  - With a bundle at the mouse, the left button takes what is in a slot, and the right one puts the last stack down. With something at the mouse, the left button puts it into a bundle, and without anything, the right one takes the last stack out. The wheel chooses another stack.
+  - Whoever uses it drops its stacks, the second after 10 ticks and one every 2 ticks from then on.
+  - Its tooltip shows what is in it, at most twelve stacks, and how full it is. So does the bar below the icon, which is red once it is full. What is in a burning bundle falls out.
+- **Here.** `bundle/BundleClicks`, called by `mixin/bundle/BundleClickMixin` on both sides, `bundle/BundleChoice` for the wheel, and `client/bundle` for the tooltip and the icon. 1.8.9's tooltips only have lines of text, so empty lines keep the space free.
+- **Different.** 1.8.9 calls it a drag when the mouse is let go over the slot where it was pressed with something at it, which 26.4.1 treats as a click; with a bundle at the mouse, this mod does so too. The number of items used is not counted.
+- **Measured.** Every click above on both sides with its sounds, the weight of pearls, tools, and bundles in bundles, crafting results, the wheel and when a choice ends, which stacks the tooltip shows, the bar's width and color, the order in which stacks fall out, and burning bundles.
+
+## Shulker Boxes
+
+- **26.4.1** (`ShulkerBoxBlock`, `ShulkerBoxBlockEntity`, `ShulkerBoxMenu`):
+  - A box holds as much as a chest and keeps it when it breaks: by hand, in explosions, and by pistons. In creative mode, only a box with something in it drops. The item lists five stacks and counts the others. One in fire lets everything fall out.
+  - Its lid is away from the block that it was placed at. It takes 10 ticks to open by half a block, pushes whoever is in the way, and is solid. It does not open if a block is in the way.
+  - Hoppers fill and empty it, dispensers place it, but nothing puts a box into a box.
+  - All colors can be dyed into each other, and a cauldron washes the color off.
+- **Here.** `shulker`. What is in the item is 1.8.9's `BlockEntityTag`, which the game itself puts into a placed block. 1.8.9 only looks at a block's shape in its own place and above it, so `OpenBoxes` adds the lids that go to other sides.
+- **Different.** 1.8.9 has no shulkers, so shells are only there in creative mode and with commands. Washing is not counted.
+- **Measured.** The six directions, everything that breaks it, both hoppers, dispensers above the ground and in the air, the piston, the lid tick by tick on both sides, a pig that is pushed to six sides and what the lid is to other things there, spectators, clicks in the window, the tooltip, and where the lid is drawn.
+
+## Spyglass
+
+- **26.4.1** (`SpyglassItem`, `AbstractClientPlayer.getFieldOfViewModifier`, `MouseHandler.turnPlayer`, `Hud.extractSpyglassOverlay`, `PlayerItemInHandLayer.renderItemHeldToEye`, `HumanoidModel.poseRightArm`):
+  - For at most 1,200 ticks, one sees through it at a tenth of the field of view, and the mouse turns the player an eighth as far. A round picture grows to 1.125 of the shorter side of the screen, black is around it, and the hands and a pumpkin on the head are not drawn. Spell swirls within 3 blocks are not drawn either.
+  - All of this is only so in first person. Others see the player hold it to the eye, with the arm at the height of the head.
+- **Here.** `spyglass` for both sides, `client/spyglass` for the rest. In hands it has the newer game's shape, elsewhere a flat icon (`client/item/HeldShapes`).
+- **Different.** The view follows 1.8.9's way of changing the field of view, half of the way in each tick. OptiFine's zoom key still works on top.
+- **Measured.** The recipe, the field of view and how far a movement of the mouse turns the player before, during, and after, the picture's size, the hands, swirls 2 and 4 blocks away, sounds, where the item is in each view and at the eyes of others, and the arms for several directions of the head.
+
+## Turtle Shell
+
+- **26.4.1** (`Player.turtleHelmetTick`, `ArmorMaterials.TURTLE_SCUTE`): a helmet of five scutes with 2 points that lasts for 275 damage. Whoever wears it out of the water has Water Breathing for 200 ticks, without swirls, which runs out under water.
+- **Here.** `turtle/ItemTurtleHelmet`.
+- **Different.** 1.8.9 has no turtles, so scutes are only there in creative mode and with commands.
+- **Measured.** The recipe and the numbers, the effect on land and tick by tick under water, that the player only holds their breath afterwards, and the armor's texture.
+
+## Potion of the Turtle Master
+
+- **26.4.1** (`Potions`, `PotionBrewing`): an awkward potion with a turtle shell gives Slowness IV and Resistance III for 400 ticks, for 800 with redstone, and Slowness VI and Resistance IV for 400 with glowstone dust.
+- **Here.** `potion/ExtraPotion`. It is 1.8.9's own potion item, and three bits of the metadata that 1.8.9 does not use tell which potion it is.
+- **Different.** Redstone and glowstone dust can take each other's place, as in all of 1.8.9's potions. Thrown potions last as long as others, as in 26.4.1.
+- **Measured.** Every step of brewing and that no other item changes the potion, what it does to who drinks it, its tooltip in both languages, and the six kinds in the creative inventory.
+
+## Spectral Arrow
+
+- **26.4.1** (`SpectralArrow`): whoever it hurts glows for 200 ticks. It flies and hurts like a plain arrow, and leaves swirls in the air. Infinity does not spare it.
+- **Here.** `arrow`. Bows shoot the first arrows of the offhand or the inventory, whichever kind they are.
+- **Different.** 1.8.9 has no glowing. With version for 1.8.9, targets glow as far as that mod is set to it; without it, the arrow is only a yellow one.
+- **Measured.** What a bow shoots, uses up, and lets others pick up in each mode and with Infinity, its speed, damage, and enchantments next to a plain arrow, the hit, the swirls in the air and in the ground, dispensers, and saving.
+
+## Music Discs
+
+- **26.4.1** (`JukeboxSongs`, `JukeboxPlayable`): eleven discs that 1.8.9 lacks, each with a comparator signal of its own. A ghast that is killed with its own fireball drops Tears, a small zombie that rides a chicken drops Lava Chicken when a player killed it, and nine fragments make the disc 5. The others lie in chests.
+- **Here.** `record`. The discs are 1.8.9's own kind, so jukeboxes, hoppers, and other mods treat them as such. The music has up to three megabytes for each disc. Because of that, `client/assets/DiscMusic` only gets it when a jukebox is about to play it for the first time, and shows above the hotbar that it does so. If the player declined downloads and 26.4.1 is not installed, the jukebox stays silent and says why.
+- **Different.** Nothing new lies in chests, so nine of the discs and the fragments are only there in creative mode and with commands. 26.4.1's jukebox also takes discs from hoppers, gives a signal while it plays, lets go of notes, and plays several discs one after the other. 1.8.9's does not, with new and old discs.
+- **Measured.** The signal of every disc, the recipe, both ways to get a disc from a mob and those that give none, the texts in both languages, the search for the music with each answer, a disc that is taken out meanwhile, and that the jukebox plays the file afterwards.
+
+## Wind Charge
+
+- **26.4.1** (`WindChargeItem`, `AbstractWindCharge`, `WindCharge`, `ServerExplosion`):
+  - A breeze rod makes four. A thrown one flies on straight, at 1.5 blocks per tick plus the movement of the player, who then has to wait for 10 ticks. Dispensers shoot them too.
+  - It hurts whom it hits by 1, and bursts there or at the block it hits. The burst reaches 2.4 blocks and pushes everyone away from its center: 1.22 times what an explosion does, less with the distance, behind walls, and with Blast Protection. It pushes no items, armor stands, and riders.
+  - The burst presses buttons, moves levers, and opens and closes wooden doors, trapdoors, and fence gates that have no power. It breaks nothing.
+  - A player whom it pushed only falls as deep as from where that happened.
+  - Hit by hand after 5 ticks, it flies where the player looks and gets faster in each tick.
+- **Here.** `wind`. `WindBurst` calculates the push and what happens to blocks, and `SoftFalls` keeps with the player from where they fall. The gusts are particles of the mod's own (`client/wind/Gust`).
+- **Different.** There are no breezes in 1.8.9, so breeze rods are only there in creative mode and with commands. Copper doors and trapdoors, candles, and bells do not exist in 1.8.9 either.
+- **Measured.** The throw while standing, walking, and jumping; the waiting; the flight through air and water; who is hurt, pushed, and gets angry; the push at five distances within 0.00001 of the formula, with armor and through grass and a wall; every block above, with and without power; a hit by hand; a throw at the ground, which lifts the player as high as the push leads to; a fall of ten blocks after a burst; dispensers and saving; the texture, the number of gusts, and the sounds.
+
+## Potions of Wind Charging, Weaving, Oozing, and Infestation
+
+- **26.4.1** (`Potions`, `WindChargedMobEffect`, `WeavingMobEffect`, `OozingMobEffect`, `InfestedMobEffect`): an awkward potion with a breeze rod, a cobweb, a slime block, or stone. Each effect lasts for 3 minutes, and neither redstone nor glowstone dust changes the potions.
+  - Wind Charged: a burst of wind that reaches 6 to 10 blocks when the body disappears.
+  - Weaving: two or three cobwebs on the ground around the body, for mobs only with the game rule `mobGriefing`. Whoever has it gets through cobwebs with a half instead of a quarter of the speed, and falls through them with a quarter instead of a twentieth.
+  - Oozing: two slimes of the middle size, fewer when 24 are near already (the game rule `maxEntityCramming`). Slimes cannot have it.
+  - Infested: each hit lets one or two silverfish out with a chance of 10 %. Silverfish cannot have it.
+- **Here.** `potion/ExtraPotion` and `effect`. The effects have the numbers 36 to 39, as in 26.4.1.
+- **Different.** The swirls around whoever has an effect are 1.8.9's, where 26.4.1 has particles of its own for these four. A player who comes back before their body is gone leaves everything behind at that moment.
+- **Measured.** All steps of brewing and that nothing else changes the potions, the names in both languages, the pictures in the inventory, 40 deaths with each of the first three effects, the slimes with 0 to 30 others around, 600 hits on someone infested, the way through a cobweb, who cannot have an effect, a creeper that explodes, and players who come back at once and later.
+
+## Mace and Heavy Core
+
+- **26.4.1** (`MaceItem`, `Items.MACE`, `HeavyCoreBlock`):
+  - A heavy core above a breeze rod makes a mace. It has 6 damage at 0.6 attacks a second, 500 uses, and breeze rods repair it. The core is a block half as wide as others.
+  - Whoever falls more than 1.5 blocks and does not glide hits harder: by 4 for each of the first three blocks, by 2 for each of the next five, and by 1 for each further one.
+  - Such a hit ends the fall, which then only counts from there. Everyone within 3.5 blocks of the target is pushed away, twice as hard after more than 5 blocks. Dust of the ground rises around the target, and again where the player lands.
+  - Density adds 0.5 for each block and level. Breach lets armor take 15 % less for each level. Wind Burst throws the player up again, and is not offered by enchanting tables. A mace also takes Smite, Bane of Arthropods, and Fire Aspect from books, and at most one of Density, Breach, Smite, and Bane of Arthropods.
+- **Here.** `mace`. `Smash` has the numbers of the hit, `Breach` works however the armor is calculated, also with version for 1.8.9's armor.
+- **Different.** There are no trial chambers in 1.8.9, so heavy cores and Wind Burst are only there in creative mode and with commands. 1.8.9 has no attack cooldown; with that of version for 1.8.9, the mace is as slow as in 26.4.1.
+- **Measured.** The damage after falls of 0 to 20 blocks, with and without Density, with critical hits, and with armor against each level of Breach; whom a hit pushes, how far, and who is left out; how high each level of Wind Burst throws the player and that they land unhurt; the sounds, the dust, what tables, books, and villagers offer, the shape of the core, and where the mace is in each view.
+
+## Crossbow
+
+- **26.4.1** (`CrossbowItem`, `ProjectileWeaponItem`, `AbstractArrow`, `FireworkRocketEntity`):
+  - It is made of three sticks, two strings, an iron ingot, and a tripwire hook, and lasts for 465 uses. An arrow wears it by 1, a rocket by 3.
+  - Holding right-click for 25 ticks loads an arrow, or a firework rocket from the other hand. The next click shoots, without waiting. Until then the item keeps what it is loaded with, and its tooltip says so.
+  - An arrow flies at 3.15 blocks a tick and is always critical. A rocket flies straight on at 1.6, and bursts at whom it hits, or at a block if it has stars. It hurts everyone within 5 blocks it can see by up to 5, and 2 more for each star.
+  - Quick Charge saves 5 ticks for each level. Multishot shoots two more, 10 degrees to each side, which cost nothing and which only players in creative mode can pick up. Piercing lets an arrow go through one more for each level, and does not go together with Multishot.
+- **Here.** `crossbow`. `PiercingFlight` finds everyone on the way of an arrow, of whom 1.8.9 only hits one in each tick.
+- **Different.** 1.8.9 has no offhand, so rockets are only loaded with that of version for 1.8.9. Arrows hurt as 1.8.9's do at this speed, whose critical ones add a random part.
+- **Measured.** The recipe, how long each level takes to load and what is used up in each mode, the directions, speeds, and starting points of one and of three shots, the wear, who is hit by an arrow with each level and what happens at a block behind, arrows that hurt nobody, rockets with and without stars, saving, the enchantments, the sounds, the tooltip, the pictures and places in each view, and the arms.
+
+## Trident
+
+- **26.4.1** (`TridentItem`, `ThrownTrident`, `LivingEntity.checkAutoSpinAttack`):
+  - It has 9 damage at 1.1 attacks a second and 250 uses, and nothing repairs it but another trident.
+  - After right-click was held for 10 ticks, letting go throws it at 2.5 blocks a tick. It hurts the first one it hits by 8 and falls down there. Water hardly slows it down. Only its owner can pick it up, for a minute.
+  - Loyalty brings it back once it hit something, also through walls, the faster the higher the level. Channeling calls lightning onto whom it hits, in a thunderstorm and under the sky. Impaling adds 2.5 for each level against what lives in water.
+  - Riptide throws the player instead of the trident, in water or rain only. For 20 ticks they hit the first one they touch by 8, and lie as low as someone who glides. It does not go together with Loyalty and Channeling.
+- **Here.** `trident`. `EntityTrident` flies by itself, but is an arrow for whatever asks. `SpinAttack` moves the player on their own client and on the server.
+- **Different.** 1.8.9 has no drowned, so tridents are only there in creative mode and with commands. Of what lives in water, it only has squids and guardians. Riptide does not swim as version for 1.8.9 does. In the offhand, the spin uses the enchantments of the main hand's item.
+- **Measured.** Stabs at each kind of creature, the throw and the flight through air and water, whom it hurts and where it falls, who can pick it up and when it is gone, the way back at each level on both sides, lightning in every weather, saving, how far each level of Riptide throws the player from the ground and in the air, whom the spin hits and what ends it, the shape and the places in each view, the arms, and the whirl.
+
+## Spears
+
+- **26.4.1** (`Items`, `Item.Properties.spear`, `PiercingWeapon`, `KineticWeapon`, `AttackRange`, `Player.stabAttack`):
+  - There are seven, of two sticks and the material at an angle, and of netherite in a smithing table. They have 1 to 5 damage and as many uses as tools of their material.
+  - *A stab* with left-click hits everyone in a line that is an eighth of a block wider to each side than they are, from 2 to 4.5 blocks away, to 6.5 in creative mode, and further by as much as the player moves ahead in a tick. Nobody nearer is hit, and no block is mined. The next stab is possible after 13 ticks with wood, 15 with stone, 18 with copper, 19 with iron and gold, 21 with diamond, and 23 with netherite. It is never critical.
+  - *Held out* with right-click, a spear hits everyone it touches as long as its holder is fast enough. It does not slow them down. What counts is how fast they move, or what they ride, in the direction in which they look:
+
+    | Spear | Starts after | Throws riders off, from which speed | Pushes from 5.1 blocks a second | Hurts from 4.6 faster than the target | Damage for each block a second |
+    | --- | --- | --- | --- | --- | --- |
+    | Wood | 15 ticks | 100 ticks, 14 | 200 ticks | 300 ticks | 0.7 |
+    | Stone | 14 | 90, 13 | 180 | 275 | 0.82 |
+    | Copper | 13 | 80, 12 | 165 | 250 | 0.82 |
+    | Iron | 12 | 50, 11 | 135 | 225 | 0.95 |
+    | Gold | 14 | 70, 13 | 170 | 275 | 0.7 |
+    | Diamond | 10 | 60, 10 | 130 | 200 | 1.075 |
+    | Netherite | 8 | 50, 9 | 110 | 175 | 1.2 |
+
+    The damage is rounded down, and 1 is added for the player. The same target is only touched again after 10 ticks.
+  - *Lunge* throws the player to where they look with each stab, without the height, by 0.458 blocks a tick for each level. Each time costs one more use, and one point of food or saturation for each level. It needs at least 7 points of food, and does not work in water, on a mount, and while gliding.
+- **Here.** `spear`. `Stab`, `Charge`, and `Lunge` have the three ways to use it, `SpearHit` what a hit does. 1.8.9's server does not know how a player moves, so `KnownMotion` keeps the way of each movement that a client tells, and `Momentum` what 26.4.1's server would think of the player's motion.
+- **Different.** 1.8.9's attacks have no cooldown, but a spear waits for its own in any case. The push is that of 1.8.9's attacks. As in 26.4.1, Lunge replaces the player's motion, so it also stops a fall.
+- **Measured.** For every spear the damage, the uses, and the waiting; whom a stab reaches at the edges of the line, through a row of targets, behind walls, and beside a trapdoor; strength, enchantments, thorns, fireballs, and who cannot be hit; from and to which tick each spear does what, and at which speeds; mounts; clicks, blocks, and running into someone; Lunge at each level and everything that prevents it; how long others see a stab; the sounds; the recipes; and the spear and the arms in each view at 6 moments of a stab and 9 of holding it out, within 0.001 blocks of 26.4.1's formulas.
+
 ## Dragon's Breath
 
 - **26.4.1** (`PotionBrewing`): in a brewing stand, it turns splash potions into lingering ones, and leaves a glass bottle.
