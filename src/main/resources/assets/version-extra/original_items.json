@@ -1,0 +1,197 @@
+{
+  "1.9": {
+    "437": "dragon_breath",
+    "439": "spectral_arrow",
+    "442": "shield",
+    "443": "elytra"
+  },
+  "1.11": {
+    "218": "observer",
+    "219": "white_shulker_box",
+    "220": "orange_shulker_box",
+    "221": "magenta_shulker_box",
+    "222": "light_blue_shulker_box",
+    "223": "yellow_shulker_box",
+    "224": "lime_shulker_box",
+    "225": "pink_shulker_box",
+    "226": "gray_shulker_box",
+    "227": "light_gray_shulker_box",
+    "228": "cyan_shulker_box",
+    "229": "shulker_box",
+    "230": "blue_shulker_box",
+    "231": "brown_shulker_box",
+    "232": "green_shulker_box",
+    "233": "red_shulker_box",
+    "234": "black_shulker_box",
+    "449": "totem_of_undying",
+    "450": "shulker_shell"
+  },
+  "1.12": {
+    "235": "white_glazed_terracotta",
+    "236": "orange_glazed_terracotta",
+    "237": "magenta_glazed_terracotta",
+    "238": "light_blue_glazed_terracotta",
+    "239": "yellow_glazed_terracotta",
+    "240": "lime_glazed_terracotta",
+    "241": "pink_glazed_terracotta",
+    "242": "gray_glazed_terracotta",
+    "243": "light_gray_glazed_terracotta",
+    "244": "cyan_glazed_terracotta",
+    "245": "purple_glazed_terracotta",
+    "246": "blue_glazed_terracotta",
+    "247": "brown_glazed_terracotta",
+    "248": "green_glazed_terracotta",
+    "249": "red_glazed_terracotta",
+    "250": "black_glazed_terracotta",
+    "251": "concrete",
+    "252": "concrete_powder"
+  },
+  "1.13": {
+    "465": "turtle_helmet",
+    "466": "turtle_scute",
+    "781": "trident"
+  },
+  "1.14": {
+    "856": "crossbow",
+    "864": "barrel",
+    "865": "smoker",
+    "866": "blast_furnace",
+    "869": "grindstone",
+    "871": "smithing_table",
+    "872": "stonecutter",
+    "876": "campfire"
+  },
+  "1.16": {
+    "584": "netherite_ingot",
+    "585": "netherite_scrap",
+    "606": "netherite_sword",
+    "607": "netherite_shovel",
+    "608": "netherite_pickaxe",
+    "609": "netherite_axe",
+    "618": "netherite_hoe",
+    "642": "netherite_helmet",
+    "643": "netherite_chestplate",
+    "644": "netherite_leggings",
+    "645": "netherite_boots",
+    "920": "music_disc_pigstep",
+    "958": "netherite_block",
+    "959": "ancient_debris"
+  },
+  "1.17": {
+    "60": "raw_iron_block",
+    "61": "raw_copper_block",
+    "62": "raw_gold_block",
+    "63": "amethyst_block",
+    "64": "budding_amethyst",
+    "144": "tinted_glass",
+    "690": "amethyst_shard",
+    "691": "raw_iron",
+    "693": "raw_copper",
+    "694": "copper_ingot",
+    "695": "raw_gold",
+    "796": "bundle",
+    "799": "spyglass",
+    "1095": "small_amethyst_bud",
+    "1096": "medium_amethyst_bud",
+    "1097": "large_amethyst_bud",
+    "1098": "amethyst_cluster"
+  },
+  "1.18": {
+    "1027": "music_disc_otherside"
+  },
+  "1.19": {
+    "1071": "music_disc_5",
+    "1073": "disc_fragment_5"
+  },
+  "1.19.4": {
+    "1212": "netherite_upgrade_smithing_template",
+    "1213": "sentry_armor_trim_smithing_template",
+    "1214": "dune_armor_trim_smithing_template",
+    "1215": "coast_armor_trim_smithing_template",
+    "1216": "wild_armor_trim_smithing_template",
+    "1217": "ward_armor_trim_smithing_template",
+    "1218": "eye_armor_trim_smithing_template",
+    "1219": "vex_armor_trim_smithing_template",
+    "1220": "tide_armor_trim_smithing_template",
+    "1221": "snout_armor_trim_smithing_template",
+    "1222": "rib_armor_trim_smithing_template",
+    "1223": "spire_armor_trim_smithing_template"
+  },
+  "1.20": {
+    "1135": "music_disc_relic",
+    "1230": "wayfinder_armor_trim_smithing_template",
+    "1231": "shaper_armor_trim_smithing_template",
+    "1232": "silence_armor_trim_smithing_template",
+    "1233": "raiser_armor_trim_smithing_template",
+    "1234": "host_armor_trim_smithing_template"
+  },
+  "1.20.5": {
+    "85": "heavy_core",
+    "1090": "wind_charge",
+    "1093": "mace",
+    "1283": "flow_armor_trim_smithing_template",
+    "1284": "bolt_armor_trim_smithing_template",
+    "1329": "breeze_rod"
+  },
+  "1.21": {
+    "1172": "music_disc_creator",
+    "1173": "music_disc_creator_music_box",
+    "1186": "music_disc_precipice"
+  },
+  "1.21.2": {
+    "955": "white_bundle",
+    "956": "orange_bundle",
+    "957": "magenta_bundle",
+    "958": "light_blue_bundle",
+    "959": "yellow_bundle",
+    "960": "lime_bundle",
+    "961": "pink_bundle",
+    "962": "gray_bundle",
+    "963": "light_gray_bundle",
+    "964": "cyan_bundle",
+    "965": "purple_bundle",
+    "966": "blue_bundle",
+    "967": "brown_bundle",
+    "968": "green_bundle",
+    "969": "red_bundle",
+    "970": "black_bundle"
+  },
+  "1.21.4": {
+    "1167": "resin_brick"
+  },
+  "1.21.6": {
+    "1268": "music_disc_tears"
+  },
+  "1.21.7": {
+    "1256": "music_disc_lava_chicken"
+  },
+  "1.21.9": {
+    "916": "copper_sword",
+    "917": "copper_shovel",
+    "918": "copper_pickaxe",
+    "919": "copper_axe",
+    "920": "copper_hoe",
+    "958": "copper_helmet",
+    "959": "copper_chestplate",
+    "960": "copper_leggings",
+    "961": "copper_boots",
+    "1251": "copper_horse_armor",
+    "1294": "copper_nugget"
+  },
+  "1.21.11": {
+    "1259": "netherite_horse_armor",
+    "1296": "wooden_spear",
+    "1297": "stone_spear",
+    "1298": "copper_spear",
+    "1299": "iron_spear",
+    "1300": "golden_spear",
+    "1301": "diamond_spear",
+    "1302": "netherite_spear"
+  },
+  "26.2": {
+    "1342": "music_disc_bounce"
+  },
+  "26.4": {
+    "1493": "music_disc_flurry"
+  }
+}

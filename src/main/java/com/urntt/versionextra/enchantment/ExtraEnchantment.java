@@ -59,6 +59,7 @@ public final class ExtraEnchantment extends Enchantment {
 	/** Throws whoever stabs with a spear ahead. */
 	public static final ExtraEnchantment LUNGE = new ExtraEnchantment(78, "lunge", SPEARS, 5, 3).costs(5, 25, 8);
 
+	private final String id;
 	private final Predicate<Item> items;
 	private final int maxLevel;
 	private int leastCost;
@@ -73,6 +74,7 @@ public final class ExtraEnchantment extends Enchantment {
 	private ExtraEnchantment(final int id, final String name, final Predicate<Item> items, final int weight, final int maxLevel) {
 		super(free(id), new ResourceLocation(name), weight, EnumEnchantmentType.WEAPON);
 		this.setName(VersionExtraMod.MOD_ID + "." + name);
+		this.id = name;
 		this.items = items;
 		this.maxLevel = maxLevel;
 		ALL.add(this);
@@ -126,6 +128,11 @@ public final class ExtraEnchantment extends Enchantment {
 
 	public static List<ExtraEnchantment> all() {
 		return Collections.unmodifiableList(ALL);
+	}
+
+	/** What the newer game calls it, without its namespace. */
+	public String id() {
+		return this.id;
 	}
 
 	/** The level that {@code stack} has, or 0. */

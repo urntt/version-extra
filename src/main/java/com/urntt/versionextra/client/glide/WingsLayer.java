@@ -1,6 +1,7 @@
 package com.urntt.versionextra.client.glide;
 
 import com.urntt.versionextra.VersionExtraMod;
+import com.urntt.versionextra.client.translated.OriginalItems;
 import com.urntt.versionextra.glide.Gliding;
 import com.urntt.versionextra.item.ItemElytra;
 import com.urntt.versionextra.mixin.client.glide.ArmorLayerAccessor;
@@ -53,8 +54,12 @@ public final class WingsLayer implements LayerRenderer<EntityLivingBase> {
 	}
 
 	public static boolean isWorn(final EntityLivingBase wearer) {
-		ItemStack stack = wearer.getEquipmentInSlot(Gliding.CHEST_SLOT);
+		ItemStack stack = worn(wearer);
 		return stack != null && stack.getItem() instanceof ItemElytra;
+	}
+
+	private static ItemStack worn(final EntityLivingBase wearer) {
+		return OriginalItems.shown(wearer.getEquipmentInSlot(Gliding.CHEST_SLOT));
 	}
 
 	@Override
@@ -70,7 +75,7 @@ public final class WingsLayer implements LayerRenderer<EntityLivingBase> {
 		this.wings.isChild = this.renderer.getMainModel().isChild;
 		this.wings.setLivingAnimations(wearer, limbSwing, limbSwingAmount, partialTicks);
 		this.wings.render(wearer, limbSwing, limbSwingAmount, age, headYaw, headPitch, scale);
-		if (wearer.getEquipmentInSlot(Gliding.CHEST_SLOT).hasEffect()) {
+		if (worn(wearer).hasEffect()) {
 			this.armor.versionextra$renderGlint(wearer, this.wings, limbSwing, limbSwingAmount, partialTicks, age, headYaw, headPitch, scale);
 		}
 		GlStateManager.popMatrix();

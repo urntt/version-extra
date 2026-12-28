@@ -31,4 +31,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Spears of seven materials, crossbows, tridents, and maces with their heavy cores.
 - Their enchantments: Lunge; Quick Charge, Multishot, and Piercing; Loyalty, Riptide, Channeling, and Impaling; Density, Breach, and Wind Burst.
 - Worlds from -64 to 319 instead of from 0 to 255, also on newer servers that you join with [ViaForge](https://modrinth.com/mod/viaforge).
+- On newer servers, items, wind charges, and thrown tridents that ViaVersion, ViaBackwards, and ViaRewind have turned into something else look like what they are. If the server has [version](https://github.com/urntt/version) 1.3.0 or newer, so do all tridents, spectral arrows, blocks, and gusts of wind, and you hear and see the newer sounds, songs, and effects.
 - The newer game's sounds and textures for all of these, taken from an installed copy of Minecraft 26.4.1 or, once you allow it, from Mojang's servers.

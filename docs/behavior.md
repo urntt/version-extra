@@ -323,3 +323,27 @@ Forge keeps no statistics of mods' items in 1.8.9, so how often the content was 
   - A server whose `max-build-height` is below 256 keeps it.
   - On newer servers, worlds are shown from -128 to 383 at the most, and flower pots at the new heights look empty.
 - **Measured.** Blocks, their data, light, biomes, and entities at all heights after they were saved, loaded, sent, and changed one by one and many at once; that a chunk is the same as vanilla's if it has nothing there; each of the rules above at the lowest and the highest place; what is drawn there; old worlds; a server with the mod and one without it; and the same on Mojang's server of 1.21.11, whose flat world begins at -64.
+
+## Newer Servers
+
+ViaVersion, ViaBackwards, and ViaRewind, on the server, in a proxy, or in ViaForge, turn what 1.8.9 lacks into something that it has. The mod turns what it has itself back, only for the eyes and ears.
+
+### What the Client Finds Out
+
+- **Items.** ViaBackwards and ViaRewind keep the numbers that an item had in its data, one for each release that changed it (`VB|Protocol1_13To1_12_2|id`). `client/translated/ViaTags` takes the newest and looks it up in `original_items.json`, which has the numbers of the mod's items in the release that each step starts from. `OriginalItems` then builds the mod's item with the wear, the enchantments that had become lines of text (`OriginalEnchantments`), trims, and what is inside a bundle or a crossbow (`NewerNames`, with 1.8.9's names in `older_names.json`), and drops the name that ViaBackwards had added. Potions are found by the name of their kind, which ViaRewind leaves in the data.
+- **Where they are shown.** The player's own stacks stay the server's, because the player's game acts on them. Each remembers the item that it was (`ShownStack`), which windows, hands, armor, names, and tooltips ask for. Others get the real item when the server tells what they hold, wear, or are. Such an item has the server's own in its data, which is what a packet to the server contains (`SentStackMixin`), for example when a player in creative mode picks it.
+- **Wind charges** arrive as shulker bullets or as wither skulls without an owner. Shulker bullets start with 0.15 blocks in a tick, wind charges with 0.7 or more, so the first known speed above 0.45 decides.
+- **Tridents** arrive as arrows. One whose shooter holds a trident at that moment is taken for one.
+
+### What a Server With version Tells
+
+`RealContent` hears the messages of [urntt/version](https://github.com/urntt/version) on the channel `version:content`, whose format `ContentMessage` describes there. The server first asks what the client has. The answer lists the names of the mod's entities, sounds, effects, and blocks, so the server needs no list of its own. Then it tells of each such thing next to the packet that the translation changes: entities with their owner, speed, and the looks of a trident; sounds, songs of jukeboxes, and gusts, which come instead of the ordinary packets; effects; and blocks, by sections of a chunk and one by one, with their properties as commands write them. `RealBlocks` puts them into the world without telling their neighbors. A block that somebody breaks is still there when the server tells of it, so its own sound and splinters are used.
+
+- **Different.**
+  - Undyed and purple shulker boxes have the same number. Newer releases of ViaVersion add another one that tells them apart; with older ones, purple boxes look undyed.
+  - ViaRewind does not say whether a potion that 1.8.9 lacks is a lingering one, so these look like splash potions.
+  - What the player's own items do is up to 1.8.9's idea of what the server sent. A shield of one's own cannot be raised, and a spyglass does not magnify.
+  - Without the server's messages, wind charges that commands make slower than 0.45 stay as they were translated, and so do tridents whose thrower no longer holds one. An arrow from the offhand of someone who holds a trident looks like a trident.
+  - Particles other than gusts, the food on campfires, and the windows of the newer blocks stay as they were translated.
+  - ViaVersion leaves out blocks below 0 and above 255 for 1.8.9 clients, so these can only be shown where ViaForge translates.
+- **Measured.** With Mojang's server of 1.21.11 and ViaForge: all 182 items and blocks of the mod that this release has, each with its name; a worn trident with three enchantments and a lore, a named mace, a broken elytra, a shield with a pattern, a loaded crossbow, a helmet with a trim, a full bundle, a potion, and a book; what the player and an armor stand hold and wear, what lies on the ground and hangs in a frame; that the server gets its own item back; that wind charges fly on with 0.7 and 1.5 blocks in a tick, a shulker bullet stays one, and only the arrow of someone with a trident becomes a trident. With messages written out byte by byte: the answer, each kind of message, blocks that are unknown, too far away, or too high, and messages that make no sense.

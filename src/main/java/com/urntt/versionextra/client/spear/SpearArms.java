@@ -1,5 +1,6 @@
 package com.urntt.versionextra.client.spear;
 
+import com.urntt.versionextra.client.translated.OriginalItems;
 import com.urntt.versionextra.crossbow.ItemCrossbow;
 import com.urntt.versionextra.glide.Gliding;
 import com.urntt.versionextra.hand.Hands;
@@ -38,7 +39,7 @@ public final class SpearArms {
 		}
 		EntityPlayer player = (EntityPlayer) entity;
 		boolean isMainLeft = Hands.get().isLeftHanded(player);
-		ItemStack main = player.inventory.getCurrentItem();
+		ItemStack main = OriginalItems.shown(player.inventory.getCurrentItem());
 		ItemStack offhand = Hands.get().offhand(player);
 		boolean usesOffhand = player.getItemInUseCount() > 0 && Hands.get().usesOffhand(player);
 		boolean usesMain = player.getItemInUseCount() > 0 && !usesOffhand;

@@ -6,6 +6,7 @@ import com.urntt.versionextra.client.item.FrameTime;
 import com.urntt.versionextra.client.item.InHandModel;
 import com.urntt.versionextra.client.item.ItemModels;
 import com.urntt.versionextra.client.item.NewerPlaces;
+import com.urntt.versionextra.client.translated.OriginalItems;
 import com.urntt.versionextra.crossbow.CrossbowLoad;
 import com.urntt.versionextra.crossbow.ItemCrossbow;
 import com.urntt.versionextra.hand.Hands;
@@ -60,7 +61,7 @@ public final class CrossbowModels {
 	/** The model of {@code crossbow} wherever it is seen. Only the one at this computer is known to use it. */
 	public static ModelResourceLocation of(final ItemStack crossbow) {
 		EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
-		return of(crossbow, player != null && ItemUse.stack(player) == crossbow ? ItemUse.remainingTicks(player) : 0);
+		return of(crossbow, player != null && OriginalItems.shown(ItemUse.stack(player)) == crossbow ? ItemUse.remainingTicks(player) : 0);
 	}
 
 	/** The one of someone who uses it for {@code remainingTicks} more, or not if that is 0. */

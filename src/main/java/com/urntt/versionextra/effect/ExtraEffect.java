@@ -32,10 +32,12 @@ public final class ExtraEffect extends Potion {
 	/** Whether another mod draws the pictures. */
 	private static boolean isDrawnElsewhere;
 
+	private final String newerName;
 	private final ResourceLocation icon;
 
 	private ExtraEffect(final int id, final String name, final int color) {
 		super(id, new ResourceLocation(name), true, color);
+		this.newerName = name;
 		// 1.8.9 names the potion with the effect after it too.
 		this.setPotionName("potion." + VersionExtraMod.MOD_ID + "." + name);
 		this.icon = new ResourceLocation(VersionExtraMod.MOD_ID, "textures/mob_effect/" + name + ".png");
@@ -47,6 +49,11 @@ public final class ExtraEffect extends Potion {
 
 	public static List<ExtraEffect> all() {
 		return Collections.unmodifiableList(ALL);
+	}
+
+	/** What the newer game calls it, without its namespace. */
+	public String newerName() {
+		return this.newerName;
 	}
 
 	/** Its picture, 18 pixels wide. */

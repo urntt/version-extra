@@ -46,6 +46,8 @@ public enum ExtraPotion {
 	private static final int LONG = 64;
 	private static final int DRINKABLE = 8192;
 	private static final int SPLASH = 16384;
+	private static final String LONG_NAME = "long_";
+	private static final String STRONG_NAME = "strong_";
 
 	private final int number;
 	private final Predicate<ItemStack> ingredient;
@@ -85,6 +87,18 @@ public enum ExtraPotion {
 	/** The metadata of this potion, made of the awkward one {@code metadata}. */
 	public int brew(final int metadata) {
 		return (ItemPotion.isSplash(metadata) ? SPLASH : DRINKABLE) | this.number << NUMBER_SHIFT;
+	}
+
+	/** The one that the newer game calls {@code name} without its namespace, in whichever of its kinds, or {@code null}. */
+	public static ExtraPotion named(final String name) {
+		return Arrays.stream(values()).filter(potion -> name.equals(potion.id()) || name.equals(LONG_NAME + potion.id())
+				|| name.equals(STRONG_NAME + potion.id())).findFirst().orElse(null);
+	}
+
+	/** The metadata of the kind of this potion that the newer game calls {@code name}. */
+	public int metadata(final boolean isSplash, final String name) {
+		return (isSplash ? SPLASH : DRINKABLE) | this.number << NUMBER_SHIFT | (name.startsWith(LONG_NAME) ? LONG : 0)
+				| (name.startsWith(STRONG_NAME) ? STRONG : 0);
 	}
 
 	/** The metadata of all that the creative inventory shows of this potion. */

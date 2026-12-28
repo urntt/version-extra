@@ -37,7 +37,8 @@ public final class VersionExtraGameTestMod {
 			new VersionExtraCrossbowGameTest(), new VersionExtraTridentGameTest(), new VersionExtraSpearGameTest(),
 			new VersionExtraHeightGameTest(), new VersionExtraHeightBlocksGameTest(), new VersionExtraHeightLooksGameTest(),
 			new VersionExtraBothModsGameTest(), new VersionExtraBothModsEquipmentGameTest(), new VersionExtraBothModsWeaponsGameTest(),
-			new VersionExtraBothModsHeightGameTest(), new VersionExtraServerGameTest(), new VersionExtraViaForgeGameTest());
+			new VersionExtraBothModsHeightGameTest(), new VersionExtraServerGameTest(), new VersionExtraViaForgeGameTest(),
+			new VersionExtraServerContentGameTest(), new VersionExtraTranslatedGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 25;
 	/** Time allowed for a normal shutdown before the process is halted. */

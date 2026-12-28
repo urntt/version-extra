@@ -4,6 +4,7 @@ import com.urntt.versionextra.client.Pose;
 import com.urntt.versionextra.client.item.DrawnItem;
 import com.urntt.versionextra.client.item.FrameTime;
 import com.urntt.versionextra.client.item.NewerPlaces;
+import com.urntt.versionextra.client.translated.OriginalItems;
 import com.urntt.versionextra.hand.Hands;
 import com.urntt.versionextra.trident.ItemTrident;
 import com.urntt.versionextra.trident.SpinAttack;
@@ -78,7 +79,7 @@ public final class TridentLooks {
 			return;
 		}
 		EntityPlayer player = (EntityPlayer) entity;
-		ItemStack used = player.getItemInUse();
+		ItemStack used = OriginalItems.shown(player.getItemInUse());
 		if (!ItemTrident.isTrident(used)) {
 			return;
 		}

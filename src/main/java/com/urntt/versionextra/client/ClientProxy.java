@@ -31,6 +31,7 @@ import com.urntt.versionextra.client.spear.SpearJolts;
 import com.urntt.versionextra.client.spyglass.Scope;
 import com.urntt.versionextra.client.spyglass.SpyglassLayer;
 import com.urntt.versionextra.client.totem.TotemAnimation;
+import com.urntt.versionextra.client.translated.RealContent;
 import com.urntt.versionextra.client.trident.SpinLayer;
 import com.urntt.versionextra.client.trident.TridentRenderer;
 import com.urntt.versionextra.client.trim.TrimmedIcons;
@@ -88,6 +89,7 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new HeldShapes());
 		MinecraftForge.EVENT_BUS.register(new CrossbowModels());
 		MinecraftForge.EVENT_BUS.register(new Scope());
+		RealContent.register();
 		RenderingRegistry.registerEntityRenderingHandler(EntitySpectralArrow.class, SpectralArrowRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(EntityWindCharge.class, WindChargeRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(EntityCrossbowRocket.class, CrossbowRocketRenderer::new);

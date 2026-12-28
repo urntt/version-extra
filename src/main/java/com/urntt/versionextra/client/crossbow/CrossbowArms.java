@@ -1,6 +1,7 @@
 package com.urntt.versionextra.client.crossbow;
 
 import com.urntt.versionextra.client.item.FrameTime;
+import com.urntt.versionextra.client.translated.OriginalItems;
 import com.urntt.versionextra.crossbow.ItemCrossbow;
 import com.urntt.versionextra.hand.Hands;
 import com.urntt.versionextra.trident.ItemTrident;
@@ -25,7 +26,7 @@ public final class CrossbowArms {
 		}
 		EntityPlayer player = (EntityPlayer) entity;
 		boolean isMainLeft = Hands.get().isLeftHanded(player);
-		ItemStack main = player.inventory.getCurrentItem();
+		ItemStack main = OriginalItems.shown(player.inventory.getCurrentItem());
 		ItemStack offhand = Hands.get().offhand(player);
 		if (player.getItemInUseCount() <= 0) {
 			if (isHeldUp(player, main)) {
@@ -35,7 +36,7 @@ public final class CrossbowArms {
 			}
 			return;
 		}
-		ItemStack used = player.getItemInUse();
+		ItemStack used = OriginalItems.shown(player.getItemInUse());
 		boolean usesLeft = Hands.get().usesLeft(player);
 		if (isHeldUp(player, used)) {
 			holdUp(model, usesLeft);

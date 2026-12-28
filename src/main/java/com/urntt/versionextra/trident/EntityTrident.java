@@ -98,6 +98,19 @@ public final class EntityTrident extends EntityArrow implements IEntityAdditiona
 		this.canBePickedUp = EVERYONE;
 	}
 
+	/**
+	 * For clients of servers without the mod.
+	 *
+	 * @param ownerNumber the number of whoever threw it, or -1
+	 */
+	public static EntityTrident seen(final World world, final int ownerNumber, final int loyalty, final boolean isGlinting) {
+		EntityTrident trident = new EntityTrident(world);
+		trident.ownerNumber = ownerNumber;
+		trident.loyalty = loyalty;
+		trident.isGlinting = isGlinting;
+		return trident;
+	}
+
 	private void setItem(final ItemStack stack) {
 		this.item = stack;
 		this.loyalty = ExtraEnchantment.LOYALTY.level(stack);

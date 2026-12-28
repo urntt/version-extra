@@ -64,6 +64,15 @@ With [ViaForge](https://modrinth.com/mod/viaforge), you also see and use what ne
 
 Without this mod, such a world still opens in 1.8.9, but what is below 0 and above 255 is lost where 1.8.9 saves it again.
 
+## Newer Servers
+
+A 1.8.9 client can join newer servers with ViaForge or [ViaProxy](https://github.com/ViaVersion/ViaProxy), or because the server has ViaVersion, ViaBackwards, and ViaRewind. These turn everything that 1.8.9 lacks into something similar, so a trident looks like a sword. With this mod, you see such things as what they are, as far as the mod has them:
+
+- **On every such server:** items with their names, enchantments, and wear, in your hands, in windows, on other players and mobs, on the ground, and in item frames; wind charges; and thrown tridents, as long as whoever threw one still held it.
+- **If the server has [version](https://github.com/urntt/version) for its release, from 1.3.0 on:** also all other tridents, spectral arrows, the mod's blocks, the newer sounds, the songs in jukeboxes, the gusts of wind charges, and the four newer effects. With version for 1.8.9 on your side, you also see lingering clouds, what other players hold in the offhand, and how they use it.
+
+This only changes what you see and hear. The server decides what things do, and it still takes them for what it sent you. A few things therefore stay as they are without the mod: you cannot raise a shield of your own or look through a spyglass there, and purple shulker boxes look undyed with older releases of ViaVersion. What this mod does not have looks like whatever the translation makes of it. You only see blocks below 0 and above 255 with ViaForge. ViaForge is no longer updated, and servers of 26.3 and later sometimes disconnect its players with the message "Invalid move player packet received". ViaProxy with a current ViaBackwards does not have this problem.
+
 ## Newer Sounds and Textures
 
 The content uses sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
@@ -112,7 +121,7 @@ The game tests need a display. On a headless Linux machine, run them under Xvfb 
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
 
-With `-PversionForge=<path>`, the tests also run with [version for 1.8.9](https://github.com/urntt/version-forge) installed. The path is that of its development jar, which `./gradlew shadowJar` writes to `build/intermediates/` there. With `-PviaForgeRuntime=true`, they run with ViaForge and join Mojang's 1.21.11 server through it. The build downloads that server from Mojang.
+With `-PversionForge=<path>`, the tests also run with [version for 1.8.9](https://github.com/urntt/version-forge) installed. The path is that of its development jar, which `./gradlew shadowJar` writes to `build/intermediates/` there. With `-PviaForgeRuntime=true`, they run with ViaForge and join Mojang's 1.21.11 server through it, to check the world height and what the server's items and entities look like. The build downloads that server from Mojang.
 
 Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshots/`.
 
@@ -183,6 +192,15 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 装上 [ViaForge](https://modrinth.com/mod/viaforge) 后，在 1.17 及以上的服务器上，你也能看到并使用这些高度里的东西，最多从 −128 到 383。
 
 不装本模组时，1.8.9 仍然能打开这样的存档，但在它重新保存过的地方，0 以下和 255 以上的内容会丢失。
+
+## 新版服务器
+
+1.8.9 客户端可以用 ViaForge 或 [ViaProxy](https://github.com/ViaVersion/ViaProxy) 加入新版服务器，也可以加入装了 ViaVersion、ViaBackwards 和 ViaRewind 的新版服务器。它们会把 1.8.9 没有的东西换成相近的东西，所以三叉戟看起来是一把剑。装上本模组后，只要是本模组里有的东西，你看到的就是它本来的样子：
+
+- **在所有这样的服务器上：** 物品（包括名称、附魔和损耗），不论在你手里、在界面里、在其他玩家和生物身上、在地上还是在物品展示框里；风弹；还有投出的三叉戟，前提是投掷者投出时手里还拿着它。
+- **如果服务器装了对应版本的 [version](https://github.com/urntt/version)（1.3.0 及以上）：** 还有其余所有三叉戟、光灵箭、本模组的方块、新版音效、唱片机里的歌、风弹爆开的阵风，以及四种新的状态效果。如果你还装了 1.8.9 版 version，也能看到滞留药水的云、其他玩家副手里的物品和他们怎样使用副手。
+
+这只改变你看到和听到的。东西有什么作用由服务器决定，服务器仍然把它们当作它发给你的东西。所以有几件事和没装本模组时一样：你在那里不能举起自己的盾牌，也不能用望远镜看；ViaVersion 版本较旧时，紫色潜影盒看起来没有染色。本模组没有的东西，看起来仍是转换后的样子。0 以下和 255 以上的方块只有用 ViaForge 时才看得到。ViaForge 已经不再更新，26.3 及以上的服务器有时会以“Invalid move player packet received”断开用它加入的玩家。ViaProxy 配合新版 ViaBackwards 没有这个问题。
 
 ## 新版音效和材质
 
