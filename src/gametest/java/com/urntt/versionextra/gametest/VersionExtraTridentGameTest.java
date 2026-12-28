@@ -730,6 +730,8 @@ final class VersionExtraTridentGameTest implements ClientGameTest {
 		spin(context, 1, 0.0F, 0.0F, true);
 		context.waitTicks(1);
 		context.waitFor("the end of the spin", client -> !SpinAttack.isActive(client.thePlayer) && client.thePlayer.posZ > 2.0);
+		// The server may be ahead, and end the spin before the client has got to the cow.
+		context.waitFor("the player to be thrown back", client -> client.thePlayer.motionZ < 0.0);
 		double first = context.computeOnClient(client -> client.thePlayer.posZ);
 		TestWorld.waitForAnswer(context, 2);
 		String result = context.computeOnServer(server -> {
