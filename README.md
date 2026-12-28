@@ -66,7 +66,7 @@ Without this mod, such a world still opens in 1.8.9, but what is below 0 and abo
 
 ## Newer Servers
 
-A 1.8.9 client can join newer servers with ViaForge or [ViaProxy](https://github.com/ViaVersion/ViaProxy), or because the server has ViaVersion, ViaBackwards, and ViaRewind. Fabric servers are an exception: with these on the server itself, 1.8.9 clients currently time out while joining, so use ViaProxy or ViaForge there. All of these turn everything that 1.8.9 lacks into something similar, so a trident looks like a sword. With this mod, you see such things as what they are, as far as the mod has them:
+A 1.8.9 client can join newer servers with ViaForge or [ViaProxy](https://github.com/ViaVersion/ViaProxy), or because the server has ViaVersion, ViaBackwards, and ViaRewind. On a Fabric server, that also takes ViaFabric and [version](https://github.com/urntt/version) 1.3.0 or newer; without version, 1.8.9 clients currently time out while joining. All of these turn everything that 1.8.9 lacks into something similar, so a trident looks like a sword. With this mod, you see such things as what they are, as far as the mod has them:
 
 - **On every such server:** items with their names, enchantments, and wear, in your hands, in windows, on other players and mobs, on the ground, and in item frames; wind charges; and thrown tridents, as long as whoever threw one still held it.
 - **If the server has [version](https://github.com/urntt/version) for its release, from 1.3.0 on:** also all other tridents, spectral arrows, the mod's blocks, the newer sounds, the songs in jukeboxes, the gusts of wind charges, and the four newer effects. With version for 1.8.9 on your side, you also see lingering clouds, what other players hold in the offhand, and how they use it.
@@ -195,7 +195,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版服务器
 
-1.8.9 客户端可以用 ViaForge 或 [ViaProxy](https://github.com/ViaVersion/ViaProxy) 加入新版服务器，也可以加入装了 ViaVersion、ViaBackwards 和 ViaRewind 的新版服务器。Fabric 服务器例外：它们装在 Fabric 服务器上时，1.8.9 客户端目前会在加入时超时，所以要用 ViaProxy 或 ViaForge。它们会把 1.8.9 没有的东西换成相近的东西，所以三叉戟看起来是一把剑。装上本模组后，只要是本模组里有的东西，你看到的就是它本来的样子：
+1.8.9 客户端可以用 ViaForge 或 [ViaProxy](https://github.com/ViaVersion/ViaProxy) 加入新版服务器，也可以加入装了 ViaVersion、ViaBackwards 和 ViaRewind 的新版服务器。Fabric 服务器还要装 ViaFabric 和 [version](https://github.com/urntt/version) 1.3.0 或更新版本；没装 version 时，1.8.9 客户端目前会在加入时超时。它们会把 1.8.9 没有的东西换成相近的东西，所以三叉戟看起来是一把剑。装上本模组后，只要是本模组里有的东西，你看到的就是它本来的样子：
 
 - **在所有这样的服务器上：** 物品（包括名称、附魔和损耗），不论在你手里、在界面里、在其他玩家和生物身上、在地上还是在物品展示框里；风弹；还有投出的三叉戟，前提是投掷者投出时手里还拿着它。
 - **如果服务器装了对应版本的 [version](https://github.com/urntt/version)（1.3.0 及以上）：** 还有其余所有三叉戟、光灵箭、本模组的方块、新版音效、唱片机里的歌、风弹爆开的阵风，以及四种新的状态效果。如果你还装了 1.8.9 版 version，也能看到滞留药水的云、其他玩家副手里的物品和他们怎样使用副手。
