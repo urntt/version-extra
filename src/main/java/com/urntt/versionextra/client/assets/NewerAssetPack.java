@@ -13,7 +13,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -28,6 +27,23 @@ import net.minecraft.util.ResourceLocation;
  * the player's resource packs. A sound event of the mod only changes to the newer sounds when all of them are there.
  */
 final class NewerAssetPack implements IResourcePack {
+	/**
+	 * Stands in for a file that is missing. It only says so to whoever reads it: the game's sound engine gives up then,
+	 * but would look for the end of an empty file for ever.
+	 */
+	private static final class MissingFile extends InputStream {
+		private final ResourceLocation location;
+
+		private MissingFile(final ResourceLocation location) {
+			this.location = location;
+		}
+
+		@Override
+		public int read() throws IOException {
+			throw new FileNotFoundException(this.location.toString());
+		}
+	}
+
 	private static final String SOUNDS = "sounds.json";
 	private static final String TEXTURE_SUFFIX = ".png";
 	/** The end of the name of the file beside a texture that says how it moves. */
@@ -57,15 +73,13 @@ final class NewerAssetPack implements IResourcePack {
 		}
 		NewerFile piece = this.music(location);
 		if (piece != null) {
-			return this.assets.has(piece) ? Files.newInputStream(this.assets.pathOf(piece)) : new ByteArrayInputStream(new byte[0]);
+			return this.assets.has(piece) ? this.assets.open(piece) : new MissingFile(location);
 		}
 		NewerFile file = this.file(location);
 		if (file == null) {
 			throw new FileNotFoundException(location.toString());
 		}
-		return location.getResourcePath().endsWith(TEXTURE_SUFFIX)
-				? new ByteArrayInputStream(GrayTextures.convert(Files.readAllBytes(this.assets.pathOf(file))))
-				: Files.newInputStream(this.assets.pathOf(file));
+		return location.getResourcePath().endsWith(TEXTURE_SUFFIX) ? new ByteArrayInputStream(this.assets.readTexture(file)) : this.assets.open(file);
 	}
 
 	@Override

@@ -5,11 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,6 +28,8 @@ import org.junit.jupiter.api.io.TempDir;
 class NewerAssetsTest {
 	private static final int TIMEOUT_MILLIS = 20_000;
 	private static final ResourceLocation SOUNDS = new ResourceLocation("version-extra", "sounds.json");
+	private static final ResourceLocation SOUND = new ResourceLocation("version-extra", "sounds/item/shield/block1.ogg");
+	private static final ResourceLocation MUSIC = new ResourceLocation("version-extra", "sounds/records/pigstep.ogg");
 	private static final ResourceLocation TEXTURE = new ResourceLocation("version-extra", "textures/block/campfire_fire.png");
 	/** What says how that texture moves, which is the mod's own. */
 	private static final ResourceLocation ANIMATION = new ResourceLocation("version-extra", "textures/block/campfire_fire.png.mcmeta");
@@ -177,20 +182,21 @@ class NewerAssetsTest {
 	/** Nobody is asked about music, and only a jukebox makes the mod get it. */
 	@Test
 	void musicComesOnItsOwn() throws IOException, InterruptedException {
-		ResourceLocation place = new ResourceLocation("version-extra", "sounds/records/pigstep.ogg");
 		NewerAssets assets = this.start();
 		NewerFile music = assets.files().music(FakeMojang.SONG);
 		assertFalse(assets.missing().contains(music));
 		download(assets);
 		assertFalse(assets.has(music));
 		NewerAssetPack pack = new NewerAssetPack(assets);
-		assertTrue(pack.resourceExists(place), "the game leaves out sounds without a file");
-		assertEquals(0, IOUtils.toByteArray(pack.getInputStream(place)).length);
-		assertFalse(pack.resourceExists(new ResourceLocation("minecraft", place.getResourcePath())));
+		assertTrue(pack.resourceExists(MUSIC), "the game leaves out sounds without a file");
+		try (InputStream stream = pack.getInputStream(MUSIC)) {
+			assertThrows(FileNotFoundException.class, stream::read, "the sound engine would look for the end of an empty file for ever");
+		}
+		assertFalse(pack.resourceExists(new ResourceLocation("minecraft", MUSIC.getResourcePath())));
 		assertFalse(pack.resourceExists(new ResourceLocation("version-extra", "sounds/records/cat.ogg")));
 
 		assertEquals(NewerAssets.Search.FOUND, assets.search(music));
-		assertArrayEquals(FakeMojang.MUSIC, IOUtils.toByteArray(pack.getInputStream(place)));
+		assertArrayEquals(FakeMojang.MUSIC, IOUtils.toByteArray(pack.getInputStream(MUSIC)));
 		NewerAssets later = this.start();
 		assertTrue(later.has(later.files().music(FakeMojang.SONG)), "it should be there after the next start");
 	}
@@ -221,6 +227,22 @@ class NewerAssetsTest {
 		NewerAssets assets = this.start(installed);
 		assertEquals(NewerAssets.Search.FOUND, assets.search(assets.files().music(FakeMojang.SONG)));
 		assertTrue(this.mojang.requests.isEmpty());
+	}
+
+	/** The game interrupts the thread that reads its sounds whenever there is another one to play. */
+	@Test
+	void anInterruptDoesNotStopTheReading() throws IOException, InterruptedException {
+		download(this.start());
+		NewerAssetPack pack = new NewerAssetPack(this.start());
+		for (ResourceLocation location : new ResourceLocation[] {SOUND, TEXTURE}) {
+			byte[] expected = location == SOUND ? FakeMojang.FIRST_SOUND : FakeMojang.TEXTURE;
+			Thread.currentThread().interrupt();
+			try (InputStream stream = pack.getInputStream(location)) {
+				assertArrayEquals(expected, IOUtils.toByteArray(stream), location.toString());
+			} finally {
+				assertTrue(Thread.interrupted(), "the interrupt is not for the file, so it should stay");
+			}
+		}
 	}
 
 	private static JsonObject read(final NewerAssetPack pack, final ResourceLocation location) throws IOException {

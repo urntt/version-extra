@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
@@ -62,6 +63,24 @@ public final class NewerAssetsAccess {
 			paths.add(file.path());
 		}
 		return paths;
+	}
+
+	/** Starts to download what is missing, without asking. */
+	public static void startDownload() {
+		assets().startDownload();
+	}
+
+	public static boolean isDownloadOver() {
+		return assets().startDownload().isOver();
+	}
+
+	/** The mod's sound events with the files of the newer release that each chooses from. */
+	public static Map<String, List<String>> soundEvents() {
+		Map<String, List<String>> events = new TreeMap<>();
+		for (String event : assets().files().soundEvents().keySet()) {
+			events.put(event, filesOf(event));
+		}
+		return events;
 	}
 
 	/** The files each event of the newer release's sounds chooses from. */

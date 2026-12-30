@@ -1,5 +1,6 @@
 package com.urntt.versionextra.gametest;
 
+import com.urntt.versionextra.mixin.client.assets.MinecraftAccessor;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -7,10 +8,12 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.event.FMLConstructionEvent;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
@@ -24,7 +27,7 @@ public final class VersionExtraGameTestMod {
 	/** Names the classes of the tests to run, separated by commas, or one of several equal parts, such as {@code 1/2}; without it, all of them run. */
 	private static final String SELECTION_PROPERTY = "version-extra.gametests";
 	private static final Pattern PART = Pattern.compile("([1-9]\\d*)/([1-9]\\d*)");
-	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionExtraClientGameTest(),
+	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionExtraClientGameTest(), new VersionExtraAssetsGameTest(),
 			new VersionExtraShieldGameTest(), new VersionExtraShieldLooksGameTest(), new VersionExtraElytraGameTest(),
 			new VersionExtraElytraLooksGameTest(), new VersionExtraTotemGameTest(), new VersionExtraTablesGameTest(),
 			new VersionExtraNetheriteGameTest(), new VersionExtraTrimsGameTest(), new VersionExtraCopperGameTest(),
@@ -45,6 +48,12 @@ public final class VersionExtraGameTestMod {
 	private static final long SHUTDOWN_TIMEOUT_SECONDS = 60;
 
 	private final AtomicBoolean started = new AtomicBoolean();
+
+	@Mod.EventHandler
+	public void construct(final FMLConstructionEvent event) {
+		LogWatch.begin();
+		((MinecraftAccessor) Minecraft.getMinecraft()).versionextra$defaultResourcePacks().add(0, new OtherPack());
+	}
 
 	@Mod.EventHandler
 	public void init(final FMLInitializationEvent event) {
@@ -71,10 +80,12 @@ public final class VersionExtraGameTestMod {
 			// Xvfb windows may never get focus; keep the game from pausing itself.
 			context.runOnClient(client -> client.gameSettings.pauseOnLostFocus = false);
 			StartQuestion.check(context);
+			LogWatch.checkProblems();
 			for (ClientGameTest test : selectedTests()) {
 				String name = test.getClass().getSimpleName();
 				ClientGameTestContext.LOGGER.info("Running {}", name);
 				test.run(context);
+				LogWatch.checkProblems();
 				ClientGameTestContext.LOGGER.info("{} passed", name);
 			}
 			ClientGameTestContext.LOGGER.info("All client game tests passed");
