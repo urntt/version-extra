@@ -293,6 +293,10 @@ public final class RealContent {
 		int[] runs = new int[length];
 		for (int index = 0; index < length; index++) {
 			runs[index] = buffer.readVarIntFromBuffer();
+			boolean isKind = index % 2 == 0;
+			if (runs[index] < 0 || isKind && runs[index] > names) {
+				throw new IllegalArgumentException("A section with " + names + " kinds of blocks cannot have a run with " + runs[index]);
+			}
 		}
 		return world -> this.blocks.fill(world, x, y, z, palette, runs);
 	}
