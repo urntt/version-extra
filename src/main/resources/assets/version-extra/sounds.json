@@ -3,17 +3,17 @@
 		"category": "block",
 		"sounds": [
 			{
-				"name": "minecraft:dig/glass1",
+				"name": "minecraft:random/glass1",
 				"volume": 0.7,
 				"pitch": 1.5
 			},
 			{
-				"name": "minecraft:dig/glass2",
+				"name": "minecraft:random/glass2",
 				"volume": 0.7,
 				"pitch": 1.5
 			},
 			{
-				"name": "minecraft:dig/glass3",
+				"name": "minecraft:random/glass3",
 				"volume": 0.7,
 				"pitch": 1.5
 			}
@@ -103,17 +103,17 @@
 		"category": "block",
 		"sounds": [
 			{
-				"name": "minecraft:dig/glass1",
+				"name": "minecraft:random/glass1",
 				"volume": 0.6,
 				"pitch": 1.6
 			},
 			{
-				"name": "minecraft:dig/glass2",
+				"name": "minecraft:random/glass2",
 				"volume": 0.6,
 				"pitch": 1.6
 			},
 			{
-				"name": "minecraft:dig/glass3",
+				"name": "minecraft:random/glass3",
 				"volume": 0.6,
 				"pitch": 1.6
 			}
@@ -413,17 +413,17 @@
 		"category": "block",
 		"sounds": [
 			{
-				"name": "minecraft:dig/glass1",
+				"name": "minecraft:random/glass1",
 				"volume": 0.5,
 				"pitch": 1.7
 			},
 			{
-				"name": "minecraft:dig/glass2",
+				"name": "minecraft:random/glass2",
 				"volume": 0.5,
 				"pitch": 1.7
 			},
 			{
-				"name": "minecraft:dig/glass3",
+				"name": "minecraft:random/glass3",
 				"volume": 0.5,
 				"pitch": 1.7
 			}
@@ -468,17 +468,17 @@
 		"category": "block",
 		"sounds": [
 			{
-				"name": "minecraft:dig/glass1",
+				"name": "minecraft:random/glass1",
 				"volume": 0.4,
 				"pitch": 1.8
 			},
 			{
-				"name": "minecraft:dig/glass2",
+				"name": "minecraft:random/glass2",
 				"volume": 0.4,
 				"pitch": 1.8
 			},
 			{
-				"name": "minecraft:dig/glass3",
+				"name": "minecraft:random/glass3",
 				"volume": 0.4,
 				"pitch": 1.8
 			}
@@ -603,17 +603,17 @@
 		"category": "block",
 		"sounds": [
 			{
-				"name": "minecraft:dig/glass1",
+				"name": "minecraft:random/glass1",
 				"volume": 0.3,
 				"pitch": 1.9
 			},
 			{
-				"name": "minecraft:dig/glass2",
+				"name": "minecraft:random/glass2",
 				"volume": 0.3,
 				"pitch": 1.9
 			},
 			{
-				"name": "minecraft:dig/glass3",
+				"name": "minecraft:random/glass3",
 				"volume": 0.3,
 				"pitch": 1.9
 			}
