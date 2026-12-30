@@ -60,7 +60,7 @@ Everything works as in Minecraft 26.4.1 unless noted. World generation stays 1.8
 
 The overworld reaches from -64 to 319 instead of from 0 to 255, in new and in old worlds. You can build, light, and live there as anywhere else. Bedrock stays where it is and nothing is generated below it, so the room below 0 is empty until you fill it, and in survival mode you only get there where bedrock is missing. The Nether and the End keep their heights.
 
-With [ViaForge](https://modrinth.com/mod/viaforge), you also see and use what newer servers have at these heights, on servers of 1.17 and later. At most, that is from -128 to 383.
+With [ViaForge](https://github.com/urntt/ViaForge), you also see and use what newer servers have at these heights, on servers of 1.17 and later. At most, that is from -128 to 383.
 
 Without this mod, such a world still opens in 1.8.9, but what is below 0 and above 255 is lost where 1.8.9 saves it again.
 
@@ -71,7 +71,7 @@ A 1.8.9 client can join newer servers with ViaForge or [ViaProxy](https://github
 - **On every such server:** items with their names, enchantments, and wear, in your hands, in windows, on other players and mobs, on the ground, and in item frames; wind charges; and thrown tridents, as long as whoever threw one still held it.
 - **If the server has [version](https://github.com/urntt/version) for its release, from 1.3.0 on:** also all other tridents, spectral arrows, the mod's blocks, the newer sounds, the songs in jukeboxes, the gusts of wind charges, and the four newer effects. With version for 1.8.9 on your side, you also see lingering clouds, what other players hold in the offhand, and how they use it.
 
-This only changes what you see and hear. The server decides what things do, and it still takes them for what it sent you. A few things therefore stay as they are without the mod: you cannot raise a shield of your own or look through a spyglass there, and purple shulker boxes look undyed with older releases of ViaVersion. What this mod does not have looks like whatever the translation makes of it. You only see blocks below 0 and above 255 with ViaForge. ViaForge is no longer updated, and servers of 26.3 and later sometimes disconnect its players with the message "Invalid move player packet received". ViaProxy with a current ViaBackwards does not have this problem.
+This only changes what you see and hear. The server decides what things do, and it still takes them for what it sent you. A few things therefore stay as they are without the mod: you cannot raise a shield of your own or look through a spyglass there, and purple shulker boxes look undyed with older releases of ViaVersion. What this mod does not have looks like whatever the translation makes of it. You only see blocks below 0 and above 255 with ViaForge. Use ViaForge 4.5.0 or newer: the original one is no longer updated, and servers of 26.3 and later sometimes disconnect its players with the message "Invalid move player packet received".
 
 ## Newer Sounds and Textures
 
@@ -189,7 +189,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 主世界的范围是 −64 到 319，而不是 0 到 255，新存档和旧存档都一样。你可以像在别处一样在那里建造、照明和生活。基岩的位置不变，它下面不会生成任何东西，所以 0 以下是空的，要由你自己填；在生存模式里，只有基岩有缺口的地方才下得去。下界和末地的高度不变。
 
-装上 [ViaForge](https://modrinth.com/mod/viaforge) 后，在 1.17 及以上的服务器上，你也能看到并使用这些高度里的东西，最多从 −128 到 383。
+装上 [ViaForge](https://github.com/urntt/ViaForge) 后，在 1.17 及以上的服务器上，你也能看到并使用这些高度里的东西，最多从 −128 到 383。
 
 不装本模组时，1.8.9 仍然能打开这样的存档，但在它重新保存过的地方，0 以下和 255 以上的内容会丢失。
 
@@ -200,7 +200,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **在所有这样的服务器上：** 物品（包括名称、附魔和损耗），不论在你手里、在界面里、在其他玩家和生物身上、在地上还是在物品展示框里；风弹；还有投出的三叉戟，前提是投掷者投出时手里还拿着它。
 - **如果服务器装了对应版本的 [version](https://github.com/urntt/version)（1.3.0 及以上）：** 还有其余所有三叉戟、光灵箭、本模组的方块、新版音效、唱片机里的歌、风弹爆开的阵风，以及四种新的状态效果。如果你还装了 1.8.9 版 version，也能看到滞留药水的云、其他玩家副手里的物品和他们怎样使用副手。
 
-这只改变你看到和听到的。东西有什么作用由服务器决定，服务器仍然把它们当作它发给你的东西。所以有几件事和没装本模组时一样：你在那里不能举起自己的盾牌，也不能用望远镜看；ViaVersion 版本较旧时，紫色潜影盒看起来没有染色。本模组没有的东西，看起来仍是转换后的样子。0 以下和 255 以上的方块只有用 ViaForge 时才看得到。ViaForge 已经不再更新，26.3 及以上的服务器有时会以“Invalid move player packet received”断开用它加入的玩家。ViaProxy 配合新版 ViaBackwards 没有这个问题。
+这只改变你看到和听到的。东西有什么作用由服务器决定，服务器仍然把它们当作它发给你的东西。所以有几件事和没装本模组时一样：你在那里不能举起自己的盾牌，也不能用望远镜看；ViaVersion 版本较旧时，紫色潜影盒看起来没有染色。本模组没有的东西，看起来仍是转换后的样子。0 以下和 255 以上的方块只有用 ViaForge 时才看得到。请用 ViaForge 4.5.0 或更新版本：原版已经不再更新，26.3 及以上的服务器有时会以“Invalid move player packet received”断开用它加入的玩家。
 
 ## 新版音效和材质
 

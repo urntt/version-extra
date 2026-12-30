@@ -100,9 +100,16 @@ repositories {
             includeGroup("org.spongepowered")
         }
     }
-    maven("https://api.modrinth.com/maven") {
+    // ViaForge is only on GitHub.
+    ivy("https://github.com/urntt/ViaForge/releases/download") {
+        patternLayout {
+            artifact("v[revision]/[module]-[revision].[ext]")
+        }
+        metadataSources {
+            artifact()
+        }
         content {
-            includeGroup("maven.modrinth")
+            includeModule("com.viaversion", "viaforge-mc189")
         }
     }
 }
@@ -119,7 +126,7 @@ dependencies {
     "gametestAnnotationProcessor"("org.spongepowered:mixin:$mixin_processor_version:processor")
 
     // Optional: the mod loads without it.
-    modCompileOnly("maven.modrinth:viaforge:$viaforge_version")
+    modCompileOnly("com.viaversion:viaforge-mc189:$viaforge_version")
 
     testImplementation(platform("org.junit:junit-bom:$junit_version"))
     testImplementation("org.junit.jupiter:junit-jupiter")

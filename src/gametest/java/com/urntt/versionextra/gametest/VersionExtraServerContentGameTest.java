@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
@@ -33,6 +34,7 @@ import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.init.Blocks;
@@ -49,6 +51,7 @@ import net.minecraft.scoreboard.ScoreObjective;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.internal.FMLProxyPacket;
 
 /**
@@ -62,7 +65,10 @@ final class VersionExtraServerContentGameTest implements ClientGameTest {
 	/** The number of the entity in the messages. */
 	private static final int NUMBER = 300;
 	private static final int FAR = 0xffff;
+	/** That of whoever has shot it. */
+	private static final int OWNER = 301;
 	private static final int SHULKER_BULLET = 67;
+	private static final int WITHER_SKULL = 66;
 	private static final String POSITION = " 3ff8000000000000 4034000000000000 3fd0000000000000 ";
 	private static final String NO_MOTION = "0000000000000000 0000000000000000 0000000000000000";
 	private static final String SEEN = POSITION + "42b40000 c2340000 " + NO_MOTION + " 00 00 ";
@@ -181,6 +187,7 @@ final class VersionExtraServerContentGameTest implements ClientGameTest {
 				"a block that the mod lacks should change nothing"));
 		checkMoves(context);
 		checkNumberUsedAgain(context);
+		checkWindCharges(context);
 		context.runOnClient(client -> client.theWorld.removeEntityFromWorld(NUMBER));
 	}
 
@@ -230,6 +237,50 @@ final class VersionExtraServerContentGameTest implements ClientGameTest {
 			LOGGER.info("The pig with the number of an earlier shulker bullet is {}", entity);
 			check(entity == pig, "a pig should not become a wind charge, but is " + entity);
 			client.theWorld.removeEntityFromWorld(NUMBER);
+		});
+	}
+
+	/** What ViaRewind makes of wind charges: shulker bullets in older releases, wither skulls in newer ones. */
+	private static void checkWindCharges(final ClientGameTestContext context) {
+		String seen = "";
+		for (int type : new int[] {SHULKER_BULLET, WITHER_SKULL}) {
+			seen += type + ": ";
+			seen += appear(context, type, null, 0.7, 0.7) + " ";
+			seen += appear(context, type, EntityPig::new, 1.5, 1.5) + " ";
+			// Bullets and skulls that get faster on their way.
+			seen += appear(context, type, null, 0.15, 1.0) + " ";
+			seen += appear(context, type, EntityPig::new, 0.1, 1.0) + " ";
+		}
+		// A skull that has been on its way for a while when the player gets there.
+		seen += appear(context, WITHER_SKULL, EntityWither::new, 1.5, 1.5);
+		LOGGER.info("What shulker bullets and wither skulls are: {}", seen);
+		check(seen.equals("67: EntityWindCharge EntityWindCharge nothing nothing 66: EntityWindCharge EntityWindCharge EntityWitherSkull EntityWitherSkull EntityWitherSkull"),
+				"only what starts fast and is not a wither's should be a wind charge, but they are " + seen);
+	}
+
+	/** Tells the client of an entity as ViaRewind does, which sends the speed on its own if there is no {@code owner}, and then of its {@code later} speed. */
+	private static String appear(final ClientGameTestContext context, final int type, final Function<World, Entity> owner, final double first,
+			final double later) {
+		context.runOnClient(client -> {
+			EntityPig told = new EntityPig(client.theWorld);
+			told.setEntityId(NUMBER);
+			told.setPosition(3.5, GROUND + 3.0, 3.5);
+			told.motionY = first;
+			if (owner == null) {
+				client.getNetHandler().handleSpawnObject(new S0EPacketSpawnObject(told, type, 0));
+				client.getNetHandler().handleEntityVelocity(new S12PacketEntityVelocity(NUMBER, 0.0, first, 0.0));
+			} else {
+				client.theWorld.addEntityToWorld(OWNER, owner.apply(client.theWorld));
+				client.getNetHandler().handleSpawnObject(new S0EPacketSpawnObject(told, type, OWNER));
+			}
+		});
+		context.waitTicks(MOVE_TICKS);
+		return context.computeOnClient(client -> {
+			client.getNetHandler().handleEntityVelocity(new S12PacketEntityVelocity(NUMBER, 0.0, later, 0.0));
+			Entity entity = client.theWorld.getEntityByID(NUMBER);
+			client.theWorld.removeEntityFromWorld(NUMBER);
+			client.theWorld.removeEntityFromWorld(OWNER);
+			return entity == null ? "nothing" : entity.getClass().getSimpleName();
 		});
 	}
 

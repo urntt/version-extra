@@ -21,6 +21,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import net.minecraft.client.Minecraft;
@@ -35,6 +37,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityWitherSkull;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.Item;
@@ -57,10 +60,9 @@ final class VersionExtraTranslatedGameTest implements ClientGameTest {
 	private static final String OWN_VERSION = "1.8.x";
 	/** What came after the server's version. */
 	private static final List<String> NEWER = Arrays.asList("music_disc_bounce", "music_disc_flurry");
-	/** ViaForge's release of ViaVersion does not tell it from the undyed one, unlike newer ones. */
-	private static final String PURPLE_BOX = "purple_shulker_box";
-	private static final String UNDYED_BOX = "shulker_box";
 	private static final int SETTLE_TICKS = 10;
+	/** Within these, bullets and skulls get faster than the slowest wind charges. */
+	private static final int FASTER_TICKS = 25;
 	/** A block that tells whether the client is up to date. */
 	private static final BlockPos MARK = new BlockPos(-8, -50, 8);
 	private static final int FIRST_SLOT = 9;
@@ -127,8 +129,7 @@ final class VersionExtraTranslatedGameTest implements ClientGameTest {
 					ItemStack stack = client.thePlayer.inventory.getStackInSlot(FIRST_SLOT + slot);
 					String seen = stack == null ? "nothing" : name(OriginalItems.shown(stack));
 					String text = stack == null ? "" : stack.getDisplayName();
-					String expected = some.get(slot).equals(PURPLE_BOX) ? UNDYED_BOX : some.get(slot);
-					if (!seen.equals(expected) || stack.hasDisplayName() || !text.equals(OriginalItems.shown(stack).getItem()
+					if (!seen.equals(some.get(slot)) || stack.hasDisplayName() || !text.equals(OriginalItems.shown(stack).getItem()
 							.getItemStackDisplayName(OriginalItems.shown(stack))) || stack.getItem() == OriginalItems.shown(stack).getItem()) {
 						wrong.add(some.get(slot) + " is " + seen + " called " + text + ", sent as " + stack);
 					}
@@ -219,7 +220,10 @@ final class VersionExtraTranslatedGameTest implements ClientGameTest {
 				"the book should have two enchantments, not " + seen);
 
 		ItemStack sword = give(context, server, player, "diamond_sword");
-		check(sword.getItem() == net.minecraft.init.Items.diamond_sword && !sword.hasTagCompound(), "a sword of both games should stay itself, not " + sword);
+		seen = text(context, sword);
+		LOGGER.info("The sword: {} {}", sword.getTagCompound(), seen);
+		ItemStack held = context.computeOnClient(client -> client.thePlayer.inventory.getStackInSlot(0));
+		check(sword == held && sword.getItem() == net.minecraft.init.Items.diamond_sword, "a sword of both games should stay itself, not " + sword);
 	}
 
 	private static String describe(final ItemStack stack) {
@@ -306,15 +310,20 @@ final class VersionExtraTranslatedGameTest implements ClientGameTest {
 
 	private static void checkEntities(final ClientGameTestContext context, final DedicatedServer server) {
 		String at = " " + GROUND + ".0 8.5 ";
-		server.run("summon shulker_bullet 3.5 -50 8.5 {Motion:[0.0,0.15,0.0]}", "Summoned new Shulker Bullet");
+		// Bullets that aim at nobody fall, and skulls get faster by themselves.
+		checkNoWindCharge(context, server, "shulker_bullet", "Motion:[0.0,0.15,0.0]");
+		checkNoWindCharge(context, server, "wither_skull", "Motion:[0.0,0.1,0.0]");
+		server.run("summon wither 0.5 " + GROUND + ".0 16.5 {NoAI:1b,Silent:1b,UUID:[I;1,2,3,6]}", "Summoned new Wither");
 		waitUntilTold(context, server);
-		check(context.computeOnClient(client -> find(client, EntityWindCharge.class) == null), "a shulker bullet should not become a wind charge");
-		checkWindCharge(context, server, "breeze_wind_charge", 0.7);
+		checkNoWindCharge(context, server, "wither_skull", "Owner:[I;1,2,3,6],Motion:[0.0,1.5,0.0]");
+		checkWindCharge(context, server, "breeze_wind_charge", 0.7, "");
 		context.takeScreenshot("version-extra-translated-wind-charge");
-		checkWindCharge(context, server, "wind_charge", 1.5);
+		checkWindCharge(context, server, "wind_charge", 1.5, "");
 
 		server.run("summon zombie 5.5" + at + "{NoAI:1b,Silent:1b,UUID:[I;1,2,3,4],equipment:{mainhand:{id:\"trident\","
 				+ "components:{enchantments:{loyalty:2}}}}}", "Summoned new Zombie");
+		waitUntilTold(context, server);
+		checkWindCharge(context, server, "wind_charge", 1.5, ",Owner:[I;1,2,3,4]");
 		server.run("summon zombie -5.5" + at + "{NoAI:1b,Silent:1b,UUID:[I;1,2,3,5],equipment:{mainhand:{id:\"bow\"}}}", "Summoned new Zombie");
 		waitUntilTold(context, server);
 		server.run("summon arrow -5.5 -50.0 8.5 {Owner:[I;1,2,3,5],NoGravity:1b,Motion:[0.0,0.05,0.0]}", "Summoned new Arrow");
@@ -329,11 +338,27 @@ final class VersionExtraTranslatedGameTest implements ClientGameTest {
 		check(context.computeOnClient(client -> find(client, EntitySpectralArrow.class) == null), "no arrow should be a spectral one");
 	}
 
+	/** One that starts with a speed, and may be a lot faster after a while. */
+	private static void checkNoWindCharge(final ClientGameTestContext context, final DedicatedServer server, final String kind, final String data) {
+		server.run("summon " + kind + " 3.5 -50 8.5 {" + data + "}", "Summoned new");
+		Set<String> seen = new TreeSet<>();
+		for (int tick = 0; tick < FASTER_TICKS; tick++) {
+			context.waitTick();
+			context.runOnClient(client -> client.theWorld.loadedEntityList.stream()
+					.filter(entity -> entity instanceof EntityWindCharge || entity instanceof EntityWitherSkull)
+					.forEach(entity -> seen.add(entity.getClass().getSimpleName())));
+		}
+		LOGGER.info("A {} with {} is {}", kind, data, seen);
+		check(!seen.contains("EntityWindCharge") && (seen.contains("EntityWitherSkull") || !kind.equals("wither_skull")),
+				"a " + kind + " with " + data + " should not become " + seen);
+		server.run("kill @e[type=" + kind + "]", "");
+	}
+
 	/** One that flies straight up, where nothing is in the way, and does not get faster, like those that players throw. */
-	private static void checkWindCharge(final ClientGameTestContext context, final DedicatedServer server, final String kind, final double speed) {
-		server.run("kill @e[type=!player,type=!armor_stand,type=!item_frame,type=!item]", "");
+	private static void checkWindCharge(final ClientGameTestContext context, final DedicatedServer server, final String kind, final double speed, final String more) {
+		server.run("kill @e[type=!player,type=!armor_stand,type=!item_frame,type=!item,type=!zombie]", "");
 		context.waitFor("no wind charge", client -> find(client, EntityWindCharge.class) == null);
-		server.run("summon " + kind + " 3.5 -56.0 8.5 {Motion:[0.0," + speed + ",0.0],acceleration_power:0.0}", "Summoned new");
+		server.run("summon " + kind + " 3.5 -56.0 8.5 {Motion:[0.0," + speed + ",0.0],acceleration_power:0.0" + more + "}", "Summoned new");
 		context.waitFor("a " + kind + " with a speed of " + speed, client -> find(client, EntityWindCharge.class) != null);
 		double shown = context.computeOnClient(client -> find(client, EntityWindCharge.class).motionY);
 		LOGGER.info("The {} with a speed of {} rises with a speed of {}", kind, speed, shown);
