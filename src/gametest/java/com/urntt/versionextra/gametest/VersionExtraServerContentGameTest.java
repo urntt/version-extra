@@ -372,6 +372,7 @@ final class VersionExtraServerContentGameTest implements ClientGameTest {
 	}
 
 	private static void checkWhatMakesNoSense(final ClientGameTestContext context) {
+		LogWatch.expect("^Ignored a malformed message about the server's content");
 		tell(context, "63", "", "01 ac02 'tri", "05 ffffffff 00000001 00000002 ffffffff0f", "05 ffffffff 00000001 00000002 01 'minecraft:barrel' 02 05 01",
 				"06 ffffffff 00000014 00000003 'minecraft:barrel[facing'", "03 ac02 'oozing' 01 01 01 00");
 		tell(context, "06 ffffffff 00000014 00000003 'minecraft:barrel[facing=south,open=true]'");

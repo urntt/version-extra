@@ -71,6 +71,22 @@ final class VersionExtraBothModsGameTest implements ClientGameTest {
 		});
 	}
 
+	/** Chooses the version of all features of the other mod, if it is there. */
+	static void chooseAll(final ClientGameTestContext context, final String version) {
+		if (!Loader.isModLoaded("version")) {
+			return;
+		}
+		context.runOnClient(client -> {
+			try {
+				Class<?> versions = Class.forName(PACKAGE + "feature.GameVersion");
+				Object config = Class.forName(PACKAGE + "client.ClientProxy").getMethod("config").invoke(null);
+				config.getClass().getMethod("applyPreset", versions).invoke(config, versions.getField(version).get(null));
+			} catch (ReflectiveOperationException e) {
+				throw new AssertionError(e);
+			}
+		});
+	}
+
 	/** The names of the sounds that the other mod shows. */
 	private static String subtitles(final Minecraft client) {
 		try {
