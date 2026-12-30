@@ -8,6 +8,7 @@ import static com.urntt.versionextra.gametest.TestWorld.GROUND;
 import static com.urntt.versionextra.gametest.TestWorld.player;
 import static com.urntt.versionextra.gametest.TestWorld.world;
 
+import com.urntt.versionextra.client.assets.DiscMusic;
 import com.urntt.versionextra.client.assets.NewerAssetsAccess;
 import com.urntt.versionextra.item.ExtraItems;
 import com.urntt.versionextra.record.MusicDisc;
@@ -35,6 +36,7 @@ import net.minecraft.entity.projectile.EntityLargeFireball;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemRecord;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
@@ -196,7 +198,13 @@ final class VersionExtraDiscsGameTest implements ClientGameTest {
 			check(event != null && event.getSoundCategory() == SoundCategory.RECORDS && event.cloneEntry().isStreamingSound()
 					&& event.cloneEntry().getSoundPoolEntryLocation().toString().equals("version-extra:sounds/records/" + disc.song() + ".ogg"),
 					"the game should know the music of " + disc);
+			// What OptiFine asks for, where Forge asks the disc.
+			String name = "records." + ((ItemRecord) ExtraItems.musicDisc(disc)).recordName;
+			check(DiscMusic.soundOf(new ResourceLocation(name)).toString().equals("version-extra:" + disc.sound()),
+					"the sound of " + disc + " should be found by the name " + name);
 		}
+		ResourceLocation older = new ResourceLocation("records.cat");
+		check(DiscMusic.soundOf(older).equals(older), "the discs of 1.8.9 should keep their sounds");
 	}
 
 	/** The other tests declined all downloads. */

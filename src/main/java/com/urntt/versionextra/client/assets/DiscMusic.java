@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemRecord;
 import net.minecraft.util.BlockPos;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
 /**
@@ -63,6 +64,12 @@ public final class DiscMusic {
 			thread.start();
 		}
 		return true;
+	}
+
+	/** The sound of the disc that 1.8.9 knows by the name {@code sound}, or {@code sound} if that is none of the mod's. */
+	public static ResourceLocation soundOf(final ResourceLocation sound) {
+		ItemRecord disc = ItemRecord.getRecord(sound.getResourcePath());
+		return disc instanceof ItemMusicDisc ? disc.getRecordResource(sound.getResourcePath()) : sound;
 	}
 
 	/** The file that {@code record} plays, or {@code null} if it is none of the mod's. */
