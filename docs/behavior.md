@@ -313,6 +313,7 @@ Forge keeps no statistics of mods' items in 1.8.9, so how often the content was 
   - *Saves.* The new sections, the heights of columns, and what still has to happen there are saved beside 1.8.9's data (`SavedSections`), since vanilla could not load a chunk that has them in its own lists.
   - *Packets.* A chunk with something at the new heights has a flag that says so and 32 bits for its sections instead of 16 (`ChunkBytes`). All others are sent just as 1.8.9 sends them. Sections without blocks but with light of their own are sent, too, which 1.8.9 leaves out. 1.8.9 sends up to ten chunks in one packet, which full ones may only just fit into; a packet has as many sections as before, so fewer of the full ones (`SentChunksMixin`).
   - *The rest* is light, blocks that fall, grow, freeze, spread, or are pushed, beacons, portals, commands, where mobs spawn, walk, and teleport to, maps, the void, and what the client draws.
+  - *The sky* of 1.8.9 surrounds a player below the horizon, which is at 63, or at 0 in a flat world, with black. Where the world goes on below 0, it has the color of the fog there, as in 26.4.1 (`LowSkyMixin`).
   - *OptiFine* draws the world with code of its own. `core/MixinPlugin` chooses the mixins for it (`mixin/client/height/vanilla` and `optifine`). From HD U L5 on, it finds out how high the world goes and draws nothing above that, but expects 256 until it knows.
 - **Nothing is generated there.** Bedrock stays at 0 to 4. The world makes its trees as 1.8.9 does; those that grow later use the new heights (`Growth`).
 - **Newer servers.** ViaForge leaves out what is below 0 and above 255 where it translates from 1.17 to 1.16. `client/compat/viaforge/NewerHeights` lets single changes pass there. The sections of whole chunks, for which 1.8.9's packets have no room, come as a chunk of their own with a place far outside of every world (`FarChunks`), which `FarSections` puts into the real one before the game sees it.
@@ -322,7 +323,7 @@ Forge keeps no statistics of mods' items in 1.8.9, so how often the content was 
   - The colored beam of a beacon below 0 needs up to four seconds to show a changed glass.
   - A server whose `max-build-height` is below 256 keeps it.
   - On newer servers, worlds are shown from -128 to 383 at the most, and flower pots at the new heights look empty.
-- **Measured.** Blocks, their data, light, biomes, and entities at all heights after they were saved, loaded, sent, and changed one by one and many at once; that a chunk is the same as vanilla's if it has nothing there; each of the rules above at the lowest and the highest place; what is drawn there; old worlds; a server with the mod and one without it; and the same on Mojang's server of 1.21.11, whose flat world begins at -64.
+- **Measured.** Blocks, their data, light, biomes, and entities at all heights after they were saved, loaded, sent, and changed one by one and many at once; that a chunk is the same as vanilla's if it has nothing there; each of the rules above at the lowest and the highest place; what is drawn there, and the color of the sky below the horizon; old worlds; a server with the mod and one without it; and the same on Mojang's server of 1.21.11, whose flat world begins at -64.
 
 ## Newer Servers
 

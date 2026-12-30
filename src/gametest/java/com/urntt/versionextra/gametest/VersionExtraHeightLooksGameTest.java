@@ -51,6 +51,7 @@ final class VersionExtraHeightLooksGameTest implements ClientGameTest {
 		checkLight(context);
 		checkBorder(context);
 		checkFog(context);
+		checkSky(context);
 		context.runOnClient(client -> client.gameSettings.hideGUI = false);
 		context.leaveWorld();
 	}
@@ -232,6 +233,39 @@ final class VersionExtraHeightLooksGameTest implements ClientGameTest {
 			check(high > 0.3F && low == high, "the fog should not be darker below 0");
 			check(Math.abs(bottom - high / 4) < 0.01F, "but at the bottom");
 		});
+	}
+
+	/** Where there is nothing to see below 0, one sees the fog, and not black. */
+	private static void checkSky(final ClientGameTestContext context) {
+		for (int pitch : new int[] {10, 45, 90}) {
+			context.runCommand("tp @a 200.5 -20 200.5 0 " + pitch);
+			context.waitFor("the player below the world", client -> Math.abs(client.thePlayer.posY + 20.0) < 0.1 && client.thePlayer.posX > 200.0);
+			waitForAnswer(context, 10);
+			context.waitForFrames(5);
+			int seen = colorInMiddle(context.takeScreenshot("version-extra-height-sky-" + pitch));
+			int fog = context.computeOnClient(client -> color(client, "fogColorRed") << 16 | color(client, "fogColorGreen") << 8 | color(client, "fogColorBlue"));
+			LOGGER.info("Looking down by {} degrees at -20, one sees the color {}, with fog of the color {}", pitch, Integer.toHexString(seen),
+					Integer.toHexString(fog));
+			check((fog & 255) > 100 && isClose(seen, fog), "one should see the fog and not the color " + Integer.toHexString(seen));
+		}
+	}
+
+	private static int color(final Minecraft client, final String part) {
+		return Math.round((float) Internals.get(client.entityRenderer, EntityRenderer.class, part) * 255.0F);
+	}
+
+	private static int colorInMiddle(final File screenshot) {
+		try {
+			BufferedImage image = ImageIO.read(screenshot);
+			return image.getRGB(image.getWidth() / 2, image.getHeight() / 2) & 0xFFFFFF;
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private static boolean isClose(final int first, final int second) {
+		return Math.abs((first >> 16) - (second >> 16)) <= 2 && Math.abs((first >> 8 & 255) - (second >> 8 & 255)) <= 2
+				&& Math.abs((first & 255) - (second & 255)) <= 2;
 	}
 
 	private static float fog(final Minecraft client, final Entity viewer, final double height) {

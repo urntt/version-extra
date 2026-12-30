@@ -118,6 +118,8 @@
     "client.height.DrawnBlocksMixin",
     "client.height.DrawnWorldMixin",
     "client.height.FarChunksMixin",
+    "client.height.FogColorAccessor",
+    "client.height.LowSkyMixin",
     "client.height.ReceivedChunkMixin",
     "client.height.SpawnedPlayerMixin",
     "client.height.ViewFrustumMixin",
