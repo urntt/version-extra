@@ -131,6 +131,7 @@ The mod version itself follows [Semantic Versioning](https://semver.org/); the `
 
 - Keep documentation aligned with the code. When a code change affects documented behavior, APIs, architecture, configuration, workflows, or usage, update the relevant documentation in the same change.
 - Keep each document's responsibility clear. For example, use `README.md` for project overview and usage, and `VISION.md` for product direction, architectural principles, or long-term decisions.
+- `README.md` lists the content in a table for each kind, in both languages, and an item's name links to its section in `docs/behavior.md`. `DocumentsTest` checks that every link in the documents leads somewhere.
 - Always specify a language identifier for fenced code blocks in Markdown.
 
 ## Language
