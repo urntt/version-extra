@@ -51,6 +51,7 @@
     "height.GrownMushroomMixin",
     "height.GrownTreeMixin",
     "height.HugeTreeMixin",
+    "height.KnownClassesMixin",
     "height.MapColorsMixin",
     "height.MinecartVoidMixin",
     "height.PathMixin",

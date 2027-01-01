@@ -14,7 +14,10 @@ import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import java.util.Arrays;
+import java.util.ConcurrentModificationException;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
@@ -38,6 +41,7 @@ import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ClassInheritanceMultiMap;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
@@ -81,7 +85,25 @@ final class VersionExtraHeightGameTest implements ClientGameTest {
 		checkEntities(context);
 		checkSaved(context);
 		checkFullChunks(context);
+		checkSharedClasses(context);
 		context.leaveWorld();
+	}
+
+	/** A chunk must not be lost because the other side looks up entities of a new class while it is made. */
+	private static void checkSharedClasses(final ClientGameTestContext context) {
+		context.runOnClient(client -> {
+			Set<?> known = (Set<?>) Internals.get(null, ClassInheritanceMultiMap.class, "field_181158_a");
+			check(!known.isEmpty(), "the game should know classes of entities by now");
+			int before = known.size();
+			Iterator<?> classes = known.iterator();
+			new ClassInheritanceMultiMap<>(Object.class).getByClass(VersionExtraHeightGameTest.class).iterator();
+			check(known.size() == before + 1, "looking up a new class should add it");
+			try {
+				classes.next();
+			} catch (ConcurrentModificationException e) {
+				check(false, "the client and the server should be able to use the list of classes at the same time");
+			}
+		});
 	}
 
 	/** Looks at the same on both sides. */
