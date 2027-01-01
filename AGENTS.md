@@ -55,7 +55,8 @@ The mod version itself follows [Semantic Versioning](https://semver.org/); the `
   - the block of amethyst, budding amethyst, buds, and clusters, tinted glass, and the spyglass; the turtle shell with the scute, the potion of the turtle master, and the spectral arrow;
   - 11 music discs and the disc fragment: Tears and Lava Chicken as 26.4.1 gives them in survival, the others only in creative mode and with commands;
   - the breeze rod, the wind charge, and the potions of wind charging, weaving, oozing, and infestation; the shulker shell and shulker boxes; bundles, all in 16 colors;
-  - the observer, concrete with its powder, glazed terracotta, the barrel, the blast furnace, which takes stone instead of smooth stone, the smoker, the campfire, and the stonecutter.
+  - the observer, concrete with its powder, glazed terracotta, the barrel, the blast furnace, which takes stone instead of smooth stone, the smoker, the campfire, and the stonecutter;
+  - the magma block, crafted from magma cream.
 
   They decided against the breeze and the shulker: no new mobs. Ask before adding anything else.
 - **World generation stays 1.8.9's.** Nothing new is generated and no chest holds anything new: no ancient debris, no smithing templates. What 26.4.1 only gives there or from creatures 1.8.9 lacks cannot be had in survival, only in creative mode and with commands. Do not invent another way to get it.
