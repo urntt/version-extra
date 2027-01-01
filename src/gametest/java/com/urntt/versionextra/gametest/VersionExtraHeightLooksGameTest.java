@@ -243,18 +243,22 @@ final class VersionExtraHeightLooksGameTest implements ClientGameTest {
 			waitForAnswer(context, 10);
 			context.waitForFrames(5);
 			int seen = colorInMiddle(context.takeScreenshot("version-extra-height-sky-" + pitch));
-			int fog = context.computeOnClient(client -> color(client, "fogColorRed") << 16 | color(client, "fogColorGreen") << 8 | color(client, "fogColorBlue"));
+			int fog = context.computeOnClient(VersionExtraHeightLooksGameTest::fogColor);
 			LOGGER.info("Looking down by {} degrees at -20, one sees the color {}, with fog of the color {}", pitch, Integer.toHexString(seen),
 					Integer.toHexString(fog));
 			check((fog & 255) > 100 && isClose(seen, fog), "one should see the fog and not the color " + Integer.toHexString(seen));
 		}
 	}
 
+	static int fogColor(final Minecraft client) {
+		return color(client, "fogColorRed") << 16 | color(client, "fogColorGreen") << 8 | color(client, "fogColorBlue");
+	}
+
 	private static int color(final Minecraft client, final String part) {
 		return Math.round((float) Internals.get(client.entityRenderer, EntityRenderer.class, part) * 255.0F);
 	}
 
-	private static int colorInMiddle(final File screenshot) {
+	static int colorInMiddle(final File screenshot) {
 		try {
 			BufferedImage image = ImageIO.read(screenshot);
 			return image.getRGB(image.getWidth() / 2, image.getHeight() / 2) & 0xFFFFFF;
@@ -263,7 +267,7 @@ final class VersionExtraHeightLooksGameTest implements ClientGameTest {
 		}
 	}
 
-	private static boolean isClose(final int first, final int second) {
+	static boolean isClose(final int first, final int second) {
 		return Math.abs((first >> 16) - (second >> 16)) <= 2 && Math.abs((first >> 8 & 255) - (second >> 8 & 255)) <= 2
 				&& Math.abs((first & 255) - (second & 255)) <= 2;
 	}

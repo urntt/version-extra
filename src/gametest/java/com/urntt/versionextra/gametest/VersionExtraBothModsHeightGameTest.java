@@ -22,6 +22,7 @@ import net.minecraftforge.fml.common.Loader;
 final class VersionExtraBothModsHeightGameTest implements ClientGameTest {
 	private static final String PACKAGE = "com.urntt.version.";
 	private static final String[] RULES = {"EXECUTE_COMMAND", "WATERLOGGING"};
+	private static final String SKY = "SKY_BELOW";
 	private static final int X = 9;
 	private static final int Z = 9;
 	/** Two of them would be at the same place if a chunk only counted 256 heights. */
@@ -44,6 +45,7 @@ final class VersionExtraBothModsHeightGameTest implements ClientGameTest {
 		checkSurfaces(context);
 		checkWater(context);
 		checkChunkBorders(context);
+		checkSky(context);
 		for (String rule : RULES) {
 			choose(context, rule, OLDER);
 		}
@@ -139,6 +141,32 @@ final class VersionExtraBothModsHeightGameTest implements ClientGameTest {
 
 	private static void water(final World world, final String action, final BlockPos pos) {
 		Internals.call(Internals.method(other("water.Waterlogging"), action, World.class, BlockPos.class), null, world, pos);
+	}
+
+	/**
+	 * The newer sky ends higher above the horizon for those below the world, which starts at -64 here. Elsewhere, and in 1.8.9,
+	 * a part of it is still seen there through the fog.
+	 */
+	private static void checkSky(final ClientGameTestContext context) {
+		// The crosshair would be in the middle.
+		context.runOnClient(client -> client.gameSettings.hideGUI = true);
+		choose(context, SKY, NEWER);
+		check(isFogAboveHorizon(context, -70), "below the world, the fog should cover what is 9 degrees above the horizon");
+		check(!isFogAboveHorizon(context, -20), "in the world, the fog should not cover what is 9 degrees above the horizon");
+		choose(context, SKY, OLDER);
+		check(!isFogAboveHorizon(context, -70), "1.8.9's sky should not be covered above the horizon");
+		context.runOnClient(client -> client.gameSettings.hideGUI = false);
+	}
+
+	private static boolean isFogAboveHorizon(final ClientGameTestContext context, final int height) {
+		context.runCommand("tp @a 200.5 " + height + " 200.5 0 -9");
+		context.waitFor("the player at " + height, client -> Math.abs(client.thePlayer.posY - height) < 0.1 && client.thePlayer.posX > 200.0);
+		TestWorld.waitForAnswer(context, 10);
+		context.waitForFrames(5);
+		int seen = VersionExtraHeightLooksGameTest.colorInMiddle(context.takeScreenshot("version-extra-both-mods-sky" + height));
+		int fog = context.computeOnClient(VersionExtraHeightLooksGameTest::fogColor);
+		LOGGER.info("Looking up by 9 degrees at {}, one sees the color {}, with fog of the color {}", height, Integer.toHexString(seen), Integer.toHexString(fog));
+		return VersionExtraHeightLooksGameTest.isClose(seen, fog);
 	}
 
 	/** The lines around chunks go from the bottom of the world to its top. */
