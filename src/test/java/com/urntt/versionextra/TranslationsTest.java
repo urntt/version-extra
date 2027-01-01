@@ -59,7 +59,7 @@ class TranslationsTest {
 	private static final Path CODE = Paths.get("src/main/java");
 	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:container|item|record)\\.version-extra\\.[a-z_.0-9]+[a-z])\"");
 	/** The causes of death that 1.8.9 does not have, each alone and with someone who fought the player. */
-	private static final List<String> DEATHS = Arrays.asList("fireworks", "flyIntoWall");
+	private static final List<String> DEATHS = Arrays.asList("hotFloor", "fireworks", "flyIntoWall");
 	/** The hits that 1.8.9 does not have, each alone and with the name of the weapon. */
 	private static final List<String> HITS = Arrays.asList("mace_smash", "spear", "trident");
 	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("title", "question", "otherwise", "download", "retry",

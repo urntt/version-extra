@@ -15,6 +15,7 @@ import com.urntt.versionextra.furnace.FastFurnace;
 import com.urntt.versionextra.furnace.TileEntityFastFurnace;
 import com.urntt.versionextra.grindstone.BlockGrindstone;
 import com.urntt.versionextra.mace.BlockHeavyCore;
+import com.urntt.versionextra.magma.BlockMagma;
 import com.urntt.versionextra.netherite.BlockOfNetherite;
 import com.urntt.versionextra.observer.BlockObserver;
 import com.urntt.versionextra.ore.BlockOfRawOre;
@@ -67,6 +68,7 @@ public final class ExtraBlocks {
 	public static final Block AMETHYST_CLUSTER = add("amethyst_cluster",
 			new BlockAmethystCluster(7, 10, 5, ExtraSounds.AMETHYST_CLUSTER), 1.5F, 1.5F);
 	public static final Block TINTED_GLASS = add("tinted_glass", new BlockTintedGlass(), 0.3F, 0.3F);
+	public static final Block MAGMA_BLOCK = add("magma_block", new BlockMagma(), 0.5F, 0.5F);
 	public static final Block OBSERVER = add("observer", new BlockObserver(), 3.0F, 3.0F);
 	public static final Block BLAST_FURNACE = add("blast_furnace", new BlockFastFurnace(FastFurnace.BLAST_FURNACE), 3.5F, 3.5F);
 	public static final Block SMOKER = add("smoker", new BlockFastFurnace(FastFurnace.SMOKER), 3.5F, 3.5F);

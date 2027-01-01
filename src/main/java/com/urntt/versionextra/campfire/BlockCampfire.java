@@ -2,6 +2,7 @@ package com.urntt.versionextra.campfire;
 
 import com.urntt.versionextra.VersionExtraMod;
 import com.urntt.versionextra.block.ExtraBlocks;
+import com.urntt.versionextra.compat.VersionForge;
 import com.urntt.versionextra.projectile.Hittable;
 import com.urntt.versionextra.sound.ExtraSounds;
 import java.util.Random;
@@ -208,7 +209,8 @@ public final class BlockCampfire extends BlockContainer implements Hittable {
 	/** It hurts who stands on it, but does not set anyone on fire. */
 	@Override
 	public void onEntityCollidedWithBlock(final World world, final BlockPos pos, final IBlockState state, final Entity entity) {
-		if (state.getValue(LIT) && entity instanceof EntityLivingBase && !entity.isImmuneToFire()) {
+		if (state.getValue(LIT) && entity instanceof EntityLivingBase && !entity.isImmuneToFire()
+				&& !VersionForge.standsHeat((EntityLivingBase) entity)) {
 			entity.attackEntityFrom(DamageSource.inFire, DAMAGE);
 		}
 	}

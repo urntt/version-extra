@@ -181,6 +181,7 @@ public final class ExtraRecipes {
 		ItemStack stone = new ItemStack(Blocks.stone);
 		GameRegistry.addRecipe(new ItemStack(ExtraBlocks.BLAST_FURNACE), "III", "IXI", "###", 'I', Items.iron_ingot, 'X', Blocks.furnace, '#', stone);
 		GameRegistry.addRecipe(new ShapedOreRecipe(ExtraBlocks.SMOKER, " # ", "#X#", " # ", '#', LOGS, 'X', Blocks.furnace));
+		GameRegistry.addRecipe(new ItemStack(ExtraBlocks.MAGMA_BLOCK), "##", "##", '#', Items.magma_cream);
 		GameRegistry.addRecipe(new ItemStack(ExtraBlocks.OBSERVER), "###", "RRQ", "###", '#', Blocks.cobblestone, 'R', Items.redstone,
 				'Q', Items.quartz);
 		GameRegistry.addRecipe(new ShapedOreRecipe(ExtraBlocks.CAMPFIRE, " S ", "SCS", "LLL", 'S', STICK,

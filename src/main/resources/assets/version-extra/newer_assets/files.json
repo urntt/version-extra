@@ -2130,6 +2130,12 @@
 			"offset": 12503445,
 			"compressed": 287
 		},
+		"textures/block/magma.png": {
+			"sha1": "72e4a688a08b93bd52bbf90c8881cd56942f397a",
+			"size": 416,
+			"offset": 12505263,
+			"compressed": 421
+		},
 		"textures/block/medium_amethyst_bud.png": {
 			"sha1": "9165d51f8bb8250e3c99708540089dd26e54e703",
 			"size": 145,

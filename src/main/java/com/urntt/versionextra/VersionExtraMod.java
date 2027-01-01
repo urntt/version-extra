@@ -17,6 +17,7 @@ import com.urntt.versionextra.hand.Hands;
 import com.urntt.versionextra.item.ExtraItems;
 import com.urntt.versionextra.item.ExtraRecipes;
 import com.urntt.versionextra.mace.Smash;
+import com.urntt.versionextra.magma.BlockMagma;
 import com.urntt.versionextra.netherite.Netherite;
 import com.urntt.versionextra.network.ExtraNetwork;
 import com.urntt.versionextra.record.DiscDrops;
@@ -102,6 +103,7 @@ public final class VersionExtraMod {
 		MinecraftForge.EVENT_BUS.register(new Recovery.Clock());
 		MinecraftForge.EVENT_BUS.register(new Momentum.Clock());
 		MinecraftForge.EVENT_BUS.register(new EffectEvents());
+		MinecraftForge.EVENT_BUS.register(new BlockMagma.Spawns());
 		proxy.preInit();
 	}
 

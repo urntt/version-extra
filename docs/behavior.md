@@ -133,6 +133,13 @@ Forge keeps no statistics of mods' items in 1.8.9, so how often the content was 
 - **Here.** `barrel`; its window is a chest's.
 - **Measured.** The six directions, the window, when it opens and closes and what one hears then, someone who is gone without closing it, spectators, and what is left of it after saving and breaking.
 
+## Magma Block
+
+- **26.4.1** (`MagmaBlock`): who walks or stands on it is hurt by 1, except for those who sneak, who wear boots with Frost Walker, and who cannot burn. It gives a light of 3 and is drawn as bright as in the sun. Fire on it never goes out, rain on it turns into smoke, and only mobs that cannot burn appear on it. Water above it becomes a column of bubbles that pulls everything down.
+- **Here.** `magma/BlockMagma`, and `mixin/client/magma` for the rain. The column and the enchantment are version-forge's, which `compat/VersionForge` tells about the block: there is a column with Bubble Columns as in 26.4.1.
+- **Different.** Mobs do not avoid it, since 1.8.9 decides by the block's material where they walk, and there is none for what is solid and hurts.
+- **Measured.** What it is made of, its hardness, its light, and what digs it; the health that a pig, one with Fire Resistance, a magma cube, and a player who stands or sneaks lose on it; the message about who dies; 400 updates of fire on magma, netherrack, and stone; who appears on it; the rain; and the picture at night. With version-forge, also how fast an item sinks above it, and magma and campfires under boots with Frost Walker.
+
 ## Observer
 
 - **26.4.1** (`ObserverBlock`): when the block before it changes, it gives a signal for 2 ticks behind it, 2 ticks later. One that a piston has moved does as well.
@@ -149,7 +156,7 @@ Forge keeps no statistics of mods' items in 1.8.9, so how often the content was 
 
 ## Campfire
 
-- **26.4.1** (`CampfireBlock`, `CampfireBlockEntity`): four pieces of food cook on it without fuel for 600 ticks each, and then fall down. They give no experience. It is lit when it is placed, goes out by water and shovels, and starts again with flint and steel, fire charges, and burning projectiles. It hurts who stands on it by 1, breaks into two charcoal, and its smoke rises for 80 to 129 ticks, or for 280 to 329 with hay below.
+- **26.4.1** (`CampfireBlock`, `CampfireBlockEntity`): four pieces of food cook on it without fuel for 600 ticks each, and then fall down. They give no experience. It is lit when it is placed, goes out by water and shovels, and starts again with flint and steel, fire charges, and burning projectiles. It hurts who stands on it by 1, except for those who wear boots with Frost Walker, breaks into two charcoal, and its smoke rises for 80 to 129 ticks, or for 280 to 329 with hay below.
 - **Here.** `campfire` for both sides, `client/campfire` for the food and the smoke.
 - **Different.** It cannot stand in water, which 1.8.9 cannot keep in a block with something else: a water bucket puts it out and is empty then. Bees do not exist.
 - **Measured.** What lights it and puts it out, dispensers, burning and other arrows, the food tick by tick, the damage and that nobody burns, the drops, where the food is drawn, and how long the smoke lasts.

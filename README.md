@@ -61,6 +61,7 @@ Everything works as in Minecraft 26.4.1 unless noted. World generation stays 1.8
 | [Glazed terracotta](docs/behavior.md#concrete-and-glazed-terracotta) | Smelt stained clay | Patterns in 16 colors that turn with you when you place them. Pistons only push it |
 | [Block of amethyst, buds, and clusters](docs/behavior.md#amethyst) | A block from four shards. Budding amethyst only in creative mode and with commands | Budding amethyst grows clusters, which drop four shards each. Amethyst chimes under steps and arrows |
 | [Tinted glass](docs/behavior.md#tinted-glass) | Four amethyst shards around glass make two | You see through it, but it lets no light pass |
+| [Magma block](docs/behavior.md#magma-block) | Four magma cream | Glows, hurts whoever walks on it without sneaking, and keeps fire burning. With version-forge, it pulls down what is in the water above it |
 | [Observer](docs/behavior.md#observer) | Six cobblestone, two redstone, and nether quartz | Gives a redstone signal when the block before it changes |
 
 ### Workstations and Storage
@@ -234,6 +235,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | [带釉陶瓦](docs/behavior.md#concrete-and-glazed-terracotta) | 烧炼染色陶瓦 | 16 种花纹，方向随你怎样放。活塞只能推，不能拉 |
 | [紫水晶块、紫晶芽、紫水晶簇](docs/behavior.md#amethyst) | 四个碎片合成一块。紫水晶母岩只能在创造模式里或用命令得到 | 母岩会长出紫水晶簇，每个掉落四个碎片。踩上去、被箭射中会叮当响 |
 | [遮光玻璃](docs/behavior.md#tinted-glass) | 玻璃周围放四个紫水晶碎片，合成两块 | 看得穿，但不透光 |
+| [岩浆块](docs/behavior.md#magma-block) | 四个岩浆膏 | 会发光，不潜行走上去会受伤，上面的火不会熄灭。装了 version-forge 时，会把上方水里的东西往下拉 |
 | [侦测器](docs/behavior.md#observer) | 六块圆石、两份红石和一个下界石英 | 前面的方块一变，就发出红石信号 |
 
 ### 工作方块和储物

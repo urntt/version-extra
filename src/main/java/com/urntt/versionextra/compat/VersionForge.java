@@ -1,6 +1,7 @@
 package com.urntt.versionextra.compat;
 
 import com.urntt.versionextra.VersionExtraMod;
+import com.urntt.versionextra.block.ExtraBlocks;
 import com.urntt.versionextra.copper.Copper;
 import com.urntt.versionextra.crossbow.CrossbowLoad;
 import com.urntt.versionextra.effect.ExtraEffect;
@@ -20,6 +21,7 @@ import java.lang.invoke.MethodType;
 import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
+import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
@@ -41,6 +43,7 @@ public final class VersionForge {
 	private static final String MOD_ID = "version";
 	private static final String EQUIPMENT = "com.urntt.version.combat.OtherEquipment";
 	private static final String HEIGHTS = "com.urntt.version.world.WorldHeights";
+	private static final String COLUMNS = "com.urntt.version.water.BubbleColumns";
 	private static final String EFFECT_PICTURES = "com.urntt.version.client.hud.EffectPictures";
 	private static final float NETHERITE_TOUGHNESS = 3.0F;
 
@@ -55,6 +58,8 @@ public final class VersionForge {
 
 	/** Lets a player's attack charge again; {@code null} without the other mod. */
 	private static MethodHandle recover;
+	/** Whether someone wears boots for hot ground; {@code null} without the other mod. */
+	private static MethodHandle standsHeat;
 
 	private VersionForge() {
 	}
@@ -64,6 +69,7 @@ public final class VersionForge {
 		if (Loader.isModLoaded(MOD_ID)) {
 			addEquipment();
 			setBottoms();
+			addColumns();
 		}
 	}
 
@@ -80,6 +86,7 @@ public final class VersionForge {
 			tip = find(EQUIPMENT, "tip", void.class, EntityArrow.class, ItemStack.class);
 			affect = find(EQUIPMENT, "affect", void.class, EntityArrow.class, EntityLivingBase.class);
 			recover = find(EQUIPMENT, "recover", void.class, EntityPlayer.class);
+			standsHeat = find(EQUIPMENT, "standsHeat", boolean.class, EntityLivingBase.class);
 			addArrowNames.invokeExact((IntFunction<String>) VersionForge::arrowKey);
 			// What 26.4.1's weapons add to the damage of an empty hand.
 			addWeapon.invokeExact(ExtraItems.NETHERITE_SWORD, 7.0);
@@ -123,6 +130,18 @@ public final class VersionForge {
 		} catch (ReflectiveOperationException e) {
 			LogManager.getLogger(VersionExtraMod.MOD_ID).error("This version of urntt/version-forge does not fit, so its commands do not"
 					+ " reach below 0", e);
+		} catch (Throwable e) {
+			throw failed(e);
+		}
+	}
+
+	private static void addColumns() {
+		try {
+			MethodHandle addPulling = find(COLUMNS, "addPulling", void.class, Block.class);
+			addPulling.invokeExact(ExtraBlocks.MAGMA_BLOCK);
+		} catch (ReflectiveOperationException e) {
+			LogManager.getLogger(VersionExtraMod.MOD_ID).error("This version of urntt/version-forge does not fit, so there are no bubble"
+					+ " columns above magma", e);
 		} catch (Throwable e) {
 			throw failed(e);
 		}
@@ -207,6 +226,18 @@ public final class VersionForge {
 		}
 		try {
 			recover.invokeExact(player);
+		} catch (Throwable e) {
+			throw failed(e);
+		}
+	}
+
+	/** Whether the boots of {@code walker} are enchanted with Frost Walker, which the other mod has, and lets no hot ground hurt them. */
+	public static boolean standsHeat(final EntityLivingBase walker) {
+		if (standsHeat == null) {
+			return false;
+		}
+		try {
+			return (boolean) standsHeat.invokeExact(walker);
 		} catch (Throwable e) {
 			throw failed(e);
 		}

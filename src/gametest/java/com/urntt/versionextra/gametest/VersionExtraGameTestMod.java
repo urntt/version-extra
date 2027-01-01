@@ -33,15 +33,15 @@ public final class VersionExtraGameTestMod {
 			new VersionExtraNetheriteGameTest(), new VersionExtraTrimsGameTest(), new VersionExtraCopperGameTest(),
 			new VersionExtraColorsGameTest(), new VersionExtraAmethystGameTest(),
 			new VersionExtraStorageGameTest(), new VersionExtraObserverGameTest(), new VersionExtraFurnacesGameTest(),
-			new VersionExtraCampfireGameTest(), new VersionExtraStonecutterGameTest(),
+			new VersionExtraCampfireGameTest(), new VersionExtraStonecutterGameTest(), new VersionExtraMagmaGameTest(),
 			new VersionExtraBundleGameTest(), new VersionExtraShulkerBoxGameTest(), new VersionExtraSpyglassGameTest(),
 			new VersionExtraTurtleGameTest(), new VersionExtraSpectralArrowGameTest(), new VersionExtraDiscsGameTest(),
 			new VersionExtraWindGameTest(), new VersionExtraWindPotionsGameTest(), new VersionExtraMaceGameTest(),
 			new VersionExtraCrossbowGameTest(), new VersionExtraTridentGameTest(), new VersionExtraSpearGameTest(),
 			new VersionExtraHeightGameTest(), new VersionExtraHeightBlocksGameTest(), new VersionExtraHeightLooksGameTest(),
 			new VersionExtraBothModsGameTest(), new VersionExtraBothModsEquipmentGameTest(), new VersionExtraBothModsWeaponsGameTest(),
-			new VersionExtraBothModsHeightGameTest(), new VersionExtraEverythingGameTest(), new VersionExtraServerGameTest(), new VersionExtraViaForgeGameTest(),
-			new VersionExtraServerContentGameTest(), new VersionExtraTranslatedGameTest());
+			new VersionExtraBothModsHeightGameTest(), new VersionExtraBothModsMagmaGameTest(), new VersionExtraEverythingGameTest(),
+			new VersionExtraServerGameTest(), new VersionExtraViaForgeGameTest(), new VersionExtraServerContentGameTest(), new VersionExtraTranslatedGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 25;
 	/** Time allowed for a normal shutdown before the process is halted. */

@@ -276,6 +276,11 @@
 			"item.mace.smash_ground_heavy"
 		]
 	},
+	"magma_block": {
+		"textures": [
+			"block/magma"
+		]
+	},
 	"music_discs": {
 		"textures": [
 			"item/music_disc_pigstep",

@@ -129,6 +129,7 @@
     "client.height.vanilla.NextSectionMixin",
     "client.item.ItemRenderMixin",
     "client.item.WeaponArmMixin",
+    "client.magma.RainOnMagmaMixin",
     "client.potion.CreativePotionsMixin",
     "client.record.JukeboxMusicMixin",
     "client.shield.ShieldArmMixin",

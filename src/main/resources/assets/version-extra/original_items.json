@@ -5,6 +5,9 @@
     "442": "shield",
     "443": "elytra"
   },
+  "1.10": {
+    "213": "magma_block"
+  },
   "1.11": {
     "218": "observer",
     "219": "white_shulker_box",

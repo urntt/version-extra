@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Concrete with its powder and glazed terracotta, each in 16 colors.
 - Blocks of amethyst that chime, budding amethyst with its buds and clusters, and tinted glass.
 - Barrels, observers, blast furnaces, smokers, campfires, and stonecutters.
+- Magma blocks.
 - Bundles, shulker shells, and shulker boxes, each of the bags and boxes in 16 colors and without one.
 - Spyglasses.
 - Turtle scutes and the turtle shell, and the potion of the turtle master that the shell makes.
